@@ -1,0 +1,64 @@
+# 00. Overview
+
+## Problem
+
+Financial history is locked inside whichever institution observed it. People and small businesses with real commercial activity but no formal credit file cannot prove it, and switching providers resets them to zero. A central bureau fixes portability by creating a chokepoint. VCH instead makes history a set of signed, portable, independently checkable records.
+
+## Principles
+
+1. **Events, not records.** Append only. Corrections reference what they correct.
+2. **Claims, not truth.** Every event is a signed claim. The protocol verifies who said what and when, and reports what it did not verify.
+3. **Derived state.** Status comes from published reducers over events.
+4. **Minimal public footprint.** On-chain: roots and timestamps. Everything else is encrypted or disclosed by choice.
+5. **Evidence is optional.** No event type requires supporting documents. Grades reflect what exists.
+6. **Subject control.** The party an event names can read it, contest it, annotate it and take it elsewhere.
+7. **No privileged interpreter.** No mandatory score, bureau or registry. Verifiers choose their own trust lists.
+8. **Standards, not inventions.** JSON, JSON Schema, JCS, JWS, DIDs, SD-JWT VC, EVM, CAIP.
+9. **Small core, profiles on top.** Sector and jurisdiction rules live in profiles, not the core.
+10. **Small-team implementable.** One signer library, one verifier library, one ten-line contract.
+
+## Layers
+
+| Layer | Responsibility | Standards |
+|---|---|---|
+| L0 Keys and identifiers | Who can sign as whom | DIDs (did:pkh, did:web, did:key), CAIP-2/10 |
+| L1 Event envelope | Canonical, signed, linked claim | JSON, JCS (RFC 8785), JWS (RFC 7515), EIP-712 |
+| L2 Payload store | Encrypted documents and fields | CIDs, HPKE (RFC 9180), SD-JWT-style disclosures |
+| L3 Anchoring | Existence-before-T, tamper evidence | Merkle roots on EVM chains |
+| L4 Credentials | Identity, authority, resolver, summaries | W3C VC 2.0 / SD-JWT VC, Bitstring Status List |
+| L5 Interpretation | Reducers, evidence grades | This spec, deterministic |
+| L6 Services | Verification, indexing, attestation, resolution | Open APIs, optional x402 |
+
+## Streams, not a global ledger
+
+Each signer (merchant, lender, individual, resolver) keeps its own stream: events numbered 0, 1, 2... each carrying the id of its predecessor. This gives gap and fork detection per signer without a shared database, and anyone can do the anchoring. Subject-centric views ("everything about this person") are built by **indexers** that follow streams naming a subject. Indexers are a convenience, never a source of truth.
+
+## Data flow
+
+1. Signer builds the payload, encrypts documents, stores ciphertext anywhere, computes commitments.
+2. Signer builds the envelope, canonicalises it, derives the id, signs.
+3. Envelope goes to the named counterparties and subjects, with a wrapped decryption key.
+4. Anyone batches event ids into a Merkle tree and publishes the root via the anchor contract.
+5. A verifier takes events plus inclusion proofs and checks signatures, stream continuity, anchor, lifecycle rules, then reports status and evidence grade.
+
+## Scope
+
+**In scope:** obligations and their fulfilment (invoices, agreements, loans, payments), disputes, and the identity and authority attestations needed to verify them.
+
+**Payments need no obligation.** A `PaymentRecorded` may reference an invoice or agreement, or nothing. An unreferenced payment can carry an optional self-declared purpose tag (salary, gift, remittance, capital...). Interpreters treat it as unclassified evidence. The protocol has no separate non-commercial event family.
+
+**Out of scope:** scoring, legal judgments, KYC procedures, fiat-rail integrations, regulatory logic. Deployers apply local rules through profiles.
+
+## Participants and incentives
+
+| Participant | Why issue, verify or maintain records | Friction |
+|---|---|---|
+| Individuals | Portable proof of reliability, bargaining power over providers | Key management |
+| Merchants | Faster payment, access to working-capital finance, tax-ready records | Integration effort; ship POS and accounting plugins |
+| Lenders (banks, MFIs, fintechs) | Cheaper underwriting of thin-file customers, independent verification | Fear of losing a data moat |
+| Landlords, schools, suppliers | Fewer arrears when payers value a visible record | Low technical capacity; hosted signers |
+| Revenue authorities, regulators | Better commercial records, auditable dispute trail | Access only by consent or statutory route |
+| Identity providers, resolvers | Fees for attestations and rulings | Liability; scoped assurance levels |
+| Developers, data services | Open rails, no permission needed, paid per call | Stable schemas |
+
+**Feedback loop.** Invoices and payments produce evidence at near-zero marginal cost. Evidence lowers screening cost for lenders. Cheaper credit raises transaction volume. More volume produces more evidence. The loop only starts if merchants and payment providers benefit first, so tooling should lead with invoicing and tax-ready exports.
