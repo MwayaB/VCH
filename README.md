@@ -39,4 +39,4 @@ An open, royalty-free draft standard for portable, independently verifiable comm
 
 ## License
 
-Apache-2.0 for code, CC0-1.0 for spec text, with a royalty-free commitment.
+Apache-2.0
