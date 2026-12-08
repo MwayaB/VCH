@@ -21,5 +21,3 @@ As understood at time of writing, x402 uses HTTP 402 to return payment requireme
 ## Governance (lightweight)
 
 Spec lives in this repo. Changes by pull request, with decisions recorded in `DECISIONS.md`. Versions use the `vch` field and coexist; verifiers declare which they support. Extensions use reverse-DNS type names. Sector and jurisdiction rules ship as profiles. The anchor contract is immutable, so there is nothing to upgrade. Trust lists (identity providers, resolvers, anchors) belong to verifiers, never to the core.
-
-

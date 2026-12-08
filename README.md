@@ -27,6 +27,8 @@ An open, royalty-free draft standard for portable, independently verifiable comm
 | `spec/07-threat-model.md` | Assumptions and threats |
 | `spec/08-services.md` | Service layer and optional x402 profile |
 | `spec/09-export-bundle.md` | Portable export format for moving history between hosts |
+| `spec/10-artifacts.md` | Envelopes, bundles, requests, responses and presentations, and how they differ |
+| `examples/live-demo.md` | Plan for the end-to-end live demo |
 | `DECISIONS.md` | Decision log and open questions |
 | `contracts/Anchor.sol` | The only on-chain component |
 | `schemas/` | JSON Schemas (Phase B) |

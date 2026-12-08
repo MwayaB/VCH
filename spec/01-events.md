@@ -19,6 +19,13 @@
 
 One signer per envelope. A counterparty acknowledgement is a separate event in the counterparty's own stream.
 
+## Delivery and custody
+
+- When it creates an event, the signer MUST make the envelope and a wrapped content key available to every DID in `subjects`.
+- Delivery must reach storage the subject controls or can export from. A host that serves both signer and subject satisfies this only if the subject can export a complete copy (see `09-export-bundle.md`).
+- Where envelopes are stored and how they are fetched is outside the core. Profiles may define it.
+- Failure to deliver does not invalidate an event. It means the subject may be unable to read or present it, and verifiers may flag it.
+
 ## Event types
 
 | Family | Events |
@@ -43,7 +50,7 @@ An invoice is a lightweight artifact that originates a commercial transaction.
 
 - **Minimal invoice:** `issuer`, `amount`, `currency`. Everything else (recipient, line items, terms, due date, related documents) is optional.
 - **Retroactive issue is allowed.** An invoice may be issued before, at, or after payment, with no time limit. Reducers derive a `retroactive` flag when the invoice's anchor time is later than the earliest linked payment.
-- **Linking payments.** A payment attaches to an invoice if the payment has a `settles` ref to the invoice, or the invoice has a `settledBy` ref to the payment. A payment attaches to at most one invoice. A second claim flags both as `Conflict`.
+- **Linking payments.** The primary link is made by the payer: a `PaymentRecorded` with a `settles` ref to the invoice, which also acknowledges the invoice (E1). When payment comes first, the issuer links afterwards with a `settledBy` ref from the invoice to the payment. A link is valid only if the payment's payee is the invoice's issuer or an address the issuer declared in `settlementPreference`. A payment attaches to at most one invoice. A second claim flags both as `Conflict`.
 - **Link by the issuer alone is E0.** If only the invoice side makes the link, nobody else has agreed it relates to that payment. An `InvoiceAccepted` from the payer, or a `settles` ref from the payer's `PaymentRecorded`, lifts it to E1. Interpreters SHOULD NOT count a link-by-issuer-only as commercial revenue (see threat model).
 - **Cancellation** is valid only if no payment is linked and the invoice has not been accepted. Afterwards use `CreditNoteIssued`.
 - **Overdue** is derived from the due date and the verifier's clock, never recorded.
@@ -69,18 +76,11 @@ Evidence is never required. Grades describe what exists.
 |---|---|
 | E0 | Self-asserted: signed by its issuer only |
 | E1 | Counterparty-acknowledged: a matching event from the other party |
-| E2 | Settlement-evidenced: references an independently checkable artefact (on-chain transaction, or a receipt signed by a recognised rail operator) |
-| E3 | Independently attested: an attester, regulator or resolver signed a statement about it |
+| E2 | Settlement-evidenced: the settlement is independently checkable by the verifier: a public-chain transaction, or an off-chain payment backed by an operator signature (see `03-signing-anchoring.md`) |
+| E3 | Independently attested: an attester, regulator or resolver signed a statement about it, including an attested import of an off-chain payment record |
 
 A verifier may weight grades but not reinterpret them. Provenance is not truth: an E2 payment proves value moved between two addresses, not that goods were delivered, that it was for this invoice, or that the parties are unrelated.
 
 ## Derived event status
 
 `Asserted`, `Acknowledged`, `Evidenced`, `Disputed`, `Corrected` (superseded by `CorrectionIssued`), `Annulled`. Nothing is deleted. Corrected and annulled events remain retrievable with the reason attached.
-
-## Delivery and custody
-
-- When it creates an event, the signer MUST make the envelope and a wrapped content key available to every DID in `subjects`.
-- Delivery must reach storage the subject controls or can export from. A host that serves both signer and subject satisfies this only if the subject can export a complete copy (see `09-export-bundle.md`).
-- Where envelopes are stored and how they are fetched is outside the core. Profiles may define it.
-- Failure to deliver does not invalidate an event. It means the subject may be unable to read or present it, and verifiers may flag it.

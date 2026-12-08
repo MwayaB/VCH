@@ -13,8 +13,8 @@ Financial history is locked inside whichever institution observed it. People and
 5. **Evidence is optional.** No event type requires supporting documents. Grades reflect what exists.
 6. **Subject control.** The party an event names can read it, contest it, annotate it and take it elsewhere.
 7. **No privileged interpreter.** No mandatory score, bureau or registry. Verifiers choose their own trust lists.
-8. **Standards, not inventions.** JSON, JSON Schema, JCS, JWS, DIDs, SD-JWT VC, EVM, CAIP.
-9. **Small core, profiles on top.** Sector and jurisdiction rules live in profiles, not the core.
+8. **Standards, not inventions.** JSON, JSON Schema, JCS, JWS, DIDs, SD-JWT VC, CAIP.
+9. **Small core, profiles on top.** Chains, payment rails, sectors and jurisdictions are profiles. The core refers to a chain only by its CAIP-2 id. EVM is the reference profile.
 10. **Small-team implementable.** One signer library, one verifier library, one ten-line contract.
 
 ## Layers
@@ -24,7 +24,7 @@ Financial history is locked inside whichever institution observed it. People and
 | L0 Keys and identifiers | Who can sign as whom | DIDs (did:pkh, did:web, did:key), CAIP-2/10 |
 | L1 Event envelope | Canonical, signed, linked claim | JSON, JCS (RFC 8785), JWS (RFC 7515), EIP-712 |
 | L2 Payload store | Encrypted documents and fields | CIDs, HPKE (RFC 9180), SD-JWT-style disclosures |
-| L3 Anchoring | Existence-before-T, tamper evidence | Merkle roots on EVM chains |
+| L3 Anchoring | Existence-before-T, tamper evidence | Merkle roots on any public chain; EVM is the reference profile |
 | L4 Credentials | Identity, authority, resolver, summaries | W3C VC 2.0 / SD-JWT VC, Bitstring Status List |
 | L5 Interpretation | Reducers, evidence grades | This spec, deterministic |
 | L6 Services | Verification, indexing, attestation, resolution | Open APIs, optional x402 |
@@ -48,6 +48,16 @@ Each signer (merchant, lender, individual, resolver) keeps its own stream: event
 **Payments need no obligation.** A `PaymentRecorded` may reference an invoice or agreement, or nothing. An unreferenced payment can carry an optional self-declared purpose tag (salary, gift, remittance, capital...). Interpreters treat it as unclassified evidence. The protocol has no separate non-commercial event family.
 
 **Out of scope:** scoring, legal judgments, KYC procedures, fiat-rail integrations, regulatory logic. Deployers apply local rules through profiles.
+
+## Roles
+
+- **Party:** either side of a transaction (issuer and recipient, payer and payee). Individuals and businesses are the same kind of party. Nothing in the protocol distinguishes a merchant from a customer.
+- **Verifier:** anyone who checks a presentation: a lender, a regulator, a counterparty. A verifier is not a side of the transaction.
+- **Attester:** signs statements about events or identities (identity providers, statement importers, auditors).
+- **Resolver:** rules on disputes under a verifiable authority credential.
+- **Host:** stores, anchors or serves events on a party's behalf.
+
+A financial institution is a party when it originates a loan, and a verifier when it assesses one. Trade credit between businesses is expressed through invoice terms, not loan events.
 
 ## Participants and incentives
 

@@ -9,7 +9,7 @@
 ## Signature suites (mandatory to implement)
 
 - **EdDSA (Ed25519)** and **ES256K (secp256k1)** as JWS (RFC 7515), detached payload, signing the event id string.
-- **EIP-712 wallet suite:** an existing wallet signs the typed event id (domain name `VCH`, version `0.1`). Verify with ecrecover for EOAs and ERC-1271 for contract wallets and multisigs.
+- **EIP-712 wallet suite:** an existing wallet signs the typed event id (domain name `VCH`, version `0.1`). Verify with ecrecover for EOAs and ERC-1271 for contract wallets and multisigs. Other chains' wallet-signing standards are defined by chain profiles.
 
 ## Merkle tree
 
@@ -20,7 +20,11 @@ RFC 6962 tree hash over a list of leaves:
 
 A batch of one event has root = its leaf hash, so any single event can be anchored alone.
 
-## Anchor contract
+## Anchoring
+
+Anchoring is chain-agnostic. An anchor is a public, timestamped, immutable record on any chain that commits to a Merkle root. An anchor reference is `{ "chain": <CAIP-2 id>, "ref": <locator> }`. The locator and the way a verifier checks it, including what counts as final, are defined by that chain's profile (for example a data-carrying transaction on a UTXO chain). The EVM profile below is the reference. A verifier supports the chains it chooses to.
+
+### EVM profile (reference)
 
 See `contracts/Anchor.sol`. It emits `Anchored(root, anchorer, count, uri)` and nothing else: no owner, no upgrade, no fees, no stored state. The earliest `Anchored` log for a root gives that root's time. `uri` optionally points to the batch manifest (the list of leaves) for inclusion-proof construction.
 
@@ -52,7 +56,28 @@ A signer may publish a signed `StreamCheckpoint` (stream, seq, head id) and incl
 
 ## Settlement references
 
-For on-chain settlement, a verifier fetches the transaction, checks token, amount, sender and receiver against wallets the parties proved control of (see `04-identity.md`), then checks the binding to the invoice. Core binding: the payer and payee both sign `PaymentRecorded` (E1). An optional profile may add a reference contract that emits the invoice id alongside the transfer.
+`settlement` is a typed object naming how value moved. The core defines two types.
+
+| Type | Meaning | What the verifier checks | Grade |
+|---|---|---|---|
+| `chain-tx` | Value moved on a public chain | The chain profile's check: the transaction exists and is final, the asset (token or native), amount, sender and receiver match the event, and the receiver matches the invoice's `settlementPreference` or a wallet the issuer proved control of (see `04-identity.md`) | E2 |
+| `offchain` | Value moved on a rail with no public ledger (mobile money, bank transfer, cash) | Depends on `evidence`, below | E0 to E3 |
+
+`chain-tx` carries `chain` (a CAIP-2 id) and a chain-specific locator. The EVM profile (`eip155:*`) uses `txHash` and, for token transfers, `logIndex`. Other chains define their own locator in a chain profile.
+
+`offchain` carries `rail` (a namespaced identifier such as `mobile-money/airtel-mw`), `reference` (the rail's own transaction reference) and optional `evidence`:
+
+| `evidence` | Grade |
+|---|---|
+| none | E0: the signer claims the payment happened |
+| `operator-signature`: the rail operator signed the transaction record | E2, if the verifier trusts the operator's key |
+| `attestation`: a third party who checked the source (for example a consented statement import) vouches for it | E3, if the verifier trusts the attester |
+
+Counterparty acknowledgement adds E1 alongside any of these.
+
+The core defines how an event cites an off-chain payment and how the citation is graded. How a given rail's statements and receipts are parsed and authenticated is defined by a rail profile. Settlement types not defined by the core use namespaced names. A verifier that does not support a type treats the settlement as unevidenced (E0).
+
+**Binding to an invoice.** The payer signs `PaymentRecorded` with a `settles` ref to the invoice. The payee's signature is not required. A payer-side `settles` ref also acknowledges the invoice (E1). The payee may add `PaymentConfirmed` as corroboration, or open a dispute against the link. When payment precedes the invoice, the issuer links afterwards with a `settledBy` ref (see `01-events.md`). An optional profile may add a reference contract that emits the invoice id alongside the transfer.
 
 ## Verification algorithm
 

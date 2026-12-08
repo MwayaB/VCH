@@ -72,7 +72,7 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
   "amount": "125.50",
   "currency": "USDC",
   "settlement": {
-    "type": "evm-tx",
+    "type": "chain-tx",
     "chain": "eip155:8453",
     "txHash": "0x...",
     "logIndex": 3
@@ -81,7 +81,41 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 }
 ```
 
-With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoice id>" }]`. Without one, `refs` is empty. `settlement` may also be `{ "type": "rail-receipt", "issuer": "did:web:...", "receiptRef": "..." }`.
+With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoice id>" }]`. Without one, `refs` is empty. `logIndex` is present for token transfers and omitted for native-asset transfers (for example xDAI on Gnosis Chain), where the verifier checks the transaction's `from`, `to` and `value` instead. For a token, `currency` is its CAIP-19 asset id, for example `eip155:100/erc20:0x...`. Other chains define their own locator in a chain profile. See `03-signing-anchoring.md`.
+
+**Parties.** `payer` and `payee` are each a DID, or an account reference for rails where parties have no DID:
+
+```json
+{ "account": { "rail": "mobile-money/airtel-mw", "commit": "sha256:..." } }
+```
+
+`commit` is a salted commitment to the account identifier (for example a phone number). The salt is shared only with a verifier who needs it. An unsalted hash is not enough, since phone numbers are easy to enumerate.
+
+**Off-chain settlement.** For a payment on a rail with no public ledger:
+
+```json
+{
+  "payer": { "account": { "rail": "mobile-money/airtel-mw", "commit": "sha256:..." } },
+  "payee": "did:web:shop.example",
+  "amount": "12000.00",
+  "currency": "MWK",
+  "settlement": {
+    "type": "offchain",
+    "rail": "mobile-money/airtel-mw",
+    "reference": "...",
+    "evidence": null
+  }
+}
+```
+
+`evidence` is `null` or one of:
+
+```json
+{ "type": "operator-signature", "issuer": "did:web:operator.example", "jws": "eyJ..." }
+{ "type": "attestation", "issuer": "did:web:importer.example", "credential": "eyJ..." }
+```
+
+The core defines how an event cites an off-chain payment and how that citation is graded (see `03-signing-anchoring.md`). How a given rail's statements and receipts are parsed and authenticated is defined by a rail profile.
 
 ## LoanOriginated (essentials)
 
@@ -119,7 +153,7 @@ These are request and response messages for the profile in `06-privacy.md`. They
       "minAssurance": "A2"
     }
   },
-  "delivery": { "method": "bundle" },
+  "delivery": { "method": "presentation" },
   "expiresAt": "2026-12-14T00:00:00Z",
   "proofs": [{ "alg": "EdDSA", "kid": "did:web:lender.example#key-1", "jws": "eyJ..." }]
 }
@@ -127,7 +161,7 @@ These are request and response messages for the profile in `06-privacy.md`. They
 
 - `purpose`, `scope` and `expiresAt` are required. The holder's software shows them before the holder agrees.
 - `requires.enumerationAttestation` is optional. Without it, the verifier gets control proofs but no completeness claim from a provider.
-- `delivery.method` is `bundle` (an export bundle, see `09-export-bundle.md`) or `presentation` (selected events and fields, see `06-privacy.md`).
+- `delivery.method` is `presentation` (see `10-artifacts.md`). A presentation holds only the requested scope and is bound to this request. An export bundle is never sent to a verifier.
 - The request is signed so the holder knows who is asking.
 
 ### Response (holder to verifier)
@@ -156,9 +190,9 @@ These are request and response messages for the profile in `06-privacy.md`. They
     "eventFamilies": ["invoice", "payment", "loan"]
   },
   "delivery": {
-    "method": "bundle",
-    "bundleDigest": "sha256:91fe...",
-    "location": "https://holder-host.example/exports/abc123"
+    "method": "presentation",
+    "presentationDigest": "sha256:91fe...",
+    "location": "https://holder-host.example/presentations/abc123"
   }
 }
 ```
@@ -167,12 +201,12 @@ These are request and response messages for the profile in `06-privacy.md`. They
 - `holder` is the declared DID set. `controlProofs` has one entry per DID.
 - `enumeration` is present only if the request asked for it and the holder agreed. `credential` is an SD-JWT VC from the identity provider stating that `holder` is the complete list of DIDs it knows for this person as of `asOf`.
 - `scopeApplied` may be narrower than the request. The verifier decides whether a narrower scope is acceptable. The completeness claim holds only inside `scopeApplied`.
-- If `delivery.method` is `bundle`, `bundleDigest` lets the verifier confirm the file they download is the one the holder meant to send.
+- `presentationDigest` lets the verifier confirm the presentation they download is the one the holder meant to send.
 
 ### Verifier checks
 
 1. Recompute `requestDigest` and confirm it matches the request they sent. Confirm the nonce is theirs and unexpired.
 2. Verify a control proof for every DID in `holder`.
 3. If an enumeration was required, check the issuer is on their trust list, the assurance meets the minimum, `asOf` is recent enough, and the credential lists exactly the declared set.
-4. Fetch the bundle, check `bundleDigest`, then run the normal verification algorithm on its contents (`03-signing-anchoring.md`).
+4. Fetch the presentation, check `presentationDigest`, then run the normal verification algorithm on its contents (`03-signing-anchoring.md`).
 5. Report which parts of the request were met and which were not.

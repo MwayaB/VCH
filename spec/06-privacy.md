@@ -34,7 +34,7 @@ An optional profile for verifiers who need completeness, such as a lender underw
 
 **What the verifier receives**
 - The DID set and the attestation, if any.
-- Envelopes for events naming those DIDs, with the payload keys needed to read them, delivered as a presentation or an export bundle.
+- Envelopes for events naming those DIDs, with the disclosures (and any document keys wrapped to the verifier) needed to read them, delivered as a presentation (see `10-artifacts.md`).
 - Merkle inclusion proofs and anchor references for those events.
 
 **Rules**

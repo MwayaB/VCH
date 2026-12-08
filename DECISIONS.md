@@ -6,7 +6,7 @@ Status: **accepted** (settled), **proposed** (my recommendation, awaiting confir
 |---|---|---|---|
 | D1 | Streams per signer or per subject | proposed | Per signer; indexers build subject views |
 | D2 | Counterparty acknowledgement | proposed | Separate event in the counterparty's stream |
-| D3 | Payment binding | proposed | Payer and payee both sign `PaymentRecorded` in core; reference contract is a profile |
+| D3 | Payment binding | **accepted** | Payer-signed `PaymentRecorded` with a `settles` ref to the invoice. Payee confirmation optional. Reference contract is a profile |
 | D4 | Hash and Merkle function | proposed | SHA-256 everywhere |
 | D5 | Anchor chain | proposed | One low-fee EVM chain for the demo; multi-chain by design |
 | D6 | Credential format | proposed | SD-JWT VC and JWS; defer BBS and zero-knowledge |
@@ -23,6 +23,9 @@ Status: **accepted** (settled), **proposed** (my recommendation, awaiting confir
 | D17 | Delivery to subjects | proposed | Signer MUST deliver envelope and wrapped key to every subject, to storage the subject can export from |
 | D18 | Export bundle | proposed | Standard self-verifying bundle format (`spec/09-export-bundle.md`) |
 | D19 | Full disclosure | **accepted** | Optional profile (`spec/06-privacy.md`): holder proves a full DID set, optionally with an identity-provider completeness attestation. Opt-in per verifier, never the default |
+| D20 | Settlement types | **accepted** | Typed. Core defines `chain-tx` (any chain, by CAIP-2 id) and `offchain` (rail, reference, optional evidence). Rail-specific parsing and authentication live in rail profiles. Unsupported types count as unevidenced. Token currencies are CAIP-19 asset ids |
+| D21 | Chain-agnostic core | **accepted** | Chains appear only as CAIP-2 ids in anchors and settlements. Anchor references are `{ chain, ref }`. EVM is the reference profile |
+| D22 | Artifact taxonomy | proposed | Only envelopes are events. Requests, responses, presentations and export bundles are non-event exchange artifacts. Bundles never go to verifiers; presentations carry only the requested scope (`spec/10-artifacts.md`) |
 
 ## Changes since the first draft
 
@@ -33,7 +36,13 @@ Status: **accepted** (settled), **proposed** (my recommendation, awaiting confir
 - Consumer-rights, regulatory-compliance and detailed governance text trimmed to implementation-relevant behaviour. Deployers handle compliance through profiles.
 - Delivery-to-subjects rule added to `spec/01-events.md` (D17).
 - `spec/09-export-bundle.md` added so history is portable between hosts (D18).
-- Full-disclosure profile added to `spec/06-privacy.md` (D19).
+- Full-disclosure profile added to `spec/06-privacy.md` (D19), with request and response shapes in `spec/02-schemas.md`.
+- Payment binding settled as payer-side (D3). Settlement is a typed object and the core defines only `evm-tx` (D20). Native-asset transfers allowed (`logIndex` optional).
+- Roles section added to `spec/00-overview.md`.
+- `examples/live-demo.md` added as the Phase C plan.
+- Chain-agnostic core (D21): anchors and settlements refer to chains by CAIP-2 id, with EVM as the reference profile.
+- Off-chain payment referencing moved into the core as the `offchain` settlement type (D20), with account references for parties without a DID. This reverses an earlier trim that left only `evm-tx` in core.
+- `spec/10-artifacts.md` added to separate envelopes, payloads, export bundles, requests, responses and presentations. Full-disclosure delivery now uses a presentation, not an export bundle, because bundle keys are wrapped to the owner.
 
 ## Open questions
 
@@ -42,5 +51,12 @@ Status: **accepted** (settled), **proposed** (my recommendation, awaiting confir
 - Receipt format for rail operators that sign settlement receipts (needs a concrete rail to design against).
 - Bundle encoding: plain directory or zip, versus a content-addressed archive such as CAR.
 - How a bundle handles events whose wrapped keys target a subject key that has since rotated.
-- Whether profile requests and responses should be anchored or logged anywhere, so a holder can later show what was asked of them. Currently they are not.
-- Whether `enumeration.credential` should list the DIDs itself or only a digest of the set, so the provider doesn't re-disclose them to the verifier.
+- Whether profile requests and responses should be anchored or logged, so a holder can later show what was asked of them. Currently they are not.
+- Whether `enumeration.credential` should list the DIDs itself or only a digest of the set.
+- Presentations reveal envelope `subjects`. Should the spec require or strongly default to pairwise DIDs for subjects, and say plainly that unlinkability cannot be added to events already created?
+- How payers without a wallet produce a signed `PaymentRecorded` is outside the core. Profiles or implementations define it.
+- v0.1 assumes a payment settles in the invoice's own currency. A conversion record for multi-currency settlement is not yet defined.
+- A closed vocabulary of machine-readable dispute `effects`, which reducers need.
+- Chain profiles for non-EVM chains (anchor locator, settlement locator, finality, wallet signatures). None are written yet.
+- How a verifier discovers and trusts a rail operator's signing key. `did:web` is the likely default.
+- Formal schema for presentations, and whether a verifier can request more disclosures later without a full re-presentation.
