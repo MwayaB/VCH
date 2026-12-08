@@ -8,7 +8,7 @@ Status: plan. Nothing here is implemented yet.
 - **Chain:** Gnosis Chain. Use the Chiado testnet first. The anchor contract (`contracts/Anchor.sol`) is deployed once.
 - **Token:** a demo-only ERC-20 "kwacha" token. Its value is assumed to track MWK 1:1 by labelling only. It is not a real currency and has no backing.
 - **Currency in events:** invoices are denominated in the token's CAIP-19 asset id (`eip155:100/erc20:<address>` on mainnet, or the Chiado equivalent), so payments settle in the invoice's own currency and no conversion record is needed.
-- **Gas:** the customer needs a small amount of xDAI. A faucet or the demo script provides it.
+- **Gas:** the customer holds no gas token. The customer signs an EIP-3009-style transfer authorization and the merchant's host submits it and pays the gas. The demo token implements the authorization function, and the authorization's nonce carries the invoice id. Anchoring is one batch root per run, paid by the host.
 - **Resolver:** a mock resolver with a mock authority credential, clearly labelled.
 
 ## Flows

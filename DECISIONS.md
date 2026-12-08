@@ -26,6 +26,7 @@ Status: **accepted** (settled), **proposed** (my recommendation, awaiting confir
 | D20 | Settlement types | **accepted** | Typed. Core defines `chain-tx` (any chain, by CAIP-2 id) and `offchain` (rail, reference, optional evidence). Rail-specific parsing and authentication live in rail profiles. Unsupported types count as unevidenced. Token currencies are CAIP-19 asset ids |
 | D21 | Chain-agnostic core | **accepted** | Chains appear only as CAIP-2 ids in anchors and settlements. Anchor references are `{ chain, ref }`. EVM is the reference profile |
 | D22 | Artifact taxonomy | proposed | Only envelopes are events. Requests, responses, presentations and export bundles are non-event exchange artifacts. Bundles never go to verifiers; presentations carry only the requested scope (`spec/10-artifacts.md`) |
+| D23 | Gas and relaying | proposed | Hosts submit anchors. Hosts may relay payer-signed payment authorizations. Verifiers read the token transfer's `from` and `to`, not the transaction sender. Relaying is an EVM-profile pattern, not core |
 
 ## Changes since the first draft
 

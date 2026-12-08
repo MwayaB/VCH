@@ -60,7 +60,7 @@ A signer may publish a signed `StreamCheckpoint` (stream, seq, head id) and incl
 
 | Type | Meaning | What the verifier checks | Grade |
 |---|---|---|---|
-| `chain-tx` | Value moved on a public chain | The chain profile's check: the transaction exists and is final, the asset (token or native), amount, sender and receiver match the event, and the receiver matches the invoice's `settlementPreference` or a wallet the issuer proved control of (see `04-identity.md`) | E2 |
+| `chain-tx` | Value moved on a public chain | The chain profile's check: the transaction exists and is final, the asset (token or native), amount, sender and receiver match the event (for a token, the `from` and `to` of the token transfer, not the transaction's sender, so a relayed transaction counts), and the receiver matches the invoice's `settlementPreference` or a wallet the issuer proved control of (see `04-identity.md`) | E2 |
 | `offchain` | Value moved on a rail with no public ledger (mobile money, bank transfer, cash) | Depends on `evidence`, below | E0 to E3 |
 
 `chain-tx` carries `chain` (a CAIP-2 id) and a chain-specific locator. The EVM profile (`eip155:*`) uses `txHash` and, for token transfers, `logIndex`. Other chains define their own locator in a chain profile.
