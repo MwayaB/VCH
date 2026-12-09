@@ -46,6 +46,10 @@ These grades apply to the invoice or payment event that cites the receipt. The p
 
 A payer can cite a receipt from an issuer who does not use VCH at all. The payer's app scans the receipt's QR code, checks it with the authority, and the payer signs a `PaymentRecorded` that cites it. This lets customers of registered businesses build history without the merchant adopting anything. It is weaker than an issuer-signed invoice, for the bearer-document reason above.
 
+## Relation to fiscal invoicing
+
+For an issuer registered with the scheme, the scheme's invoice is the legal document. The VCH invoice does not replace it. It cites the receipt, and a billing app should create both together. VCH does not implement tax reporting.
+
 ## Privacy
 
 A receipt can reveal the issuer's tax identity and the items sold. Receipt fields are ordinary payload fields and can be disclosed selectively. A verifier that checks a receipt with the authority reveals to the authority that it asked.
@@ -62,3 +66,4 @@ As publicly described:
 - Whether the validation page returns machine-readable data (issuer, amount, date, items) that a verifier or attester can fetch, and under what access terms.
 - How to name a payer-side event's payee when the issuer has no DID. The receipt identifies the issuer, but the event needs a party reference.
 - Whether receipts carry any buyer identifier, which would reduce the bearer-document problem.
+- Whether third-party billing software needs the tax authority's approval to issue scheme receipts for registered businesses. Public descriptions say invoices must come from the scheme's own system or from approved systems.
