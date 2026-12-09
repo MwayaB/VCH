@@ -1,69 +1,80 @@
-# 12. Receipts
+# 12. Fiscal receipts
 
-Status: draft. The scheme notes at the end are understood from public descriptions of Malawi's Electronic Invoicing System and have to be checked against the tax authority's own documentation.
+Status: draft. The scheme notes are understood from public summaries of Malawi's Electronic Invoicing System and have to be confirmed against the tax authority's own developer documentation.
 
-A receipt is a record issued under a tax authority's invoicing scheme. It evidences the commercial transaction, whatever method paid for it. It is event-level evidence, separate from the settlement method.
+A fiscal receipt supports one claim: `fiscal.registered`. A tax authority registered a document with these details. It is not proof of supply, acceptance, delivery or payment (see `13-claims-and-evidence.md`).
 
-## Shape
+## Evidence sources
 
-Either side may cite receipts in its own event: an issuer in `InvoiceIssued`, a payer in `PaymentRecorded`. `url` is optional when the verifier can derive the validation address from the number.
+| Source | Produced by | What it shows | Who can verify it |
+|---|---|---|---|
+| Issuer's copy (POS record, PDF) | The issuer | What the issuer holds, with the authority's identifiers | Nobody until checked |
+| Payer's copy (paper, PDF, photo, QR scan) | The issuer, handed over | What the payer was given | Nobody until checked. A bearer document |
+| Embedded QR and validation token | The terminal or the authority | A claim that the sale was validated | Depends on the token (below) |
+| Authority lookup result | The authority, at query time | The record as it stood at that time | The querier, at that moment |
+| Authority-signed attestation | The authority, if it issues them | A durable statement reusable by third parties | Anyone with the authority's key |
+| Third-party attester's finding | An attester who checked the authority | That attester's finding | By trust in the attester |
 
-```json
-"receipts": [
-  { "scheme": "mra-eis", "number": "...", "url": "<validation URL from the receipt's QR code>" }
-]
-```
+Each is recorded separately. Evidence items are not graded.
 
-A photograph of a paper receipt may be kept as a committed document (`documents`). It is not evidence on its own, because it is easy to alter. The number and validation URL are what a verifier or attester can check.
+## What to capture
 
-## The check
+An `EvidenceRecorded` event against `fiscal.registered` carries, as available:
 
-A verifier, or an attester acting for it, checks the receipt with the issuing authority. The receipt counts only if its issuer, amount and date match the event citing it.
+- `scheme` and receipt `number`
+- the QR payload, verbatim, exactly as scanned
+- the issuer's tax ID (as a salted commitment), terminal ID and serial number
+- amount and date as printed
+- `origin`: `online` or `offline`
+- the source: issuer's copy or payer's copy
+- a photograph as a committed document, optionally. It is not evidence on its own, since it is easy to alter
 
-## Grades
+## Observation
 
-| Situation | Grade for the commercial transaction |
-|---|---|
-| The authority confirms the receipt and it matches the event | E3 |
-| Both sides' signed events cite the same receipt number | E1 |
-| A photo only, or a number that does not match | E0 |
+Procedure `mra-eis/lookup`: the observer resolves the receipt with the authority and compares the response to the VCH event. It records which fields matched, which did not, and the result.
 
-These grades apply to the invoice or payment event that cites the receipt. The payment's settlement is graded separately, by its own method (see `11-settlement-methods.md`). A receipt does not change how a cash, mobile money, bank or on-chain payment is graded.
+- A lookup is true at the time it was made. Cancellations and credit notes can later change the authority's record, so lookups are repeated, not trusted indefinitely.
+- An offline-origin receipt is provisional until it has synchronised. A lookup may return `not-found` until then.
+- A lookup tells the authority which receipt was checked and by whom. Verifiers should consider that cost.
 
-## What a receipt does and does not show
+## The token problem
 
-- It shows that the authority registered a sale reported by the issuer.
-- It does not show that this payer made the purchase. A receipt is a bearer document: whoever holds it can cite it.
-- It does not by itself show that payment happened. Whether a receipt implies payment depends on what it states, and a tax invoice for a sale on credit does not.
+The authority's description of its offline procedure uses an HMAC with a secret key issued per terminal. An HMAC can only be checked by someone holding the secret, which is the terminal and presumably the authority. A lender cannot verify such a token alone, and it works as a key the authority can validate once the receipt synchronises. If the authority's online response is an asymmetric signature under a published key, a third party could verify it offline, which would be much stronger. Which one it is must be confirmed.
 
-## Rules
+## Binding to the issuer
 
-- A receipt attaches to at most one payment. If two payments cite the same receipt, both are flagged `Conflict`.
-- Tying a receipt to a payer needs more than the receipt: the issuer's signed invoice naming the payer, a matching payment settlement (for example an attested mobile money record with the same amount and time), or the issuer's acknowledgement.
-- Faking a sale through a registered scheme means reporting it to the authority, and tax is due on reported sales.
+A receipt identifies the issuer by tax ID. To credit the claim to a VCH issuer, the verifier needs an identity binding between the issuer's DID and that tax ID (see `13-claims-and-evidence.md`). Without it, the receipt supports only that a document with these details exists.
+
+## Cancellations and credit notes
+
+The authority records cancellations and credit notes separately. A receipt for a credit note or a cancellation is evidence for the corresponding claim on the matching VCH event (`CreditNoteIssued`, `InvoiceCancelled`). A later cancellation can contradict an earlier lookup.
 
 ## Payer-side capture
 
-A payer can cite a receipt from an issuer who does not use VCH at all. The payer's app scans the receipt's QR code, checks it with the authority, and the payer signs a `PaymentRecorded` that cites it. This lets customers of registered businesses build history without the merchant adopting anything. It is weaker than an issuer-signed invoice, for the bearer-document reason above.
+A payer can record evidence for a receipt from an issuer who does not use VCH. The payer's app scans the QR code and records the evidence, and an attester or verifier performs the lookup. This lets customers of registered businesses build history without the merchant adopting anything. It is weaker than an issuer-signed invoice, for the bearer-document reason above.
 
 ## Relation to fiscal invoicing
 
-For an issuer registered with the scheme, the scheme's invoice is the legal document. The VCH invoice does not replace it. It cites the receipt, and a billing app should create both together. VCH does not implement tax reporting.
+For an issuer registered with the scheme, the scheme's invoice is the legal document. The VCH invoice does not replace it. It cites the receipt, and a billing app should create both together. VCH does not implement tax reporting. Whether third-party billing software needs the authority's approval to issue receipts for registered businesses has to be checked.
 
 ## Privacy
 
-A receipt can reveal the issuer's tax identity and the items sold. Receipt fields are ordinary payload fields and can be disclosed selectively. A verifier that checks a receipt with the authority reveals to the authority that it asked.
+A receipt can reveal the issuer's tax identity and the items sold. Receipt fields are ordinary payload fields and can be disclosed selectively.
 
 ## Scheme notes: `mra-eis` (draft)
 
 As publicly described:
-- Each receipt or invoice carries a unique number and a QR code that opens a validation URL on the authority's system. The sale is registered with the authority.
-- Offline receipts are signed on the device and synchronised later, so they may not be checkable until the authority has them.
-- The scheme covers VAT-registered businesses. Smaller businesses may issue no registered receipts.
+- Sales are submitted to the authority in real time, and the authority returns a validation URL that the POS turns into the receipt's QR code.
+- Offline, the POS generates the validation URL itself, signed with a terminal-specific secret, and synchronises later.
+- A receipt carries a terminal ID, a daily serial number, a fiscal logo and the QR code.
+- Credit notes, debit notes and cancellations have their own endpoints.
+- The law covers every business. The rollout so far has targeted VAT-registered businesses.
 
 ## Open questions
 
-- Whether the validation page returns machine-readable data (issuer, amount, date, items) that a verifier or attester can fetch, and under what access terms.
-- How to name a payer-side event's payee when the issuer has no DID. The receipt identifies the issuer, but the event needs a party reference.
-- Whether receipts carry any buyer identifier, which would reduce the bearer-document problem.
-- Whether third-party billing software needs the tax authority's approval to issue scheme receipts for registered businesses. Public descriptions say invoices must come from the scheme's own system or from approved systems.
+- Whether the online response is an asymmetric signature or only a URL.
+- Whether the validation page returns machine-readable fields (issuer tax ID, amount, date, lines, payment type, buyer identifier, status) without authentication.
+- How cancellations and credit notes appear when the original receipt is looked up.
+- Whether an offline receipt's synchronisation status is visible.
+- The terms, rate limits and licensing for a bureau or attester querying in bulk.
+- Whether the authority would issue signed attestations.
