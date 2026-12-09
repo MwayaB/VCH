@@ -56,26 +56,28 @@ A signer may publish a signed `StreamCheckpoint` (stream, seq, head id) and incl
 
 ## Settlement references
 
-`settlement` is a typed object naming how value moved. The core defines two types.
+`settlement` names how value moved and where to find the record:
 
-| Type | Meaning | What the verifier checks | Grade |
-|---|---|---|---|
-| `chain-tx` | Value moved on a public chain | The chain profile's check: the transaction exists and is final, the asset (token or native), amount, sender and receiver match the event (for a token, the `from` and `to` of the token transfer, not the transaction's sender, so a relayed transaction counts), and the receiver matches the invoice's `settlementPreference` or a wallet the issuer proved control of (see `04-identity.md`) | E2 |
-| `offchain` | Value moved on a rail with no public ledger (mobile money, bank transfer, cash) | Depends on `evidence`, below | E0 to E3 |
+```json
+{ "method": "<method id>", "ref": { }, "evidence": null }
+```
 
-`chain-tx` carries `chain` (a CAIP-2 id) and a chain-specific locator. The EVM profile (`eip155:*`) uses `txHash` and, for token transfers, `logIndex`. Other chains define their own locator in a chain profile.
+- `method` is a namespaced id: a CAIP-2 chain id (`eip155:100`) or a rail id (`mobile-money/airtel-mw`). The core treats them the same way. Whether a method is a chain or a rail is a property of its profile, not of the data model.
+- `ref` is the locator in that method's own terms. The EVM profile (`eip155:*`) uses `txHash` and, for token transfers, `logIndex`. A rail profile defines the rail's reference.
+- `evidence` is `null` or one of: `operator-signature` (the rail operator signed the transaction record) or `attestation` (a third party who checked the source, for example a consented statement import, vouches for it).
 
-`offchain` carries `rail` (a namespaced identifier such as `mobile-money/airtel-mw`), `reference` (the rail's own transaction reference) and optional `evidence`:
+A method's profile says how a verifier checks the settlement. For the EVM profile: the transaction exists and is final, and the asset (token or native), amount and receiver match the event. For a token, the payer and receiver are the `from` and `to` of the transfer, not the transaction's sender, so a relayed transaction counts. The receiver must match an entry for this method in the invoice's `settlementPreference`, or an address or account the issuer proved control of (see `04-identity.md`).
 
-| `evidence` | Grade |
+A verifier grades a settlement by what it can check:
+
+| Situation | Grade |
 |---|---|
-| none | E0: the signer claims the payment happened |
-| `operator-signature`: the rail operator signed the transaction record | E2, if the verifier trusts the operator's key |
-| `attestation`: a third party who checked the source (for example a consented statement import) vouches for it | E3, if the verifier trusts the attester |
+| The verifier can check the settlement itself from public data, for example a transaction on a public chain | E2 |
+| `operator-signature`, and the verifier trusts the operator's key | E2 |
+| `attestation`, and the verifier trusts the attester | E3 |
+| None of the above: no evidence, an unknown method, or evidence the verifier does not trust | E0: the signer claims the payment happened |
 
-Counterparty acknowledgement adds E1 alongside any of these.
-
-The core defines how an event cites an off-chain payment and how the citation is graded. How a given rail's statements and receipts are parsed and authenticated is defined by a rail profile. Settlement types not defined by the core use namespaced names. A verifier that does not support a type treats the settlement as unevidenced (E0).
+Counterparty acknowledgement adds E1 alongside any of these. Methods not defined by the core or a published profile use namespaced ids. A verifier that does not support a method grades it E0. Reference profiles for on-chain, mobile money, bank and cash settlement are in `11-settlement-methods.md`.
 
 **Binding to an invoice.** The payer signs `PaymentRecorded` with a `settles` ref to the invoice. The payee's signature is not required. A payer-side `settles` ref also acknowledges the invoice (E1). The payee may add `PaymentConfirmed` as corroboration, or open a dispute against the link. When payment precedes the invoice, the issuer links afterwards with a `settledBy` ref (see `01-events.md`). An optional profile may add a reference contract that emits the invoice id alongside the transfer.
 

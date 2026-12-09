@@ -76,8 +76,8 @@ Evidence is never required. Grades describe what exists.
 |---|---|
 | E0 | Self-asserted: signed by its issuer only |
 | E1 | Counterparty-acknowledged: a matching event from the other party |
-| E2 | Settlement-evidenced: the settlement is independently checkable by the verifier: a public-chain transaction, or an off-chain payment backed by an operator signature (see `03-signing-anchoring.md`) |
-| E3 | Independently attested: an attester, regulator or resolver signed a statement about it, including an attested import of an off-chain payment record |
+| E2 | Settlement-evidenced: the verifier can check the settlement independently, from public data or from an operator-signed record (see `03-signing-anchoring.md`) |
+| E3 | Independently attested: an attester, regulator or resolver signed a statement about it, including an attested import of a payment record |
 
 A verifier may weight grades but not reinterpret them. Provenance is not truth: an E2 payment proves value moved between two addresses, not that goods were delivered, that it was for this invoice, or that the parties are unrelated.
 

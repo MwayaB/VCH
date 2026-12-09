@@ -42,9 +42,9 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
   "invoiceNo": "INV-2026-0142",
   "issuer": "did:web:shop.example",
   "recipient": { "did": "did:pkh:eip155:8453:0xBuyer...", "hint": "optional label" },
-  "currency": "USDC",
-  "amount": "125.50",
-  "lines": [{ "desc": "Maize flour 50kg", "qty": "5", "unitPrice": "25.10" }],
+  "currency": "MWK",
+  "amount": "125500.00",
+  "lines": [{ "desc": "Maize flour 50kg", "qty": "5", "unitPrice": "25100.00" }],
   "issueDate": "2026-12-07",
   "terms": { "net": 14, "dueDate": "2026-12-21" },
   "related": [],
@@ -57,11 +57,16 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
     }
   ],
   "disputeTerms": { "resolvers": ["did:web:adr.example"] },
-  "settlementPreference": [{ "chain": "eip155:8453", "asset": "USDC", "payTo": "0xShop..." }]
+  "settlementPreference": [
+    { "method": "eip155:100", "asset": "eip155:100/erc20:0x...", "payTo": "0xShop..." },
+    { "method": "mobile-money/airtel-mw", "payTo": "<issuer account>" }
+  ]
 }
 ```
 
 `documents[].cid` locates the ciphertext. `documents[].commit` is `SHA-256(salt || plaintext)` so it cannot be guessed from the digest, and lets the holder prove which plaintext the event committed to. `documents` is an ordinary payload field and can be hidden or revealed independently.
+
+`settlementPreference` lists the issuer's accepted ways to pay. Each entry has a `method` (a chain id or a rail id, see `03-signing-anchoring.md`), an optional `asset`, and `payTo`. A payer may use any listed method. The issuer accepts each listed method at par with the invoice currency, so a kwacha token listed on an MWK invoice counts as MWK. Settling at any other rate needs a conversion record, which v0.1 does not define.
 
 ## PaymentRecorded
 
@@ -72,37 +77,34 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
   "amount": "125.50",
   "currency": "USDC",
   "settlement": {
-    "type": "chain-tx",
-    "chain": "eip155:8453",
-    "txHash": "0x...",
-    "logIndex": 3
+    "method": "eip155:8453",
+    "ref": { "txHash": "0x...", "logIndex": 3 }
   },
   "purpose": "optional self-declared tag"
 }
 ```
 
-With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoice id>" }]`. Without one, `refs` is empty. `logIndex` is present for token transfers and omitted for native-asset transfers (for example xDAI on Gnosis Chain), where the verifier checks the transaction's `from`, `to` and `value` instead. For a token, `currency` is its CAIP-19 asset id, for example `eip155:100/erc20:0x...`. Other chains define their own locator in a chain profile. See `03-signing-anchoring.md`.
+With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoice id>" }]`. Without one, `refs` is empty. `logIndex` is present for token transfers and omitted for native-asset transfers (for example xDAI on Gnosis Chain), where the verifier checks the transaction's `from`, `to` and `value` instead. For a token, `currency` is its CAIP-19 asset id, for example `eip155:100/erc20:0x...`. `method` is a CAIP-2 chain id or a namespaced rail id. The core treats them the same way: the method's profile defines `ref` and how a verifier checks it. See `03-signing-anchoring.md`.
 
-**Parties.** `payer` and `payee` are each a DID, or an account reference for rails where parties have no DID:
+**Parties.** `payer` and `payee` are each a DID, or an account reference for methods where parties have no DID:
 
 ```json
-{ "account": { "rail": "mobile-money/airtel-mw", "commit": "sha256:..." } }
+{ "account": { "method": "mobile-money/airtel-mw", "commit": "sha256:..." } }
 ```
 
 `commit` is a salted commitment to the account identifier (for example a phone number). The salt is shared only with a verifier who needs it. An unsalted hash is not enough, since phone numbers are easy to enumerate.
 
-**Off-chain settlement.** For a payment on a rail with no public ledger:
+**A payment with no public ledger.** The same shape, with a rail method and optional evidence:
 
 ```json
 {
-  "payer": { "account": { "rail": "mobile-money/airtel-mw", "commit": "sha256:..." } },
+  "payer": { "account": { "method": "mobile-money/airtel-mw", "commit": "sha256:..." } },
   "payee": "did:web:shop.example",
   "amount": "12000.00",
   "currency": "MWK",
   "settlement": {
-    "type": "offchain",
-    "rail": "mobile-money/airtel-mw",
-    "reference": "...",
+    "method": "mobile-money/airtel-mw",
+    "ref": { "reference": "..." },
     "evidence": null
   }
 }
@@ -115,7 +117,7 @@ With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoic
 { "type": "attestation", "issuer": "did:web:importer.example", "credential": "eyJ..." }
 ```
 
-The core defines how an event cites an off-chain payment and how that citation is graded (see `03-signing-anchoring.md`). How a given rail's statements and receipts are parsed and authenticated is defined by a rail profile.
+The core defines how an event cites a payment and how the citation is graded (see `03-signing-anchoring.md`). How a given method's records are parsed and authenticated is defined by that method's profile.
 
 ## LoanOriginated (essentials)
 

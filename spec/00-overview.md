@@ -31,7 +31,7 @@ Financial history is locked inside whichever institution observed it. People and
 
 ## Streams, not a global ledger
 
-Each signer (merchant, lender, individual, resolver) keeps its own stream: events numbered 0, 1, 2... each carrying the id of its predecessor. This gives gap and fork detection per signer without a shared database, and anyone can do the anchoring. Subject-centric views ("everything about this person") are built by **indexers** that follow streams naming a subject. Indexers are a convenience, never a source of truth.
+Each signer (an individual, a business, a lender, a resolver) keeps its own stream: events numbered 0, 1, 2... each carrying the id of its predecessor. This gives gap and fork detection per signer without a shared database, and anyone can do the anchoring. Subject-centric views ("everything about this person") are built by **indexers** that follow streams naming a subject. Indexers are a convenience, never a source of truth.
 
 ## Data flow
 
@@ -47,28 +47,29 @@ Each signer (merchant, lender, individual, resolver) keeps its own stream: event
 
 **Payments need no obligation.** A `PaymentRecorded` may reference an invoice or agreement, or nothing. An unreferenced payment can carry an optional self-declared purpose tag (salary, gift, remittance, capital...). Interpreters treat it as unclassified evidence. The protocol has no separate non-commercial event family.
 
-**Out of scope:** scoring, legal judgments, KYC procedures, fiat-rail integrations, regulatory logic. Deployers apply local rules through profiles.
+**Out of scope:** scoring, legal judgments, KYC procedures, connecting to payment rails (the spec defines how their payments are cited and graded, not how to integrate with them), regulatory logic. Deployers apply local rules through profiles.
 
 ## Roles
 
-- **Party:** either side of a transaction (issuer and recipient, payer and payee). Individuals and businesses are the same kind of party. Nothing in the protocol distinguishes a merchant from a customer.
-- **Verifier:** anyone who checks a presentation: a lender, a regulator, a counterparty. A verifier is not a side of the transaction.
+Roles come from what a party does in a transaction, not from what kind of entity it is. Individuals and businesses are the same kind of party, and one party often holds several roles: a business is an issuer when it sells and a payer when it buys.
+
+- **Issuer:** creates the invoice and is usually the payee.
+- **Payer:** settles the invoice, and signs the payment that references it.
+- **Verifier:** checks a presentation in order to rely on it: a lender, a regulator, a counterparty. A verifier is not a side of the transaction.
 - **Attester:** signs statements about events or identities (identity providers, statement importers, auditors).
 - **Resolver:** rules on disputes under a verifiable authority credential.
 - **Host:** stores, anchors or serves events on a party's behalf.
 
-A financial institution is a party when it originates a loan, and a verifier when it assesses one. Trade credit between businesses is expressed through invoice terms, not loan events.
+An issuer and a payer are the two parties to a transaction. A financial institution is a party when it originates a loan, and a verifier when it assesses one. Trade credit between businesses is expressed through invoice terms, not loan events.
 
 ## Participants and incentives
 
-| Participant | Why issue, verify or maintain records | Friction |
+| Role | Why issue, verify or maintain records | Friction |
 |---|---|---|
-| Individuals | Portable proof of reliability, bargaining power over providers | Key management |
-| Merchants | Faster payment, access to working-capital finance, tax-ready records | Integration effort; ship POS and accounting plugins |
-| Lenders (banks, MFIs, fintechs) | Cheaper underwriting of thin-file customers, independent verification | Fear of losing a data moat |
-| Landlords, schools, suppliers | Fewer arrears when payers value a visible record | Low technical capacity; hosted signers |
-| Revenue authorities, regulators | Better commercial records, auditable dispute trail | Access only by consent or statutory route |
-| Identity providers, resolvers | Fees for attestations and rulings | Liability; scoped assurance levels |
-| Developers, data services | Open rails, no permission needed, paid per call | Stable schemas |
+| Issuers (individuals or businesses that issue invoices) | Faster payment, tax-ready records, access to finance | Integration effort. Ship plugins for billing and payment apps, and hosted signers for low-capacity issuers |
+| Payers (those who settle invoices) | Proof of payment, a portable record of reliability, bargaining power over providers | Key management. Many payers will have no wallet at first |
+| Verifiers (lenders, revenue authorities, regulators, counterparties) | Lenders: cheaper underwriting of thin-file customers and independent verification. Authorities: better commercial records and an auditable dispute trail | Fear of losing a data moat. Access to personal history only by consent or a statutory route |
+| Attesters and resolvers (identity providers, statement importers, dispute resolvers) | Fees for attestations and rulings | Liability; scoped assurance levels |
+| Hosts and developers (storage, anchoring, indexing, apps, data services) | Open rails, no permission needed, paid per call | Stable schemas |
 
-**Feedback loop.** Invoices and payments produce evidence at near-zero marginal cost. Evidence lowers screening cost for lenders. Cheaper credit raises transaction volume. More volume produces more evidence. The loop only starts if merchants and payment providers benefit first, so tooling should lead with invoicing and tax-ready exports.
+**Feedback loop.** Invoices and payments produce evidence at near-zero marginal cost. Evidence lowers screening cost for lenders. Cheaper credit raises transaction volume. More volume produces more evidence. The loop only starts if businesses and payment providers benefit first, so tooling should lead with invoicing and tax-ready exports.
