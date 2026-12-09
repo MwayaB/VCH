@@ -79,7 +79,7 @@ Status: the on-chain profile is concrete. The mobile money and bank profiles are
 
 ## Cash and unrecorded methods
 
-`{ "method": "cash", "ref": {} }`, with no evidence. Nobody can check a cash payment independently, so it is E0: a claim by the signer. Counterparty acknowledgement adds E1, through the payer's signed `settles` ref or `InvoiceAccepted`, or the payee's `PaymentConfirmed`. The value of cash in a history is mutual acknowledgement, not proof.
+`{ "method": "cash", "ref": {} }`, with no evidence. Nobody can check a cash payment independently, so it is E0: a claim by the signer. Counterparty acknowledgement adds E1, through the payer's signed `settles` ref or `InvoiceAccepted`, or the payee's `PaymentConfirmed`. The value of cash in a history is mutual acknowledgement, not proof. A tax receipt does not change how a cash payment is graded. It evidences the sale, whatever the method. See `12-receipts.md`.
 
 ## Adding a method
 

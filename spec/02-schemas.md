@@ -48,7 +48,7 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
   "issueDate": "2026-12-07",
   "terms": { "net": 14, "dueDate": "2026-12-21" },
   "related": [],
-  "receipts": [{ "scheme": "mra-eis", "number": "...", "url": "..." }],,
+  "receipts": [{ "scheme": "mra-eis", "number": "...", "url": "..." }],
   "documents": [
     {
       "cid": "bafy...",

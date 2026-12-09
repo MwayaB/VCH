@@ -65,3 +65,5 @@ Status: **accepted** (settled), **proposed** (my recommendation, awaiting confir
 - Formal schema for presentations, and whether a verifier can request more disclosures later without a full re-presentation.
 - Whether operators and banks offer signed transaction records or authenticated data access, and in what form (see `spec/11-settlement-methods.md`).
 - How an issuer proves control of a mobile money or bank account for the receiver check.
+- Whether a tax authority's receipt validation page returns machine-readable data that a verifier or attester can fetch, and under what access terms.
+- What share of target issuers are covered by a tax receipt scheme at all. Check against real merchants.

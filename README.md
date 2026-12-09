@@ -28,6 +28,8 @@ An open, royalty-free draft standard for portable, independently verifiable comm
 | `spec/08-services.md` | Service layer and optional x402 profile |
 | `spec/09-export-bundle.md` | Portable export format for moving history between hosts |
 | `spec/10-artifacts.md` | Envelopes, bundles, requests, responses and presentations, and how they differ |
+| `spec/11-settlement-methods.md` | How payments are cited and graded for on-chain, mobile money, bank and cash settlement |
+| `spec/12-receipts.md` | Tax-authority receipts as event-level evidence |
 | `examples/live-demo.md` | Plan for the end-to-end live demo |
 | `DECISIONS.md` | Decision log and open questions |
 | `contracts/Anchor.sol` | The only on-chain component |
