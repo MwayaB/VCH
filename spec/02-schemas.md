@@ -48,6 +48,7 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
   "issueDate": "2026-12-07",
   "terms": { "net": 14, "dueDate": "2026-12-21" },
   "related": [],
+  "receipts": [{ "scheme": "mra-eis", "number": "...", "url": "..." }],,
   "documents": [
     {
       "cid": "bafy...",
@@ -80,10 +81,12 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
     "method": "eip155:8453",
     "ref": { "txHash": "0x...", "logIndex": 3 }
   },
+  "receipts": [{ "scheme": "mra-eis", "number": "...", "url": "..." }],
   "purpose": "optional self-declared tag"
 }
 ```
 
+`receipts` is optional, and `url` within it is optional. Either side may cite receipts, an issuer in `InvoiceIssued` and a payer in `PaymentRecorded`. A receipt is graded on its own and never changes how the settlement is graded (see `12-receipts.md`).
 With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoice id>" }]`. Without one, `refs` is empty. `logIndex` is present for token transfers and omitted for native-asset transfers (for example xDAI on Gnosis Chain), where the verifier checks the transaction's `from`, `to` and `value` instead. For a token, `currency` is its CAIP-19 asset id, for example `eip155:100/erc20:0x...`. `method` is a CAIP-2 chain id or a namespaced rail id. The core treats them the same way: the method's profile defines `ref` and how a verifier checks it. See `03-signing-anchoring.md`.
 
 **Parties.** `payer` and `payee` are each a DID, or an account reference for methods where parties have no DID:

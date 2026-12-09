@@ -56,6 +56,10 @@ An invoice is a lightweight artifact that originates a commercial transaction.
 - **Overdue** is derived from the due date and the verifier's clock, never recorded.
 - Paid means `payments - refunds + credits >= amount`. Overpayment is flagged, not rejected.
 
+## Receipts
+
+An event may cite tax-authority receipts in a `receipts` list. A receipt evidences the commercial transaction, not the payment method, and is graded separately from settlement. See `12-receipts.md`.
+
 ## Loans
 
 `Originated -> Active -> (Delinquent) -> (Defaulted) -> Closed`. Delinquent is derived from the schedule and missing `RepaymentRecorded` events.
