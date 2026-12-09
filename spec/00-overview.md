@@ -67,9 +67,9 @@ An issuer and a payer are the two parties to a transaction. A financial institut
 | Role | Why issue, verify or maintain records | Friction |
 |---|---|---|
 | Issuers (individuals or businesses that issue invoices) | Faster payment, tax-ready records, access to finance | Integration effort. Ship plugins for billing and payment apps, and hosted signers for low-capacity issuers |
-| Payers (those who settle invoices) | Proof of payment, a portable record of reliability, bargaining power over providers | Key management. Many payers will have no wallet at first |
+| Payers (those who settle invoices) | A commercial history that was previously invisible or untracked, proof of payment, bargaining power over providers | Key management. Many payers will have no wallet at first |
 | Verifiers (lenders, revenue authorities, regulators, counterparties) | Lenders: cheaper underwriting of thin-file customers and independent verification. Authorities: better commercial records and an auditable dispute trail | Fear of losing a data moat. Access to personal history only by consent or a statutory route |
 | Attesters and resolvers (identity providers, statement importers, dispute resolvers) | Fees for attestations and rulings | Liability; scoped assurance levels |
 | Hosts and developers (storage, anchoring, indexing, apps, data services) | Open rails, no permission needed, paid per call | Stable schemas |
 
-**Feedback loop.** Invoices and payments produce evidence at near-zero marginal cost. Evidence lowers screening cost for lenders. Cheaper credit raises transaction volume. More volume produces more evidence. The loop only starts if businesses and payment providers benefit first, so tooling should lead with invoicing and tax-ready exports.
+**Feedback loop.** Invoices and payments produce evidence at near-zero marginal cost. Evidence lowers screening cost for lenders. Cheaper credit raises transaction volume. More volume produces more evidence. The loop only starts if the economic actors themselves benefit. Issuers get tax-ready records. Payers get a commercial history that was previously invisible or untracked. A payer only gains that if the issuer records the transaction, so tooling should lead with invoicing and tax-ready exports.
