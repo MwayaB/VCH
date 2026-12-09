@@ -24,11 +24,11 @@ The public demo follows a complete commercial lifecycle: a merchant issues an in
 
 **2. The link.** The buyer opens the invoice link. Viewing creates no event. The buyer's browser creates the buyer's key on the first action. Host A never holds it.
 
-**3. Respond.** The buyer accepts (`buyer.accepted`), rejects, or disputes. Acknowledging receipt without accepting is not a separate claim and has no event.
+**3. Respond.** The buyer accepts (`obligation.accepted`), rejects, or disputes. Acknowledging receipt without accepting is not a separate claim and has no event.
 
 **4. Pay.** The buyer pays in the demo token. The buyer signs `PaymentRecorded` with a `settles` ref to the invoice. A verifier checks the chain, and the `payment.settled` claim shows an observation.
 
-**5. Contribute.** Either party attaches evidence to a specific claim with `EvidenceRecorded`: the merchant a delivery note (`goods.delivered`), the buyer a receipt copy. Responses to a dispute are events too. Everything is signed, attributable and anchored.
+**5. Contribute.** Either party attaches evidence to a specific claim with `EvidenceRecorded`: the merchant a delivery note (`performance.completed`), the buyer a receipt copy. Responses to a dispute are events too. Everything is signed, attributable and anchored.
 
 **6. Dispute variant.** The merchant invoices 120. The buyer pays the agreed 100 and opens a dispute on the amount. The claim shows as disputed, not adverse. The mock resolver rules, and the invoice reduces to settled at 100 with the full history visible.
 

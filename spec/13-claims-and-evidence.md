@@ -4,7 +4,7 @@ Status: draft. This replaces the single E0 to E3 grade with evidence recorded pe
 
 ## Why
 
-One scale cannot describe different things. An invoice event asserts several claims: that an obligation exists, that the buyer accepted it, that goods were delivered, that value moved, that a tax authority registered a document. Each is supported by different evidence from different parties. A grade on the event hides which claim is supported, and by what.
+One scale cannot describe different things. A single obligation involves several claims: that it exists, that the other party accepted it, that the counter-performance was completed, that value moved, that a tax authority registered a document. Each is supported by different evidence from different parties. A grade on the event hides which claim is supported, and by what.
 
 ## Five separate concerns
 
@@ -18,21 +18,59 @@ One scale cannot describe different things. An invoice event asserts several cla
 
 Each concern is created by a different party and changes independently, which is why they cannot be merged into one grade.
 
+## Obligations and roles
+
+Most commercial and financial claims concern an **obligation**: one party owes another a sum of money, in exchange for something else.
+
+- The **obligor** owes the money and receives the counter-performance.
+- The **obligee** is owed the money and owes the counter-performance.
+- The **asserter** is whichever party states the obligation. It is not always the obligee.
+
+| Domain | Obligation | Obligee | Obligor | Counter-performance | Asserter |
+|---|---|---|---|---|---|
+| Commerce | Invoice | Seller | Buyer | Goods or services delivered | Obligee |
+| Employment | Pay statement | Employee | Employer | Work performed | Obligor |
+| Rent | Rent due | Landlord | Tenant | Housing provided | Obligee |
+| Tuition | Fee | School | Parent or student | Teaching | Obligee |
+| Loan | Instalment | Lender | Borrower | Funds advanced earlier | Obligee |
+
+The core claims are role-neutral, so the same vocabulary covers all of these. Profiles add domain names and extra claims.
+
 ## Claims
 
 A closed core vocabulary. Extensions use namespaced names.
 
 | Claim | Meaning | Asserted by |
 |---|---|---|
-| `supply.invoiced` | An obligation exists: goods or services for an amount | The issuer, in `InvoiceIssued` |
-| `buyer.accepted` | The payer accepts, or rejects, the obligation | The payer, in `InvoiceAccepted` or `InvoiceRejected` |
+| `obligation.asserted` | An obligation exists: the obligor owes the obligee an amount on stated terms | The asserter named in the event |
+| `obligation.accepted` | The counterparty to the asserter accepts the obligation as stated | The counterparty |
+| `performance.completed` | The obligee's counter-performance was completed: goods delivered, services rendered, work performed, housing provided | The obligee. The obligor may corroborate |
+| `payment.settled` | Value moved from the payer to the payee | The payer (`PaymentRecorded`) and the payee (`PaymentConfirmed`) |
 | `fiscal.registered` | A tax authority registered a fiscal document with these details | Either party, by citing evidence |
-| `goods.delivered` | The goods or services were delivered | The issuer. The payer may corroborate |
-| `payment.settled` | Value moved from payer to payee | The payer (`PaymentRecorded`) and the payee (`PaymentConfirmed`) |
 
-Loan claims follow the same pattern and are defined later. One event may carry several claims. A claim nobody asserts has no status.
+A rejection is recorded as the counterparty's contradiction of `obligation.asserted`, not as a separate claim. One event may carry several claims. A claim nobody asserts has no status.
 
-**What `fiscal.registered` is not.** A tax authority's validation supports only fiscal registration. It is not proof of supply, acceptance, delivery or payment.
+**What `fiscal.registered` is not.** A tax authority's validation supports only fiscal registration. It is not proof that the obligation exists, was accepted, was performed or was paid.
+
+### Events and the claims they assert
+
+| Event | Claim | Asserter's role |
+|---|---|---|
+| `InvoiceIssued` | `obligation.asserted` | Obligee |
+| `InvoiceAccepted` | `obligation.accepted` | Obligor |
+| `InvoiceRejected` | Contradicts `obligation.asserted` | Obligor |
+| `PayStatementIssued` (employment profile) | `obligation.asserted` | Obligor |
+| `PayStatementAcknowledged` (employment profile) | `obligation.accepted` | Obligee |
+| `LoanOriginated` | `obligation.asserted` | Obligee |
+| `PaymentRecorded` | `payment.settled` | Payer |
+| `PaymentConfirmed` | `payment.settled` | Payee |
+| `RepaymentRecorded` | `payment.settled` | Per the loan profile |
+
+An event that asserts an obligation is an **obligation event**. `settles` refs point at obligation events. Credit notes and refunds are new assertions that reduce what is owed. Reducers derive the amount outstanding from them.
+
+### Profiles
+
+A profile may show the core claims under domain names (a commerce profile can display `obligation.asserted` as "invoiced") and may add namespaced claims, such as `employment.active` or `pay.accrued`. Verification reports always use the core names, so a verifier can read any domain's report.
 
 ## Evidence
 
@@ -115,18 +153,31 @@ Verification reports claim status, not a grade. For each claim:
 
 The fields are facts, not a ranking. A verifier or bureau applies its own acceptance policy to them. No letter, no score.
 
-## Worked example
+## Worked examples
+
+A commerce invoice:
 
 ```
 invoice INV-142
-  supply.invoiced      asserted by the issuer (signed, anchored)
-  buyer.accepted       asserted by the payer (signed)
-  fiscal.registered    evidence: payer's copy of the receipt, QR payload verbatim
-                       observation: authority lookup by attester X, confirmed, fields match
-                       needs: issuer DID bound to the receipt's tax ID
-  goods.delivered      no assertion, no evidence
-  payment.settled      asserted by the payer; evidence: chain reference;
-                       observation: verifier's own chain check, confirmed
+  obligation.asserted    asserted by the obligee (the seller), signed, anchored
+  obligation.accepted    asserted by the obligor (the buyer), signed
+  fiscal.registered      evidence: buyer's copy of the receipt, QR payload verbatim
+                         observation: authority lookup by attester X, confirmed, fields match
+                         needs: the seller's DID bound to the receipt's tax ID
+  performance.completed  no assertion, no evidence
+  payment.settled        asserted by the buyer; evidence: chain reference;
+                         observation: verifier's own chain check, confirmed
+```
+
+A pay statement (employment profile):
+
+```
+pay statement, March
+  obligation.asserted    asserted by the obligor (the employer), signed
+  obligation.accepted    asserted by the obligee (the employee)
+  performance.completed  no assertion
+  payment.settled        asserted by the employer; evidence: bank reference;
+                         observation: attested statement import
 ```
 
 ## Neutrality

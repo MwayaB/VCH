@@ -2,7 +2,7 @@
 
 Status: draft. The scheme notes are understood from public summaries of Malawi's Electronic Invoicing System and have to be confirmed against the tax authority's own developer documentation.
 
-A fiscal receipt supports one claim: `fiscal.registered`. A tax authority registered a document with these details. It is not proof of supply, acceptance, delivery or payment (see `13-claims-and-evidence.md`).
+A fiscal receipt supports one claim: `fiscal.registered`. A tax authority registered a document with these details. It is not proof that an obligation exists, was accepted, was performed or was paid (see `13-claims-and-evidence.md`).
 
 ## Evidence sources
 
