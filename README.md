@@ -1,46 +1,83 @@
-# VCH: Verifiable Commercial History
+# VCH — Verifiable Commercial History
 
-An open, royalty-free draft standard for portable, independently verifiable commercial and financial history, built on public EVM chains.
+An open, royalty-free protocol for representing, verifying and exchanging economic activity across organisational boundaries.
 
-> **Status:** v0.1 draft (protocol spec). Reference implementation and demo are next. The name is a placeholder.
+> **Status:** v0.1 draft (protocol specification). Reference implementation and live demonstration in development. The name is a placeholder.
 
-## The idea
+## The proposition
 
-- Every economic fact is a **signed event**: a claim by one signer. Nothing is overwritten. Corrections and disputes are new events that reference old ones.
-- Each signer keeps a hash-chained **stream**. Batches of event ids are committed on-chain as **Merkle roots**. The chain proves *existed before T* and *unaltered*, nothing else.
-- Documents and payloads live **off-chain and encrypted**. Provenance is a hash chain: document, event, Merkle root, on-chain log.
-- **State is derived** (paid, overdue, defaulted, disputed) by deterministic reducers over events. Anyone can recompute it.
-- Holders **present** chosen events or attested summaries. Lenders apply their own models. There is no protocol-level score.
-- Supporting evidence is **always optional**. Evidence grades are derived from whatever exists; nothing is demanded.
+Economic activity is recorded across accounting systems, payment networks, payroll platforms and institutional databases. These records are useful within their respective environments but are not inherently interoperable, independently verifiable or portable.
 
-## Repo map
+VCH provides a common evidence layer for economic events, making economic activity machine-legible.
+
+It defines how events are structured, signed, linked, verified, stored and selectively disclosed, allowing independently operated systems to exchange and consume verifiable commercial histories without requiring a shared platform or trusted intermediary.
+
+## What it enables
+
+Verifiable economic histories can support automation across organisational boundaries, including:
+
+- **Accounting:** Invoice and payment reconciliation across different systems.
+- **Procurement:** Supplier verification and commercial history.
+- **Credit:** Evidence-based assessment of business activity and payment behaviour.
+- **Payroll:** Portable employment and income histories.
+- **Auditing and compliance:** Independent verification of commercial records.
+- **AI and automation:** Software agents that consume verified economic evidence to coordinate commercial workflows.
+
+These are potential applications built on the protocol, not services provided by VCH itself.
+
+## How it works
+
+VCH provides mechanisms for:
+
+- **Events:** Structured representations of economic activity and relationships.
+- **Signing:** Cryptographic attribution and authenticity.
+- **Evidence:** Supporting documents, attestations and provenance.
+- **Anchoring:** Merkle commitments to public EVM-compatible blockchains.
+- **Reducers:** Deterministic derivation of commercial state from verified events.
+- **Privacy:** Encryption and selective disclosure.
+- **Portability:** Exportable histories that can move between independent hosts.
+
+VCH is not an accounting system, payment network, credit bureau or centralised registry. It complements existing infrastructure rather than replacing it.
+
+Cryptographic verification establishes authenticity and integrity, not necessarily the truth of an underlying claim.
+
+## Live demonstration
+
+The planned end-to-end demonstration follows a single commercial transaction:
+
+**Invoice → Payment → Signing → Anchoring → History retrieval → Independent verification**
+
+The objective is to demonstrate how economic events can form a portable, independently verifiable commercial history.
+
+See [`examples/live-demo.md`](examples/live-demo.md).
+
+## Specification
 
 | Path | Contents |
 |---|---|
-| `spec/00-overview.md` | Principles, layers, scope, incentives |
-| `spec/01-events.md` | Envelope, event taxonomy, lifecycles, evidence grades |
-| `spec/02-schemas.md` | Canonical shapes for core events |
-| `spec/03-signing-anchoring.md` | Canonicalisation, signatures, Merkle tree, anchor contract, document provenance, verification algorithm |
-| `spec/04-identity.md` | Identifiers, wallet and identity proofs, key recovery |
-| `spec/05-disputes.md` | Dispute events, rules, resolver authority |
-| `spec/06-privacy.md` | Encryption, selective disclosure, completeness |
-| `spec/07-threat-model.md` | Assumptions and threats |
-| `spec/08-services.md` | Service layer and optional x402 profile |
-| `spec/09-export-bundle.md` | Portable export format for moving history between hosts |
-| `spec/10-artifacts.md` | Envelopes, bundles, requests, responses and presentations, and how they differ |
-| `spec/11-settlement-methods.md` | How payments are cited and graded for on-chain, mobile money, bank and cash settlement |
-| `spec/12-receipts.md` | Tax-authority receipts as event-level evidence |
-| `examples/live-demo.md` | Plan for the end-to-end live demo |
-| `DECISIONS.md` | Decision log and open questions |
-| `contracts/Anchor.sol` | The only on-chain component |
-| `schemas/` | JSON Schemas (Phase B) |
+| [`spec/`](spec/) | Protocol specification, covering events, schemas, identity, signing, evidence, privacy, disputes, settlement, reducers and hosting. |
+| [`contracts/Anchor.sol`](contracts/Anchor.sol) | On-chain anchoring contract. |
+| [`schemas/`](schemas/) | JSON Schemas (Phase B). |
+| [`DECISIONS.md`](DECISIONS.md) | Decision log and open questions. |
+| [`PHASE-A-CLOSURE.md`](PHASE-A-CLOSURE.md) | Protocol specification phase closure. |
+| [`PHASE-B-SCOPE.md`](PHASE-B-SCOPE.md) | Schemas and tooling scope. |
+| [`examples/live-demo.md`](examples/live-demo.md) | End-to-end demonstration plan. |
 
-## Roadmap
+## Development
 
-- [x] Phase A: protocol specification
-- [ ] Phase B: JSON Schemas, signer and verifier library, reducers, dispute flows, tests (TypeScript)
-- [ ] Phase C: demo (invoice, payment, anchor, proof of history, lender verification, dispute)
+- **Phase A — Protocol specification:** Closed. See [`PHASE-A-CLOSURE.md`](PHASE-A-CLOSURE.md).
+- **Phase B — Schemas and tooling:** Next implementation phase. See [`PHASE-B-SCOPE.md`](PHASE-B-SCOPE.md).
+- **Live demonstration:** In development.
+
+## Contributing
+
+Technical reviews, implementation experiments and contributions are welcome, particularly around event modelling, accounting integrations, evidence verification, privacy, independent hosting and cross-organisational automation.
+
+Consult [`DECISIONS.md`](DECISIONS.md) before proposing substantial protocol changes.
 
 ## License
 
-Apache-2.0
+Intended licensing:
+- Specification: CC0-1.0.
+- Code: Apache-2.0.
+- Royalty-free implementation commitment.
