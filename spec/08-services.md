@@ -2,7 +2,7 @@
 
 ## Service layer
 
-Verification, indexing, attestation, resolution and assessment services publish a service descriptor listing endpoints and accepted `paymentOptions` (`free`, `api-key`, `contract`, `x402`). The core spec never names a payment method. Hosting services SHOULD support export in the bundle format (`09-export-bundle.md`) so subjects can leave without a custom migration.
+Verification, indexing, attestation, resolution and assessment services publish a service descriptor listing endpoints and accepted `paymentOptions` (`free`, `api-key`, `contract`, `x402`). The core spec never names a payment method. Hosting services are optional (`15-hosts-and-locators.md`). They SHOULD support export in the bundle format (`09-export-bundle.md`) so subjects can leave without a custom migration, and MUST NOT hold content exclusively.
 
 ## x402 as an optional profile
 

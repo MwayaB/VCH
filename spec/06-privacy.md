@@ -11,8 +11,21 @@
 - Per-field salted digests (SD-JWT style), salts at least 128 bits, so low-entropy values like amounts or names cannot be guessed from digests.
 - The issuer MUST wrap the content key for every subject the event names. The subject can always read their own records.
 - No personal data, wallet addresses or amounts appear in anchors.
-- Presentations are short-lived and audience-bound (nonce, verifier id, expiry). Revoking access stops future access; it cannot recall what was already disclosed.
+- Presentations are short-lived and audience-bound (nonce, verifier id, expiry). Revoking an authorisation stops future access; it cannot recall what was already disclosed.
+- A request's purpose, scope and expiry are shown to the holder before they agree. Profile requests and responses are not anchored. Holders and verifiers keep their own logs, and a verifier's report is its audit trail.
 - Supporting evidence and documents are optional. Whoever holds them decides whether to present them.
+
+## Access, authorisation and consent
+
+Three different things let someone read content. They are separate and none implies another.
+
+| Mechanism | Who it serves | What it is | Where it lives |
+|---|---|---|---|
+| Key wrapping | A subject of an event | The technical ability to decrypt its own records | Delivered with the event (`01-events.md`) |
+| Request response | One verifier, one request | The holder's agreement to a specific request, shown to the holder before agreeing | The response and presentation (`10-artifacts.md`) |
+| Authorisation | One named verifier, standing | A scoped, time-limited permission for repeated or continuing access | `AuthorisationGranted` and `AuthorisationRevoked` in the holder's stream (`14-reducers.md`) |
+
+A request under a standing authorisation MUST cite it and stay inside its scope and validity. Revoking an authorisation stops future releases. It cannot recall what was already disclosed. Enforcement is by whoever releases data, and the verifier keeps the grant as part of its audit trail. Events that name other parties: the holder's disclosure is the holder's own act, governed by law and by what the originating party chose to include. The protocol asks for no counterparty consent. A party that wants to restrict onward disclosure should keep the field out of the event or encrypt it to chosen recipients.
 
 ## Disclosure mechanisms
 

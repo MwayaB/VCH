@@ -1,8 +1,8 @@
 # 02. Canonical schemas
 
-Informal shapes for agreement. Formal JSON Schemas go in `schemas/` in Phase B.
+Normative field lists and examples. Formal JSON Schemas go in `schemas/` in Phase B and MUST match this file.
 
-Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 code or a CAIP-19 asset id. Times are RFC 3339. Ids are `urn:vch:evt:sha256:<hex>`.
+Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 code or a CAIP-19 asset id. Times are RFC 3339. Dates are ISO 8601 calendar dates. Ids are `urn:vch:evt:sha256:<hex>`. Unknown payload fields are ignored by readers and covered by the digests like any other field.
 
 ## Envelope
 
@@ -15,7 +15,7 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
   "seq": 42,
   "prev": "urn:vch:evt:sha256:77ab...",
   "signer": "did:web:shop.example#key-1",
-  "subjects": ["did:web:shop.example", "did:pkh:eip155:8453:0xBuyer..."],
+  "subjects": ["did:web:shop.example", "did:pkh:eip155:100:0xBuyer..."],
   "refs": [],
   "claimedAt": "2026-12-07T09:00:00Z",
   "payloadCommitment": {
@@ -27,12 +27,57 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 }
 ```
 
-`payloadCommitment.digests` are SD-JWT-style: each is SHA-256 of `base64url(JSON([salt, name, value]))`. The holder reveals chosen `[salt, name, value]` triples. Public events may use `payload` instead.
+`payloadCommitment.digests` are SD-JWT-style: each is SHA-256 of `base64url(JSON([salt, name, value]))`. The holder reveals chosen `[salt, name, value]` triples. Public events may use `payload` instead. A `ref` is `{ "rel": "<rel>", "id": "<event id>" }`.
+
+## Payloads by event type
+
+"Required" fields MUST be present. "Refs" lists the required `rel` and the event type it points at.
+
+| Event | Signer | Required | Optional | Refs |
+|---|---|---|---|---|
+| `AgreementRecorded` | Either party | `parties`, `kind`, `effectiveFrom` | `terms`, `effectiveUntil`, `documents`, `disputeTerms` | `supersedes` (optional) |
+| `AgreementAccepted` | The other party | none | `note` | `acknowledges` the agreement |
+| `AgreementTerminated` | Either party | `effectiveOn`, `reason` | `note` | `terminates` the agreement |
+| `InvoiceIssued` | Issuer (obligee) | `issuer`, `amount`, `currency` | `invoiceNo`, `recipient`, `lines`, `issueDate`, `terms`, `related`, `documents`, `disputeTerms`, `settlementPreference` | `under` (optional), `settledBy` (optional) |
+| `ObligationAccepted` | The counterparty of the asserter | none | `note` | `acknowledges` an obligation event |
+| `ObligationRejected` | The counterparty of the asserter | none | `reason` | `rejects` an obligation event |
+| `InvoiceCancelled` | Issuer | none | `reason` | `about` the invoice |
+| `CreditNoteIssued` | Issuer | `amount`, `currency` | `reason`, `documents` | `about` the invoice |
+| `PerformanceRecorded` | Either party | none | `description`, `completedOn`, `documents` | `about` an obligation event |
+| `PaymentRecorded` | Payer | `payer`, `payee`, `amount`, `currency`, `settlement` | `purpose`, `documents` | `settles` an obligation event (optional) |
+| `PaymentConfirmed` | Payee | none | `receivedAt`, `note` | `acknowledges` the payment |
+| `RefundIssued` | Payee of the original payment | `amount`, `currency`, `settlement` | `reason` | `about` the original payment |
+| `LoanOriginated` | Lender (obligee) | `lender`, `borrower`, `principal`, `currency`, `schedule`, `cureDays` | `interest`, `disputeTerms`, `documents` | `under` (optional) |
+| `RepaymentRecorded` | Borrower or lender | `payer`, `payee`, `amount`, `currency`, `settlement` | `instalment` | `settles` the loan |
+| `DelinquencyNoticed` | Lender | `instalments`, `noticedOn` | `delivery` | `about` the loan |
+| `DefaultDeclared` | Lender | `instalments`, `declaredOn` | `basis` | `about` the loan |
+| `LoanRestructured` | Lender | `schedule`, `effectiveFrom` | `note` | `supersedes` the loan or an earlier restructuring |
+| `LoanClosed` | Lender | `reason` | `note` | `about` the loan |
+| `EvidenceRecorded` | Any party | `claim`, `kind`, `source`, `item` | `documents` | `evidences` the target event |
+| `ObservationRecorded` | Observer | `claim`, `procedure`, `observedAt`, `result` | `matched`, `mismatched`, `evidence`, `response` | `observes` the target event |
+| `IdentityAttested` | Attester | `credentialType`, `credentialDigest`, `subject`, `validFrom`, `validUntil`, `status` | `assurance` | none |
+| `AttestationRevoked` | Attester or delegator | `effectiveFrom`, `reason` | `note` | `revokes` an `IdentityAttested` or `AuthorityDelegated` event |
+| `WalletOwnershipProven` | Subject | `did`, `audience`, `nonce`, `expiresAt` | none | none |
+| `IdentityLinked` | One of the two DIDs | `a`, `b`, `relation`, `counterProof` | none | none |
+| `KeyRotated` | Stream owner, or a recovery set | `fromKey`, `toKey`, `effectiveFrom`, `mode` | `grace`, `approvals`, `timeLock` | none |
+| `AuthorityDelegated` | Delegator | `delegate`, `role`, `scope`, `validFrom`, `validUntil` | `maxDepth`, `note` | `supersedes` (optional) |
+| `AuthorisationGranted` | Holder | `verifier`, `scope`, `purpose`, `validUntil` | `validFrom`, `renewal` | none |
+| `AuthorisationRevoked` | Holder | `effectiveFrom` | `note` | `revokes` the grant |
+| `DisputeOpened` | A subject, or the signer | `kind` | `claim`, `statement`, `requestedRemedy`, `resolverPreference` | `disputes` the target event |
+| `DisputeResponded` | The respondent | `statement` | none | `about` the dispute |
+| `DisputeResolved` | Resolver | `outcome`, `effects`, `authorityCredential` | `decisionDocCommitment`, `appealWindowDays` | `resolves` the dispute |
+| `AppealFiled` | A party | `grounds` | none | `appeals` the resolution |
+| `DisputeWithdrawn` | The opener | none | `note` | `about` the dispute |
+| `CorrectionIssued` | The original signer | `fields`, `reason` | none | `supersedes` the corrected event |
+| `SubjectStatementAdded` | A subject | `statement` | none | `about` the event |
+| `StreamCheckpoint` | Stream owner | `stream`, `seq`, `head` | none | none |
+
+`claim` values are from the core vocabulary or a namespaced extension (`13-claims-and-evidence.md`). `kind`, `procedure` and `reason` values come from profiles or the code lists in the relevant spec file.
 
 ## InvoiceIssued: minimal
 
 ```json
-{ "issuer": "did:web:shop.example", "amount": "12.00", "currency": "USDC" }
+{ "issuer": "did:web:shop.example", "amount": "12.00", "currency": "MWK" }
 ```
 
 ## InvoiceIssued: full (all optional beyond the minimum)
@@ -41,14 +86,13 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 {
   "invoiceNo": "INV-2026-0142",
   "issuer": "did:web:shop.example",
-  "recipient": { "did": "did:pkh:eip155:8453:0xBuyer...", "hint": "optional label" },
+  "recipient": { "did": "did:pkh:eip155:100:0xBuyer...", "hint": "optional label" },
   "currency": "MWK",
   "amount": "125500.00",
   "lines": [{ "desc": "Maize flour 50kg", "qty": "5", "unitPrice": "25100.00" }],
   "issueDate": "2026-12-07",
   "terms": { "net": 14, "dueDate": "2026-12-21" },
   "related": [],
-  "receipts": [{ "scheme": "mra-eis", "number": "...", "url": "..." }],
   "documents": [
     {
       "cid": "bafy...",
@@ -65,7 +109,7 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 }
 ```
 
-`documents[].cid` locates the ciphertext. `documents[].commit` is `SHA-256(salt || plaintext)` so it cannot be guessed from the digest, and lets the holder prove which plaintext the event committed to. `documents` is an ordinary payload field and can be hidden or revealed independently.
+`documents[].cid` locates the ciphertext by content. `documents[].commit` is `SHA-256(salt || plaintext)` so it cannot be guessed from the digest, and lets the holder prove which plaintext the event committed to. `documents` is an ordinary payload field and can be hidden or revealed independently. No field in a payload is a URL a verifier needs.
 
 `settlementPreference` lists the issuer's accepted ways to pay. Each entry has a `method` (a chain id or a rail id, see `03-signing-anchoring.md`), an optional `asset`, and `payTo`. A payer may use any listed method. The issuer accepts each listed method at par with the invoice currency, so a kwacha token listed on an MWK invoice counts as MWK. Settling at any other rate needs a conversion record, which v0.1 does not define.
 
@@ -73,21 +117,19 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 
 ```json
 {
-  "payer": "did:pkh:eip155:8453:0xBuyer...",
+  "payer": "did:pkh:eip155:100:0xBuyer...",
   "payee": "did:web:shop.example",
-  "amount": "125.50",
-  "currency": "USDC",
+  "amount": "125500.00",
+  "currency": "eip155:100/erc20:0x...",
   "settlement": {
-    "method": "eip155:8453",
+    "method": "eip155:100",
     "ref": { "txHash": "0x...", "logIndex": 3 }
   },
-  "receipts": [{ "scheme": "mra-eis", "number": "...", "url": "..." }],
   "purpose": "optional self-declared tag"
 }
 ```
 
-`receipts` is optional, and `url` within it is optional. Either side may cite receipts, an issuer in `InvoiceIssued` and a payer in `PaymentRecorded`. A receipt is graded on its own and never changes how the settlement is graded (see `12-receipts.md`).
-With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoice id>" }]`. Without one, `refs` is empty. `logIndex` is present for token transfers and omitted for native-asset transfers (for example xDAI on Gnosis Chain), where the verifier checks the transaction's `from`, `to` and `value` instead. For a token, `currency` is its CAIP-19 asset id, for example `eip155:100/erc20:0x...`. `method` is a CAIP-2 chain id or a namespaced rail id. The core treats them the same way: the method's profile defines `ref` and how a verifier checks it. See `03-signing-anchoring.md`.
+With an obligation, the envelope carries `refs: [{ "rel": "settles", "id": "<obligation event id>" }]`. Without one, `refs` is empty. `settlement` is `{ method, ref }` and nothing else. Evidence for a settlement is recorded separately with `EvidenceRecorded` against the claim `payment.settled`. `logIndex` is present for token transfers and omitted for native-asset transfers (for example xDAI on Gnosis Chain), where the verifier checks the transaction's `from`, `to` and `value` instead. `method` is a CAIP-2 chain id or a namespaced rail id. The core treats them the same way: the method's profile defines `ref` and how a verifier checks it (`11-settlement-methods.md`).
 
 **Parties.** `payer` and `payee` are each a DID, or an account reference for methods where parties have no DID:
 
@@ -95,9 +137,9 @@ With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoic
 { "account": { "method": "mobile-money/airtel-mw", "commit": "sha256:..." } }
 ```
 
-`commit` is a salted commitment to the account identifier (for example a phone number). The salt is shared only with a verifier who needs it. An unsalted hash is not enough, since phone numbers are easy to enumerate.
+`commit` is a salted commitment to the normalised account identifier. The salt is shared only with a verifier who needs it. An unsalted hash is not enough, since phone numbers are easy to enumerate.
 
-**A payment with no public ledger.** The same shape, with a rail method and optional evidence:
+**A payment with no public ledger.** The same shape, with a rail method:
 
 ```json
 {
@@ -107,32 +149,137 @@ With an invoice, the envelope carries `refs: [{ "rel": "settles", "id": "<invoic
   "currency": "MWK",
   "settlement": {
     "method": "mobile-money/airtel-mw",
-    "ref": { "reference": "..." },
-    "evidence": null
+    "ref": { "reference": "..." }
   }
 }
 ```
-
-`evidence` is `null` or one of:
-
-```json
-{ "type": "operator-signature", "issuer": "did:web:operator.example", "jws": "eyJ..." }
-{ "type": "attestation", "issuer": "did:web:importer.example", "credential": "eyJ..." }
-```
-
-The core defines how an event cites a payment and how the citation is graded (see `03-signing-anchoring.md`). How a given method's records are parsed and authenticated is defined by that method's profile.
 
 ## LoanOriginated (essentials)
 
 `lender`, `borrower`, `principal`, `currency`, `schedule` (list of `{ due, amount }`), `cureDays`, optional `interest`, `disputeTerms`.
 
-## DisputeOpened (essentials)
+## AgreementRecorded
 
-`target` (event id), `kind` (`accuracy`, `amount`, `authenticity`, `unauthorised`, `identity_theft`, `other`), `claim` (commitment), `requestedRemedy`, optional `resolverPreference`.
+```json
+{
+  "parties": [
+    { "role": "landlord", "did": "did:web:landlord.example" },
+    { "role": "tenant", "did": "did:pkh:eip155:100:0xTenant..." }
+  ],
+  "kind": "rental",
+  "effectiveFrom": "2027-01-01",
+  "effectiveUntil": "2027-12-31",
+  "terms": { "rent": "150000.00", "currency": "MWK", "period": "month" }
+}
+```
 
-## DisputeResolved (essentials)
+`kind` is free text or a namespaced profile value. `AgreementTerminated.reason` is one of `expired`, `mutual`, `breach`, `other`.
 
-`dispute`, `outcome`, `effects` (machine-readable list), `authorityCredential`, `decisionDocCommitment`, `appealWindowDays`.
+## EvidenceRecorded
+
+```json
+{
+  "claim": "fiscal.registered",
+  "kind": "fiscal-receipt-copy",
+  "source": { "heldBy": "did:pkh:eip155:100:0xBuyer...", "capturedAt": "2026-12-08T09:30:00Z" },
+  "item": { "scheme": "mra-eis", "number": "...", "qrPayload": "<verbatim>", "origin": "online" },
+  "documents": [{ "cid": "bafy...", "commit": "sha256:..." }]
+}
+```
+
+Refs: `[{ "rel": "evidences", "id": "<target event id>" }]`. `kind` is defined by a profile (`document`, `fiscal-receipt-copy`, `chain-ref`, `operator-record`, `attestation`...). `source.heldBy` is the DID of whoever held or captured the item. Raw artefacts are kept verbatim and committed.
+
+## ObservationRecorded
+
+```json
+{
+  "claim": "fiscal.registered",
+  "procedure": "mra-eis/lookup",
+  "observedAt": "2026-12-08T10:00:00Z",
+  "result": "confirmed",
+  "matched": ["issuerTin", "amount", "date"],
+  "mismatched": [],
+  "evidence": "urn:vch:evt:sha256:...",
+  "response": { "commit": "sha256:..." }
+}
+```
+
+Refs: `[{ "rel": "observes", "id": "<target event id>" }]`. `result` is one of `confirmed`, `mismatch`, `not-found`, `cancelled`, `unreachable`. `evidence` optionally names the `EvidenceRecorded` event that was checked. `response.commit` commits to the raw response the observer saw.
+
+## Identity and authority
+
+```json
+{
+  "credentialType": "LegalEntity",
+  "credentialDigest": "sha256:...",
+  "subject": "did:web:shop.example",
+  "assurance": "A2",
+  "validFrom": "2026-12-01T00:00:00Z",
+  "validUntil": "2027-12-01T00:00:00Z",
+  "status": { "list": "https://kyc.example/status/7", "index": 412 }
+}
+```
+
+That is an `IdentityAttested` payload. It carries a digest of the credential and a status pointer, never personal data. `AttestationRevoked` carries `effectiveFrom`, `reason` (`superseded`, `holder-request`, `administrative`, `compromised`, `issued-in-error`) and optional `note`.
+
+`AuthorityDelegated`:
+
+```json
+{
+  "delegate": "did:key:z6Mk...#key-1",
+  "role": "representative",
+  "scope": { "eventTypes": ["InvoiceIssued", "CreditNoteIssued"], "maxAmount": "5000000.00", "currency": "MWK" },
+  "validFrom": "2026-12-01T00:00:00Z",
+  "validUntil": "2027-06-01T00:00:00Z",
+  "maxDepth": 0
+}
+```
+
+`role` is `signer`, `representative`, `recovery` or `custodian`. `maxDepth` is how many further delegations the delegate may make (0 means none).
+
+`KeyRotated`:
+
+```json
+{
+  "fromKey": "did:web:shop.example#key-1",
+  "toKey": "did:web:shop.example#key-2",
+  "effectiveFrom": "2026-12-09T00:00:00Z",
+  "mode": "self",
+  "grace": "PT0S"
+}
+```
+
+`mode` is `self` (signed by the old key) or `recovery` (signed by the recovery set named in an `AuthorityDelegated` with role `recovery`, with `approvals` and optional `timeLock`). `grace` is an ISO 8601 duration during which events signed by the old key and anchored late are still accepted.
+
+`IdentityLinked`: `{ "a": "<did>", "b": "<did>", "relation": "same-controller" | "succession", "counterProof": { "kid": "<b key>", "jws": "..." } }`. The envelope is signed by `a`. `counterProof` is `b`'s signature over the canonical link statement.
+
+## Authorisations
+
+```json
+{
+  "verifier": "did:web:bureau.example",
+  "scope": { "claims": ["payment.settled", "fiscal.registered"], "eventFamilies": ["invoice", "payment"], "from": "2026-01-01", "to": "2026-12-31" },
+  "purpose": "SME credit assessment",
+  "validFrom": "2026-12-09T00:00:00Z",
+  "validUntil": "2027-06-30T00:00:00Z",
+  "renewal": "on-request"
+}
+```
+
+That is an `AuthorisationGranted` payload. `subjects` is the holder and the verifier. `AuthorisationRevoked` has `refs: [{ "rel": "revokes", "id": "<grant id>" }]` and `effectiveFrom`. A revocation is never retroactive.
+
+## Disputes
+
+`DisputeOpened.kind` is one of `accuracy`, `amount`, `authenticity`, `unauthorised`, `identity_theft`, `other`. `DisputeResolved.outcome` is one of `RecordUpheld`, `RecordCorrected`, `RecordAnnulled`, `SettledByParties`, `Dismissed`. `effects` is a list from the closed vocabulary in `05-disputes.md`:
+
+```json
+{
+  "outcome": "RecordCorrected",
+  "effects": [ { "action": "setAmount", "target": "urn:vch:evt:sha256:...", "amount": "100.00" } ],
+  "authorityCredential": "eyJ...",
+  "appealWindowDays": 14
+}
+```
 
 ## Full-disclosure profile messages
 
@@ -158,6 +305,7 @@ These are request and response messages for the profile in `06-privacy.md`. They
       "minAssurance": "A2"
     }
   },
+  "authorisation": null,
   "delivery": { "method": "presentation" },
   "expiresAt": "2026-12-14T00:00:00Z",
   "proofs": [{ "alg": "EdDSA", "kid": "did:web:lender.example#key-1", "jws": "eyJ..." }]
@@ -165,6 +313,7 @@ These are request and response messages for the profile in `06-privacy.md`. They
 ```
 
 - `purpose`, `scope` and `expiresAt` are required. The holder's software shows them before the holder agrees.
+- `authorisation` is `null`, or the id of an `AuthorisationGranted` event the verifier relies on for standing access. A request under a standing authorisation MUST stay inside its scope and validity.
 - `requires.enumerationAttestation` is optional. Without it, the verifier gets control proofs but no completeness claim from a provider.
 - `delivery.method` is `presentation` (see `10-artifacts.md`). A presentation holds only the requested scope and is bound to this request. An export bundle is never sent to a verifier.
 - The request is signed so the holder knows who is asking.
@@ -176,17 +325,18 @@ These are request and response messages for the profile in `06-privacy.md`. They
   "vchProfile": "full-disclosure/0.1",
   "requestDigest": "sha256:4d2a...",
   "holder": [
-    "did:pkh:eip155:8453:0xHolder...",
+    "did:pkh:eip155:100:0xHolder...",
     "did:key:z6Mk..."
   ],
   "controlProofs": [
-    { "did": "did:pkh:eip155:8453:0xHolder...", "alg": "ES256K", "sig": "..." },
+    { "did": "did:pkh:eip155:100:0xHolder...", "alg": "ES256K", "sig": "..." },
     { "did": "did:key:z6Mk...", "alg": "EdDSA", "sig": "..." }
   ],
   "enumeration": {
     "issuer": "did:web:idp.example",
     "assurance": "A2",
     "asOf": "2026-12-07T09:00:00Z",
+    "setDigest": "sha256:...",
     "credential": "eyJ..."
   },
   "scopeApplied": {
@@ -204,14 +354,14 @@ These are request and response messages for the profile in `06-privacy.md`. They
 
 - `requestDigest` is the SHA-256 of the canonical request. Each control proof signs `requestDigest` together with that DID, so a proof can't be replayed for another request.
 - `holder` is the declared DID set. `controlProofs` has one entry per DID.
-- `enumeration` is present only if the request asked for it and the holder agreed. `credential` is an SD-JWT VC from the identity provider stating that `holder` is the complete list of DIDs it knows for this person as of `asOf`.
+- `enumeration` is present only if the request asked for it and the holder agreed. `credential` is an SD-JWT VC from the identity provider carrying `setDigest`, the digest of the sorted DID set it knows for this person as of `asOf`. The verifier recomputes the digest from `holder`. The provider's credential does not list the DIDs.
 - `scopeApplied` may be narrower than the request. The verifier decides whether a narrower scope is acceptable. The completeness claim holds only inside `scopeApplied`.
-- `presentationDigest` lets the verifier confirm the presentation they download is the one the holder meant to send.
+- `delivery.location` is a locator hint, not part of anything signed. `presentationDigest` lets the verifier confirm the presentation they download is the one the holder meant to send.
 
 ### Verifier checks
 
 1. Recompute `requestDigest` and confirm it matches the request they sent. Confirm the nonce is theirs and unexpired.
 2. Verify a control proof for every DID in `holder`.
-3. If an enumeration was required, check the issuer is on their trust list, the assurance meets the minimum, `asOf` is recent enough, and the credential lists exactly the declared set.
-4. Fetch the presentation, check `presentationDigest`, then run the normal verification algorithm on its contents (`03-signing-anchoring.md`).
+3. If an enumeration was required, check the issuer is on their trust list, the assurance meets the minimum, `asOf` is recent enough, and the digest of `holder` equals `setDigest`.
+4. Fetch the presentation, check `presentationDigest`, then run the verification algorithm on its contents (`03-signing-anchoring.md`).
 5. Report which parts of the request were met and which were not.

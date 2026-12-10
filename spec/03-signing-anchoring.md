@@ -26,7 +26,7 @@ Anchoring is chain-agnostic. An anchor is a public, timestamped, immutable recor
 
 ### EVM profile (reference)
 
-See `contracts/Anchor.sol`. It emits `Anchored(root, anchorer, count, uri)` and nothing else: no owner, no upgrade, no fees, no stored state. The earliest `Anchored` log for a root gives that root's time. `uri` optionally points to the batch manifest (the list of leaves) for inclusion-proof construction.
+See `contracts/Anchor.sol`. It emits `Anchored(root, anchorer, count, uri)` and nothing else: no owner, no upgrade, no fees, no stored state. The earliest `Anchored` log for a root gives that root's time. `uri` optionally points to the batch manifest (the list of leaves) for inclusion-proof construction. It is a locator hint (`15-hosts-and-locators.md`): inclusion proofs can be built from any copy of the leaf list.
 
 Anyone may anchor any root. Anchoring proves nothing about who authored the events. Authorship comes from event signatures.
 
@@ -42,13 +42,18 @@ event id         --Merkle leaf--> batch root
 batch root       --anchor()--> Anchored log (block time)
 ```
 
-A verifier given the plaintext, the salt, the (disclosed) payload field, the envelope, a Merkle inclusion proof and the chain log can check every link.
+A verifier given the plaintext, the salt, the (disclosed) payload field, the envelope, a Merkle inclusion proof and the chain log can check every link. Documents are identified by content (`cid`, `commit`). Where they are stored does not matter to verification.
 
 Why not put document hashes in the contract: batching keeps cost per event near zero; per-document on-chain hashes make documents guessable and linkable; and a single document can still be anchored directly as a batch of one.
 
 ## Time
 
-`claimedAt` is untrusted. The anchor's block time is an upper bound ("existed before"). A lower bound is optional: events may embed a recent block hash. Lifecycle rules use anchor time where it exists.
+- `claimedAt` is untrusted.
+- **Anchor time** is the block time of the earliest `Anchored` log, on an accepted chain at the required depth, for a batch that contains the event's id. It is an upper bound: the event existed before then.
+- An event's time `t(e)` is its anchor time. An event with no anchor is **pending**. Pending events are shown, flagged, and judged at the verifier's clock.
+- Key validity, delegation validity and credential validity are evaluated at `t(e)`.
+- A lower bound is optional: an event may embed a recent block hash.
+- An event signed by an old key and anchored after a `KeyRotated` takes effect is accepted only within the `grace` the rotation declared, capped by the verifier's policy. Otherwise it is invalid, because nothing proves it predates the rotation.
 
 ## Checkpoints and equivocation
 
@@ -59,38 +64,28 @@ A signer may publish a signed `StreamCheckpoint` (stream, seq, head id) and incl
 `settlement` names how value moved and where to find the record:
 
 ```json
-{ "method": "<method id>", "ref": { }, "evidence": null }
+{ "method": "<method id>", "ref": { } }
 ```
 
 - `method` is a namespaced id: a CAIP-2 chain id (`eip155:100`) or a rail id (`mobile-money/airtel-mw`). The core treats them the same way. Whether a method is a chain or a rail is a property of its profile, not of the data model.
 - `ref` is the locator in that method's own terms. The EVM profile (`eip155:*`) uses `txHash` and, for token transfers, `logIndex`. A rail profile defines the rail's reference.
-- `evidence` is `null` or one of: `operator-signature` (the rail operator signed the transaction record) or `attestation` (a third party who checked the source, for example a consented statement import, vouches for it).
 
-A method's profile says how a verifier checks the settlement. For the EVM profile: the transaction exists and is final, and the asset (token or native), amount and receiver match the event. For a token, the payer and receiver are the `from` and `to` of the transfer, not the transaction's sender, so a relayed transaction counts. The receiver must match an entry for this method in the invoice's `settlementPreference`, or an address or account the issuer proved control of (see `04-identity.md`).
+A method's profile defines **observation procedures**: what a verifier or attester checks, from what source, and what a result confirms. For the EVM profile (procedure `evm/tx-check`): the transaction exists and is final, and the asset (token or native), amount and receiver match the event. For a token, the payer and receiver are the `from` and `to` of the transfer, not the transaction's sender, so a relayed transaction counts. The receiver must match an entry for this method in the invoice's `settlementPreference`, or an address or account the obligee proved control of (see `04-identity.md`).
 
-A verifier grades a settlement by what it can check:
+A verifier records the result of its own check as a local observation in its report, or relies on an `ObservationRecorded` event from an observer it trusts. Further evidence for a settlement (an operator-signed record, an attested statement import) is recorded with `EvidenceRecorded` against the claim `payment.settled`. A verifier that does not support a method reports the claim as asserted only. Reference profiles for on-chain, mobile money, bank and cash settlement are in `11-settlement-methods.md`.
 
-| Situation | Grade |
-|---|---|
-| The verifier can check the settlement itself from public data, for example a transaction on a public chain | E2 |
-| `operator-signature`, and the verifier trusts the operator's key | E2 |
-| `attestation`, and the verifier trusts the attester | E3 |
-| None of the above: no evidence, an unknown method, or evidence the verifier does not trust | E0: the signer claims the payment happened |
-
-Counterparty acknowledgement adds E1 alongside any of these. Methods not defined by the core or a published profile use namespaced ids. A verifier that does not support a method grades it E0. Reference profiles for on-chain, mobile money, bank and cash settlement are in `11-settlement-methods.md`.
-
-**Binding to an invoice.** The payer signs `PaymentRecorded` with a `settles` ref to the invoice. The payee's signature is not required. A payer-side `settles` ref also acknowledges the invoice (E1). The payee may add `PaymentConfirmed` as corroboration, or open a dispute against the link. When payment precedes the invoice, the issuer links afterwards with a `settledBy` ref (see `01-events.md`). An optional profile may add a reference contract that emits the invoice id alongside the transfer.
+**Binding to an obligation.** The payer signs `PaymentRecorded` with a `settles` ref to the obligation event. The payee's signature is not required. A payer-side `settles` ref is also an implicit `ObligationAccepted` by the payer. The payee may add `PaymentConfirmed` as corroboration, or open a dispute against the link. When payment precedes the invoice, the obligee links afterwards with a `settledBy` ref (see `01-events.md`). An optional profile may add a reference contract that emits the obligation id alongside the transfer.
 
 ## Verification algorithm
 
-A verifier returns a report of named checks, not a boolean.
+A verifier returns a report, not a boolean (`14-reducers.md`). Steps 1 to 7 are per event. Steps 8 and 9 produce derived state.
 
 1. Schema validity and version support.
 2. Recompute the id from canonical bytes.
-3. Resolve the signer's key as it stood at anchor time (consult `KeyRotated` and revocations), verify the signature.
-4. Authority: signer owns the stream or holds a valid `AuthorityDelegated` grant for this type and amount.
+3. Resolve the signer's key as it stood at `t(e)` (consult `KeyRotated`, its grace, and DID document snapshots) and verify the signature.
+4. Authority: the signer owns the stream, or holds a valid `AuthorityDelegated` chain for this event type and amount at `t(e)` (`04-identity.md`).
 5. Stream integrity: `seq` and `prev` continuity, no equivocation.
 6. Anchor: inclusion proof to a root present in an `Anchored` log on an accepted chain at the required depth.
-7. References and lifecycle validity.
-8. Derived status and evidence grade.
-9. Explicit list of what was not verified: delivery of goods, legal validity, real-world identity of the signer unless a credential is presented.
+7. References and lifecycle validity: ref targets exist and have the allowed types, and preconditions in `01-events.md` hold.
+8. Run the reducers under the verifier's policy to produce claim status, obligation state, agreement state, authorisation state and binding evaluations.
+9. Report the events and their checks, the derived state, the policy used, any role overlaps between host, attester, observer and verifier, and an explicit list of what was not verified: that goods were delivered or services performed (unless evidence is recorded and observed), legal validity, and the real-world identity of a signer unless a binding is presented.

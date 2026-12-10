@@ -1,69 +1,75 @@
 # Decision log
 
-Status: **accepted** (settled), **proposed** (my recommendation, awaiting confirmation), **open**.
+Status: **accepted** (settled for v0.1), **superseded** (replaced by a later decision). Nothing in Phase A is left open. Items that depend on facts outside the repo are listed at the end as external dependencies, and none of them blocks implementation.
 
 | # | Decision | Status | Choice |
 |---|---|---|---|
-| D1 | Streams per signer or per subject | proposed | Per signer; indexers build subject views |
-| D2 | Counterparty acknowledgement | proposed | Separate event in the counterparty's stream |
-| D3 | Payment binding | **accepted** | Payer-signed `PaymentRecorded` with a `settles` ref to the invoice. Payee confirmation optional. Reference contract is a profile |
-| D4 | Hash and Merkle function | proposed | SHA-256 everywhere |
-| D5 | Anchor chain | proposed | One low-fee EVM chain for the demo; multi-chain by design |
-| D6 | Credential format | proposed | SD-JWT VC and JWS; defer BBS and zero-knowledge |
-| D7 | Checkpoint activity leakage | proposed | Salted checkpoint commitments, disclosed on demand |
-| D8 | Who pays anchor gas | proposed | Anyone; expect processors and indexers to batch |
-| D9 | Dispute bonds | proposed | Optional profile |
-| D10 | Invoice as the commercial origination primitive | **accepted** | One lightweight invoice; minimal form needs only issuer, amount, currency |
-| D11 | Phase B stack | proposed | TypeScript, Ajv, noble-curves, jose, Vitest, small Solidity anchor on local EVM and a testnet |
-| D12 | Retroactive invoices | **accepted** | Allowed with no time limit; derived `retroactive` flag; issuer-only link to an existing payment is E0 |
-| D13 | Supporting evidence | **accepted** | Never required; grades derive from what exists |
-| D14 | Non-commercial transfers | proposed | No separate event family. Unreferenced `PaymentRecorded` with an optional purpose tag |
-| D15 | Document provenance | proposed | `documents` payload field with `cid` and salted `commit`; nothing document-specific in the contract |
-| D16 | Storage and retrieval of envelopes | proposed | Left to implementations and profiles; no retrieval API in core |
-| D17 | Delivery to subjects | proposed | Signer MUST deliver envelope and wrapped key to every subject, to storage the subject can export from |
-| D18 | Export bundle | proposed | Standard self-verifying bundle format (`spec/09-export-bundle.md`) |
-| D19 | Full disclosure | **accepted** | Optional profile (`spec/06-privacy.md`): holder proves a full DID set, optionally with an identity-provider completeness attestation. Opt-in per verifier, never the default |
-| D20 | Settlement methods | **accepted** | One shape for every payment method: `settlement` is `{ method, ref, evidence }`, where `method` is a CAIP-2 chain id or a namespaced rail id. The core does not distinguish chains from rails: the method's profile defines `ref` and the check, and grades follow what the verifier can check. Token currencies are CAIP-19 asset ids. Reference profiles for on-chain, mobile money, bank and cash settlement are in `spec/11-settlement-methods.md` |
-| D21 | Chain-agnostic core | **accepted** | Chains appear only as CAIP-2 ids in anchors and settlements. Anchor references are `{ chain, ref }`. EVM is the reference profile |
-| D22 | Artifact taxonomy | proposed | Only envelopes are events. Requests, responses, presentations and export bundles are non-event exchange artifacts. Bundles never go to verifiers; presentations carry only the requested scope (`spec/10-artifacts.md`) |
-| D23 | Gas and relaying | proposed | Hosts submit anchors. Hosts may relay payer-signed payment authorizations. Verifiers read the token transfer's `from` and `to`, not the transaction sender. Relaying is an EVM-profile pattern, not core |
+| D1 | Streams per signer or per subject | accepted | Per signer. Indexers build subject views |
+| D2 | Counterparty acknowledgement | accepted | A separate event in the counterparty's stream. One signer per envelope |
+| D3 | Payment binding | accepted | Payer-signed `PaymentRecorded` with a `settles` ref to an obligation event. Payee confirmation optional. A reference contract is a profile |
+| D4 | Hash and Merkle function | accepted | SHA-256 everywhere |
+| D5 | Anchor chain | accepted | Chain-agnostic by CAIP-2 id. Gnosis Chiado for the demo |
+| D6 | Credential format | accepted | SD-JWT VC and JWS. BBS and zero-knowledge deferred |
+| D7 | Checkpoint activity leakage | accepted | Salted checkpoint commitments, disclosed on demand |
+| D8 | Who pays anchor gas | accepted | Anyone. Hosts and processors are expected to batch |
+| D9 | Dispute bonds | accepted | Optional profile, not core |
+| D10 | Invoice as the commercial origination primitive | accepted | One lightweight invoice. Minimal form needs only issuer, amount, currency |
+| D11 | Phase B stack | accepted | TypeScript, Ajv, noble-curves, jose, Vitest, a small Solidity anchor. Scope in `PHASE-B-SCOPE.md` |
+| D12 | Retroactive invoices | accepted | Allowed with no time limit. Derived `retroactive` flag. An obligee-only payment link is a single party's assertion |
+| D13 | Supporting evidence | accepted | Never required. Recorded per claim (D25) |
+| D14 | Non-commercial transfers | accepted | No separate event family. Unreferenced `PaymentRecorded` with an optional purpose tag |
+| D15 | Document provenance | accepted | `documents` payload field with `cid` and salted `commit`. Nothing document-specific in the contract |
+| D16 | Storage and retrieval of envelopes | accepted | Outside the core. Hosts are optional (D35) |
+| D17 | Delivery to subjects | accepted | The signer MUST deliver envelope and wrapped key to every subject, to storage the subject can export from |
+| D18 | Export bundle | accepted | Self-verifying bundle (`09-export-bundle.md`). See D36 |
+| D19 | Full disclosure | accepted | Optional profile, opt-in per verifier, never the default |
+| D20 | Settlement methods | accepted | `settlement` is `{ method, ref }`. Evidence and checks are recorded as claims and observations. Profiles define procedures. Token currencies are CAIP-19 asset ids |
+| D21 | Chain-agnostic core | accepted | Chains appear only as CAIP-2 ids. Anchor references are `{ chain, ref }`. EVM is the reference profile |
+| D22 | Artifact taxonomy | accepted | Only envelopes are events. Credentials, requests, responses, presentations, bundles and reports are not (`10-artifacts.md`) |
+| D23 | Gas and relaying | accepted | Hosts submit anchors and may relay payer-signed authorisations. Verifiers read the token transfer's `from` and `to`. An EVM-profile pattern, not core |
+| D24 | Receipts as event-level grade | superseded | Replaced by D25. Receipts are evidence and observations for `fiscal.registered` |
+| D25 | Evidence model | accepted | Claim-specific evidence provenance (`13-claims-and-evidence.md`) replaces E0 to E3 everywhere. Assertions, evidence, observations, bindings and authorisations are separate concerns |
+| D26 | Claims and obligations | accepted | Role-neutral core claims over obligation events. `ObligationAccepted` and `ObligationRejected` replace the invoice-specific pair. `PerformanceRecorded` added. Payer-side `settles` is an implicit acceptance |
+| D27 | New evidence and authorisation events | accepted | `EvidenceRecorded` replaces `EvidenceSubmitted`. `ObservationRecorded`, `AuthorisationGranted` and `AuthorisationRevoked` added. The authorisation events replace the earlier removal of ConsentGranted and ConsentRevoked: they are a standing permission for a verifier, separate from key wrapping and per-request consent (`06-privacy.md`) |
+| D28 | Observations | accepted | Events in the observer's stream, or local entries in a verifier's report. The observer is not the asserter. Trust is by verifier policy. No default observers |
+| D29 | Reducers | accepted | Deterministic and policy-parameterised, with one total event order, named reference policies and a verification report (`14-reducers.md`) |
+| D30 | Agreement lifecycle | accepted | Recorded, accepted, terminated. An amendment is a superseding record that takes effect when the other party accepts |
+| D31 | Dispute effects | accepted | Closed vocabulary: `setAmount`, `annul`, `uphold`, `unlink` (`05-disputes.md`) |
+| D32 | Identity credentials | accepted | Issued by any host, KYC provider or registry. Bound to a DID. Attributes only, never raw documents. Non-exclusive. A receiving host validates the original issuer and does not reissue or supersede it |
+| D33 | Credential validity | accepted | Expiry and a status-list entry are required. Revocation carries `effectiveFrom` and a reason. Forward-only for administrative reasons, retroactive allowed for compromise and error. Historic checks use event time, present checks use now |
+| D34 | Authority, authorisation and custody | accepted | Signing authority (`AuthorityDelegated`) is separate from legal authority (representation credential) and from disclosure authorisation. Custody is an explicit delegation. Role overlaps are disclosed in reports |
+| D35 | Host independence | accepted | Everything can be done without a host. Hosts are optional services. Immutable commitments are separate from mutable locators (`15-hosts-and-locators.md`) |
+| D36 | Bundle and presentation | accepted | Different artefacts. A bundle is the owner's complete container with credentials and verification snapshots. A presentation is a request-bound slice for one verifier. Bundle encoding is a directory, transported as ZIP |
+| D37 | Wrapped keys across rotation | accepted | Wrapped to the key-agreement key at export. After rotation the owner re-wraps, and a signer SHOULD re-wrap on request |
+| D38 | Profile messages | accepted | Requests and responses are not anchored. The enumeration credential carries a digest of the DID set, not the set |
+| D39 | Pairwise DIDs | accepted | SHOULD for individuals. Unlinkability cannot be added to events already created |
+| D40 | Events that name other parties | accepted | No protocol-level counterparty consent. Onward disclosure is the holder's act under the law, and a party restricts it by what it puts in the event |
+| D41 | `IdentityLinked` | accepted | One envelope signer, with the other DID's signature as a counter-proof in the payload |
+| D42 | Domain expansion | accepted | Payroll and similar domains are profiles over role-neutral core claims. They are not in the initial implementation |
+
+## Deferred to profiles or later phases
+
+- How payers without a wallet produce a signed `PaymentRecorded`: a profile or implementation matter.
+- A conversion record for settlement at a rate other than par.
+- Profiles for non-EVM chains: anchor locator, settlement locator, finality and wallet signatures.
+- How a verifier discovers and trusts a rail operator's signing key (`did:web` is the likely default).
+- Zero-knowledge and BBS proofs.
+- Assignment of obligations to a financier (for BNPL and factoring).
+- A content-addressed archive format for bundles.
+- Employment and other domain profiles.
+
+## External dependencies (do not block Phase A or Phase B)
+
+- MRA developer documentation: whether the online validation response is an asymmetric signature or only a URL, what the validation page returns without authentication, and access terms (`12-receipts.md`).
+- Whether Malawian operators and banks offer signed records or authenticated data access (`11-settlement-methods.md`).
+- Local legal and regulatory questions: KYC reliance, data protection, credit reporting, consumer credit and payment services.
 
 ## Changes since the first draft
 
-- `TransferRecorded` removed (D14). Receipt profile removed (D10, D12).
-- `ConsentGranted` and `ConsentRevoked` removed. Access is controlled by key wrapping and short-lived presentations.
-- `settledBy` ref added so an invoice can link to an earlier payment.
-- `documents` field and explicit document provenance chain added (D15).
-- Consumer-rights, regulatory-compliance and detailed governance text trimmed to implementation-relevant behaviour. Deployers handle compliance through profiles.
-- Delivery-to-subjects rule added to `spec/01-events.md` (D17).
-- `spec/09-export-bundle.md` added so history is portable between hosts (D18).
-- Full-disclosure profile added to `spec/06-privacy.md` (D19), with request and response shapes in `spec/02-schemas.md`.
-- Payment binding settled as payer-side (D3). Settlement is a typed object and the core defines only `evm-tx` (D20). Native-asset transfers allowed (`logIndex` optional).
-- Roles section added to `spec/00-overview.md`.
-- `examples/live-demo.md` added as the Phase C plan.
-- Chain-agnostic core (D21): anchors and settlements refer to chains by CAIP-2 id, with EVM as the reference profile.
-- Off-chain payment referencing moved into the core as the `offchain` settlement type (D20), with account references for parties without a DID. This reverses an earlier trim that left only `evm-tx` in core.
-- Settlement unified (D20): one `{ method, ref, evidence }` shape for chains and rails, replacing the `chain-tx` and `offchain` types. `settlementPreference` entries use the same `method` field and are accepted at par with the invoice currency. Roles are defined by function (issuer, payer, verifier, attester, resolver, host), and the incentives table follows them.
-- `spec/11-settlement-methods.md` added: what a method profile must define, plus reference profiles for on-chain, mobile money, bank transfer and cash. The mobile money and bank profiles are drafts until checked against real statements.
-- `spec/10-artifacts.md` added to separate envelopes, payloads, export bundles, requests, responses and presentations. Full-disclosure delivery now uses a presentation, not an export bundle, because bundle keys are wrapped to the owner.
-
-## Open questions
-
-- Exact JSON Schema for each event type (Phase B).
-- Whether `StreamCheckpoint` should be mandatory for high-volume signers (probably a profile).
-- Receipt format for rail operators that sign settlement receipts (needs a concrete rail to design against).
-- Bundle encoding: plain directory or zip, versus a content-addressed archive such as CAR.
-- How a bundle handles events whose wrapped keys target a subject key that has since rotated.
-- Whether profile requests and responses should be anchored or logged, so a holder can later show what was asked of them. Currently they are not.
-- Whether `enumeration.credential` should list the DIDs itself or only a digest of the set.
-- Presentations reveal envelope `subjects`. Should the spec require or strongly default to pairwise DIDs for subjects, and say plainly that unlinkability cannot be added to events already created?
-- How payers without a wallet produce a signed `PaymentRecorded` is outside the core. Profiles or implementations define it.
-- v0.1 treats every method listed in `settlementPreference` as settling the invoice at par. A conversion record for settlement at any other rate is not yet defined.
-- A closed vocabulary of machine-readable dispute `effects`, which reducers need.
-- Chain profiles for non-EVM chains (anchor locator, settlement locator, finality, wallet signatures). None are written yet.
-- How a verifier discovers and trusts a rail operator's signing key. `did:web` is the likely default.
-- Formal schema for presentations, and whether a verifier can request more disclosures later without a full re-presentation.
-- Whether operators and banks offer signed transaction records or authenticated data access, and in what form (see `spec/11-settlement-methods.md`).
-- How an issuer proves control of a mobile money or bank account for the receiver check.
-- Whether a tax authority's receipt validation page returns machine-readable data that a verifier or attester can fetch, and under what access terms.
-- What share of target issuers are covered by a tax receipt scheme at all. Check against real merchants.
+- Settlement is one `{ method, ref }` shape for chains and rails. Chains appear only as CAIP-2 ids.
+- Roles are by function. The participants table and the roles list follow them.
+- Payment binding is payer-side, and obligations are role-neutral.
+- Evidence is recorded per claim. Event-level E0 to E3 grades are removed.
+- Reducers, claim status and the verification report are normative (`14-reducers.md`).
+- Identity credential semantics, host independence and the bundle and presentation split are specified (`04`, `15`, `09`, `10`).
+- `examples/live-demo.md` is the Phase C plan. `PHASE-A-CLOSURE.md` records closure and `PHASE-B-SCOPE.md` defines implementation scope.

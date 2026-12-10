@@ -12,11 +12,11 @@
 
 | Threat | Mitigation | Residual risk |
 |---|---|---|
-| Issuer never records an unfavourable event | Counterparty-held E1 events, checkpoints, sequence gaps | Single-party events can still be omitted; completeness is scoped |
+| Issuer never records an unfavourable event | Counterparty-held corroborating events, checkpoints, sequence gaps | Single-party events can still be omitted; completeness is scoped |
 | Silent edit or deletion | Hash chain, anchoring, supersession model | None after anchoring |
 | Stream forking | Equivocation proofs, earlier anchor wins | Parties who never see both versions |
-| Fraudulent invoices | E0 weighting, no credit for unacknowledged and unsettled invoices | Fabricated invoices between colluding counterparties |
-| Relabelling own inflows as sales via retroactive invoices | Link-by-issuer-only is E0; payer acknowledgement or payer-side `settles` needed for E1 | Colluding payer |
+| Fraudulent invoices | Claim status shows who asserted and who corroborated; policies do not count unaccepted, unsettled invoices | Fabricated invoices between colluding counterparties |
+| Relabelling own inflows as sales via retroactive invoices | An obligee-only link is a single party's assertion; payer acknowledgement, a payer-side `settles`, or an observed settlement is needed to count it | Colluding payer |
 | Circular trade and wash volume | Interpreters do graph analysis, counterparty diversity and funding-source checks | Not solvable in protocol; sophisticated rings may pass |
 | Sybil identities | Assurance levels, identity-bound credentials, optional fee or bond profiles | Cheap A0 identities exist by design; weight them low |
 | Impersonation and identity theft | Holder-bound credentials, fresh challenges, `RecordAnnulled` outcome | Weak provider onboarding |
@@ -28,3 +28,12 @@
 | Address and counterparty correlation | Pairwise DIDs, encrypted payloads, salted digests | Public settlement graph |
 | Coerced disclosure | Audience-bound short presentations | Out of scope |
 | Anchor censorship or outage | Anyone can anchor, multi-chain anchors, offline signing | Delay in proof of time |
+| Weak or captured KYC provider (host that is also attester) | Credentials are non-exclusive, verifier policy picks issuers, reports disclose role overlaps | Small markets with one provider |
+| Credential reissued or hidden by a receiving host | Hosts validate and may not supersede the original issuer's credential (C5) | A host that refuses to export |
+| Custodial key misuse | Custody is an explicit delegation with scope, revocable, shown in reports | Holders who never rotate away |
+| Representative abuse (staff, agents, relatives) | Scoped, limited, revocable delegations, optional representation credentials, rotation on departure | Collusion inside the entity |
+| Stale or retroactive revocation games | `effectiveFrom` and reason semantics, status snapshots with times, `statusUnknown` reported | Issuers that revoke slowly |
+| Cherry-picked observations | Freshness requirements, re-observation at verification time | Holders who control which observations they show |
+| Authorisation replay or use after revocation | Grants are scoped, expiring, cited in each request and checked by the releaser | A releaser that ignores revocation |
+| Locator manipulation or censorship by a host | Content addressed by id, bytes checked against it, locators are hints, bundles are exportable | Availability, not integrity |
+| Observer collusion with an asserter | Observer may not be an asserter, trust lists are the verifier's, reports name observers | Colluding trusted observers |
