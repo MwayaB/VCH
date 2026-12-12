@@ -1,0 +1,28 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:125274548be8b34e0e9350c96f6531735536916b6caa6580225a35352fd7a1ea",
+  "type": "WalletOwnershipProven",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:2f8fe3f8061e8a0d1b686af5ee616bd894b2519a6ef62901e7e1194cd073a4ca",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payloadCommitment": {
+    "digests": [
+      "sha256:6b814440ff39e3a870529e2b6558427ead8dce66f90ea25c206508e42b5c1194",
+      "sha256:ee7b7e7d3af1f50040fd784f252cfd52ef5313cba6e30a26fb5c4a3212ae5578"
+    ]
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

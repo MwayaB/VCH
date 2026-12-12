@@ -46,6 +46,7 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 | D40 | Events that name other parties | accepted | No protocol-level counterparty consent. Onward disclosure is the holder's act under the law, and a party restricts it by what it puts in the event |
 | D41 | `IdentityLinked` | accepted | One envelope signer, with the other DID's signature as a counter-proof in the payload |
 | D42 | Domain expansion | accepted | Payroll and similar domains are profiles over role-neutral core claims. They are not in the initial implementation |
+| D43 | Schemas | accepted | `schemas/` is the machine-readable form of `02-schemas.md`. Proof encodings, extension type names (`<reverse-DNS>/<PascalCase>`), allowed refs per type and several field types were pinned down while writing them |
 
 ## Deferred to profiles or later phases
 
@@ -72,4 +73,5 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 - Evidence is recorded per claim. Event-level E0 to E3 grades are removed.
 - Reducers, claim status and the verification report are normative (`14-reducers.md`).
 - Identity credential semantics, host independence and the bundle and presentation split are specified (`04`, `15`, `09`, `10`).
+- JSON Schemas implemented in `schemas/` with fixtures and tests (D43).
 - `examples/live-demo.md` is the Phase C plan. `PHASE-A-CLOSURE.md` records closure and `PHASE-B-SCOPE.md` defines implementation scope.

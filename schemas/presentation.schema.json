@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/presentation.schema.json",
+  "title": "VCH presentation",
+  "description": "The requested slice of history, for one verifier (spec/10-artifacts.md). Not an event. Not anchored. Envelopes inside it are validated against envelope.schema.json.",
+  "type": "object",
+  "properties": {
+    "vchPresentation": {
+      "const": "0.1"
+    },
+    "requestDigest": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/sha256Digest"
+        }
+      ]
+    },
+    "authorisation": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "$ref": "envelope.schema.json"
+        },
+        "inclusion": {
+          "$ref": "common.schema.json#/$defs/inclusionProof"
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/anchorRef"
+          }
+        }
+      },
+      "required": [
+        "envelope"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "envelope": {
+            "$ref": "envelope.schema.json"
+          },
+          "disclosures": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/base64url"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "envelope.schema.json"
+            }
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "envelope.schema.json"
+            }
+          },
+          "inclusion": {
+            "$ref": "common.schema.json#/$defs/inclusionProof"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/anchorRef"
+            }
+          }
+        },
+        "required": [
+          "envelope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/sdJwt"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wrappedKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "cid",
+          "wrappedKey"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "dids": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "statusLists": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "holderProof": {
+      "type": "object",
+      "properties": {
+        "alg": {
+          "enum": [
+            "EdDSA",
+            "ES256K",
+            "EIP712"
+          ]
+        },
+        "kid": {
+          "$ref": "common.schema.json#/$defs/didUrl"
+        },
+        "sig": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "alg",
+        "kid",
+        "sig"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "vchPresentation",
+    "requestDigest",
+    "events",
+    "holderProof"
+  ],
+  "additionalProperties": false
+}

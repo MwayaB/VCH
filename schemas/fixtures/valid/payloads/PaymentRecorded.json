@@ -1,0 +1,22 @@
+{
+  "payer": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+  "payee": "did:web:shop.example",
+  "amount": "125500.00",
+  "currency": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+  "settlement": {
+    "method": "eip155:100",
+    "ref": {
+      "txHash": "0x1b5b9ccb3e8d006a5230de9bda23ff91edc794d4f56410560830b418528e446c",
+      "logIndex": 3
+    }
+  },
+  "purpose": "purchase",
+  "documents": [
+    {
+      "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+      "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+      "mediaType": "application/pdf",
+      "bytes": 48211
+    }
+  ]
+}

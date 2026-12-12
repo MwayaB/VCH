@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/locator-record.schema.json",
+  "title": "VCH locator record",
+  "description": "An unsigned hint saying where content can be fetched (spec/15-hosts-and-locators.md). Never part of signed content.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/eventId"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/did"
+        }
+      ]
+    },
+    "locators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "type",
+          "uri"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "observedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "id",
+    "locators"
+  ],
+  "additionalProperties": false
+}

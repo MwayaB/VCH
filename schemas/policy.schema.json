@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/policy.schema.json",
+  "title": "VCH verification policy",
+  "description": "A verifier's settings, an input to the reducers (spec/14-reducers.md). Named reference policies: permissive, standard, strict.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "$ref": "common.schema.json#/$defs/caip2"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "chain",
+          "depth"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "observers": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "common.schema.json#/$defs/did"
+        }
+      }
+    },
+    "attesters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "common.schema.json#/$defs/did"
+        }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/duration"
+      }
+    },
+    "paymentAcceptance": {
+      "enum": [
+        "asserted",
+        "corroborated",
+        "observed"
+      ]
+    },
+    "countPending": {
+      "type": "boolean"
+    },
+    "requireBindings": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "tax-id",
+            "legal-entity",
+            "person"
+          ]
+        }
+      }
+    },
+    "keyGrace": {
+      "$ref": "common.schema.json#/$defs/duration"
+    }
+  },
+  "required": [
+    "paymentAcceptance",
+    "countPending"
+  ],
+  "additionalProperties": false
+}

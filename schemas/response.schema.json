@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/response.schema.json",
+  "title": "Full-disclosure response (holder to verifier)",
+  "description": "spec/02-schemas.md. Not an event. Not anchored. delivery.location is a locator hint, never part of anything signed.",
+  "type": "object",
+  "properties": {
+    "vchProfile": {
+      "const": "full-disclosure/0.1"
+    },
+    "requestDigest": {
+      "$ref": "common.schema.json#/$defs/sha256Digest"
+    },
+    "holder": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/did"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "controlProofs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "did": {
+            "$ref": "common.schema.json#/$defs/did"
+          },
+          "alg": {
+            "enum": [
+              "EdDSA",
+              "ES256K",
+              "EIP712"
+            ]
+          },
+          "sig": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "did",
+          "alg",
+          "sig"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "enumeration": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "assurance": {
+          "$ref": "common.schema.json#/$defs/assurance"
+        },
+        "asOf": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "setDigest": {
+          "$ref": "common.schema.json#/$defs/sha256Digest"
+        },
+        "credential": {
+          "$ref": "common.schema.json#/$defs/sdJwt"
+        }
+      },
+      "required": [
+        "issuer",
+        "asOf",
+        "setDigest",
+        "credential"
+      ],
+      "additionalProperties": false
+    },
+    "scopeApplied": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "to": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "eventFamilies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "const": "presentation"
+        },
+        "presentationDigest": {
+          "$ref": "common.schema.json#/$defs/sha256Digest"
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "presentationDigest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "vchProfile",
+    "requestDigest",
+    "holder",
+    "controlProofs",
+    "scopeApplied",
+    "delivery"
+  ],
+  "additionalProperties": false
+}

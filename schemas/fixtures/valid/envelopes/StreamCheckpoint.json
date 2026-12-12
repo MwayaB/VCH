@@ -1,0 +1,28 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:cda8b708afa550ce6ae3ee8841354c7cc98e97218540ce6b3fd253a29971e700",
+  "type": "StreamCheckpoint",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:516fe69df38f13b6d89e0e0be4a0d31a6444046b08ce0b53c4fb1d48ad3425f2",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payloadCommitment": {
+    "digests": [
+      "sha256:ba845cc712898a3547ae0ce99da30a07f7b2f112cbac472ad5f37d26108e7933",
+      "sha256:53d50dc2270548351ac5171f8bb4f61369024872966cd10ccb30b2617deeb7cd"
+    ]
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

@@ -60,7 +60,7 @@ A closed core vocabulary. Extensions use namespaced names.
 |---|---|---|
 | `InvoiceIssued` | `obligation.asserted` | Obligee |
 | `LoanOriginated`, `LoanRestructured` | `obligation.asserted` | Obligee |
-| Profile obligation events (for example `PayStatementIssued`) | `obligation.asserted` | As the profile declares |
+| Profile obligation events (for example `org.vch.employment/PayStatementIssued`) | `obligation.asserted` | As the profile declares |
 | `ObligationAccepted` | `obligation.accepted` | Obligation's counterparty |
 | `ObligationRejected` | Contradicts `obligation.asserted` | Obligation's counterparty |
 | `PaymentRecorded` with a `settles` ref | `obligation.accepted` (implicit) and `payment.settled` | Payer |

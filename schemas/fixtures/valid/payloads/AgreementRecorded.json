@@ -1,0 +1,20 @@
+{
+  "parties": [
+    {
+      "role": "landlord",
+      "did": "did:web:shop.example"
+    },
+    {
+      "role": "tenant",
+      "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+    }
+  ],
+  "kind": "rental",
+  "effectiveFrom": "2027-01-01",
+  "effectiveUntil": "2027-12-31",
+  "terms": {
+    "rent": "150000.00",
+    "currency": "MWK",
+    "period": "month"
+  }
+}

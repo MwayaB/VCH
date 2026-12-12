@@ -1,0 +1,25 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:d13c49e659b9717021dafbec7e44f8f6a51d1cb5549f3706b193852140c94c16",
+  "type": "org.vch.employment/PayStatementIssued",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:7e3398ffbf4ba8478c54473c485c452304e27d34c55e9b0cf1c92de2f1e40fcf",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payload": {
+    "period": "2027-03"
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

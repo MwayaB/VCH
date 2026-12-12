@@ -69,7 +69,7 @@ A bundle's keys are wrapped to the owner, so a verifier could not read it anyway
   "credentials": ["<SD-JWT VC presentation with key binding over the request nonce and audience>"],
   "documents": [],
   "verification": { "dids": [], "statusLists": [] },
-  "holderProof": { "alg": "ES256K", "kid": "did:pkh:...", "sig": "..." }
+  "holderProof": { "alg": "ES256K", "kid": "did:pkh:eip155:100:0xHolder...#blockchainAccountId", "sig": "..." }
 }
 ```
 

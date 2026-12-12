@@ -1,0 +1,33 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:7a30856f0b0504b5eb75e22fc6a31a8594d279b2607bb7019f18ec7551fb6187",
+  "type": "AuthorisationRevoked",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:c756782ac86eef1523f0aefc28c94378dfaa2378d5b12c7c1604df8fa98b7cf7",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [
+    {
+      "rel": "revokes",
+      "id": "urn:vch:evt:sha256:ddc249dd81c3f427bbdfe634c7ef25b082f85c4c5635c392fa663e9f1401f17c"
+    }
+  ],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payloadCommitment": {
+    "digests": [
+      "sha256:33a665c7562a1012bf51911d225588a73be085055fa463d90de9cc68d05ec3f2",
+      "sha256:a79ab3f30a873780a91339624e5460385b2d0194a85cb152acbae3a8802cb59a"
+    ]
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

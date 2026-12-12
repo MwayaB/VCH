@@ -1,6 +1,6 @@
 # Phase B scope
 
-Status: defined, not started. Phase B begins after Phase A sign-off (`PHASE-A-CLOSURE.md`).
+Status: in progress. Phase A was signed off (`PHASE-A-CLOSURE.md`). Deliverable 1, the schemas, is done.
 
 Goal: a minimal, conformant reference implementation of the core, small enough for one independent team, with test vectors that let another team implement the same standard and check against them.
 
@@ -66,3 +66,10 @@ TypeScript, ES modules. `@noble/curves` and `@noble/hashes`, `jose`, Ajv, Vitest
 7. The CLI and the conformance suite packaging.
 
 Each step ships its vectors before the next begins.
+
+## Progress
+
+| # | Deliverable | State |
+|---|---|---|
+| 1 | JSON Schemas | Done. `schemas/` has 11 schemas, an event-type registry, 93 valid fixtures and 88 invalid cases. `npm test` in `schemas/` validates every spec example, every fixture, and rejects every invalid case |
+| 2 to 10 | Everything else | Not started |

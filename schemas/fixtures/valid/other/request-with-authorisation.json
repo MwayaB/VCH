@@ -1,0 +1,36 @@
+{
+  "vchProfile": "full-disclosure/0.1",
+  "verifier": "did:web:lender.example",
+  "nonce": "b7c1e9aa",
+  "purpose": "Underwriting for loan application 1042",
+  "scope": {
+    "from": "2025-12-01",
+    "to": "2026-12-07",
+    "eventFamilies": [
+      "invoice",
+      "payment",
+      "loan"
+    ]
+  },
+  "requires": {
+    "didControl": true,
+    "enumerationAttestation": {
+      "acceptedIssuers": [
+        "did:web:kyc.example"
+      ],
+      "minAssurance": "A2"
+    }
+  },
+  "authorisation": "urn:vch:evt:sha256:3492ad65d05a973fef8c825521eeb41ae64625a672a8aeeeabc696e16d62a020",
+  "delivery": {
+    "method": "presentation"
+  },
+  "expiresAt": "2026-12-14T00:00:00Z",
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:lender.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

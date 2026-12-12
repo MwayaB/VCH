@@ -1,0 +1,73 @@
+{
+  "vchBundle": "0.1",
+  "exportedAt": "2026-12-09T12:00:00Z",
+  "owner": [
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "events": [
+    {
+      "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+      "envelope": "envelopes/e1.json",
+      "payload": {
+        "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+        "file": "payloads/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"
+      },
+      "wrappedKeys": "keys/e1.json",
+      "inclusion": {
+        "leafIndex": 3,
+        "treeSize": 8,
+        "path": [
+          "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+          "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+          "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+        ],
+        "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+      },
+      "anchors": [
+        {
+          "chain": "eip155:100",
+          "ref": {
+            "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+            "logIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "urn:vch:evt:sha256:ac0f09c0f8bf5e7a4b063d863255f16d8ce9abe600e288d934cf313bcbff63eb",
+      "envelope": "envelopes/e2.json"
+    }
+  ],
+  "credentials": [
+    {
+      "digest": "sha256:e265b6f564601a1fe8dc42785cd18a868bd8013eb5899560e79248767a683e6b",
+      "type": "LegalEntity",
+      "issuer": "did:web:kyc.example",
+      "subject": "did:web:shop.example",
+      "validUntil": "2027-12-01T00:00:00Z",
+      "status": {
+        "uri": "https://kyc.example/status/7",
+        "index": 412
+      },
+      "file": "credentials/c1.txt"
+    }
+  ],
+  "verification": {
+    "dids": [
+      {
+        "did": "did:web:kyc.example",
+        "file": "verification/did/kyc.json",
+        "fetchedAt": "2026-12-09T11:59:00Z"
+      }
+    ],
+    "statusLists": [
+      {
+        "uri": "https://kyc.example/status/7",
+        "file": "verification/status/7.json",
+        "fetchedAt": "2026-12-09T11:59:00Z",
+        "digest": "sha256:073c1634c496cdb649d1afe0a312bbb4b7e1741b271542e4a436c3b8824b1761"
+      }
+    ]
+  },
+  "locators": []
+}

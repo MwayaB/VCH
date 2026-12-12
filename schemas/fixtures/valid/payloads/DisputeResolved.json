@@ -1,0 +1,13 @@
+{
+  "outcome": "RecordCorrected",
+  "effects": [
+    {
+      "action": "setAmount",
+      "target": "urn:vch:evt:sha256:52d6e3de4fa0dcc29946695f93940c3e7f26f30e1e39f4b1a49ad98839112786",
+      "amount": "100.00"
+    }
+  ],
+  "authorityCredential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0",
+  "decisionDocCommitment": "sha256:86ae35d58a6aa3b5742df94ef9d7162219f0106a911ae1954c1f0604aaec805d",
+  "appealWindowDays": 14
+}

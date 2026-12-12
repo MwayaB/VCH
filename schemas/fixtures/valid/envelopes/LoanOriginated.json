@@ -1,0 +1,28 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:67dd2ceaed4b3c1ffdf173ae113874a7fa6e53e88ba979fe5c0d2dcdfe3bc0c1",
+  "type": "LoanOriginated",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:feed40126d39b6cbcf98d5d5fcf3bd84ea9f3f8843326f710d8d62305e9e1df3",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payloadCommitment": {
+    "digests": [
+      "sha256:94cb800405af12d7d9a85e9e0694f093e116ade711fab3cb6734072189419f79",
+      "sha256:bafc136130fccb758d04fe19458f56720705089d1b36266df3cb1f99a7726d30"
+    ]
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/request.schema.json",
+  "title": "Full-disclosure request (verifier to holder)",
+  "description": "spec/02-schemas.md and spec/06-privacy.md. Not an event. Not anchored.",
+  "type": "object",
+  "properties": {
+    "vchProfile": {
+      "const": "full-disclosure/0.1"
+    },
+    "verifier": {
+      "$ref": "common.schema.json#/$defs/did"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "to": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "eventFamilies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "didControl": {
+          "type": "boolean"
+        },
+        "enumerationAttestation": {
+          "type": "object",
+          "properties": {
+            "acceptedIssuers": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/did"
+              },
+              "minItems": 1
+            },
+            "minAssurance": {
+              "$ref": "common.schema.json#/$defs/assurance"
+            }
+          },
+          "required": [
+            "acceptedIssuers"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "authorisation": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/eventId"
+        }
+      ]
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "const": "presentation"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "expiresAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "proofs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/proof"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "vchProfile",
+    "verifier",
+    "nonce",
+    "purpose",
+    "scope",
+    "authorisation",
+    "delivery",
+    "expiresAt",
+    "proofs"
+  ],
+  "additionalProperties": false
+}

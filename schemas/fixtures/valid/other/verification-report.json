@@ -1,0 +1,66 @@
+{
+  "policy": "standard",
+  "asOf": null,
+  "now": "2026-12-09T10:00:00Z",
+  "events": [
+    {
+      "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+      "checks": {
+        "schema": "ok",
+        "id": "ok",
+        "signature": "ok",
+        "authority": "ok",
+        "stream": "ok",
+        "anchor": "ok",
+        "refs": "ok"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+      "claim": "payment.settled",
+      "assertedBy": [
+        {
+          "party": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa"
+        }
+      ],
+      "corroboratedBy": [],
+      "evidence": [],
+      "observations": [],
+      "contradictedBy": [],
+      "disputed": false,
+      "observed": true,
+      "pending": false
+    }
+  ],
+  "obligations": [
+    {
+      "event": "urn:vch:evt:sha256:5c88e7a226e11ad1204cb8d30cd5d6ff6cba69bc32da73134928e17c90c54086",
+      "status": "settled",
+      "outstanding": "0.00",
+      "claimedPaid": "125500.00",
+      "countedPaid": "125500.00",
+      "flags": []
+    }
+  ],
+  "authorisation": {
+    "grant": "urn:vch:evt:sha256:3492ad65d05a973fef8c825521eeb41ae64625a672a8aeeeabc696e16d62a020",
+    "activeAt": "2026-12-09T10:00:00Z"
+  },
+  "roleOverlaps": [
+    {
+      "party": "did:web:host.example",
+      "roles": [
+        "host",
+        "attester"
+      ]
+    }
+  ],
+  "notVerified": [
+    "goods delivered",
+    "legal validity",
+    "signer's real-world identity"
+  ]
+}

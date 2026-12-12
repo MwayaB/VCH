@@ -1,0 +1,15 @@
+{
+  "delegate": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#key-1",
+  "role": "representative",
+  "scope": {
+    "eventTypes": [
+      "InvoiceIssued",
+      "CreditNoteIssued"
+    ],
+    "maxAmount": "5000000.00",
+    "currency": "MWK"
+  },
+  "validFrom": "2026-12-01T00:00:00Z",
+  "validUntil": "2027-06-01T00:00:00Z",
+  "maxDepth": 0
+}

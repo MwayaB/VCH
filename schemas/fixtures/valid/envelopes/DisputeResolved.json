@@ -1,0 +1,33 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:23c9a5dfa0b249a61c7924e0b1db20aa4ffac4142e2ab02f4f9459f112cb8fa1",
+  "type": "DisputeResolved",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:cd14214fa0c4edac1e5f99f28d9affff5b9d2dbf5dbbd8666391f70defabe5bb",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [
+    {
+      "rel": "resolves",
+      "id": "urn:vch:evt:sha256:ced00f46e54717f557bf44d87e6cdc0b732849e7bc3b6cd09dbfda363203a0f8"
+    }
+  ],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payloadCommitment": {
+    "digests": [
+      "sha256:7c3448ab22657bb3a7418ba11cf2098035eeddbf0dcfa30efc20170789a6c7d6",
+      "sha256:b9e4b39199094a0be23e38fe34faf905719a3d0f2e28ab3cdc708ae65c11361d"
+    ]
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

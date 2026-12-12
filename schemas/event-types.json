@@ -1,0 +1,501 @@
+{
+  "$comment": "Registry of core event types for VCH v0.1. Mirrors spec/01-events.md and spec/02-schemas.md.",
+  "version": "0.1",
+  "types": [
+    {
+      "type": "AgreementRecorded",
+      "family": "agreement",
+      "signer": "Either party",
+      "payload": "payloads.schema.json#/$defs/AgreementRecorded",
+      "refs": [
+        {
+          "rel": "supersedes",
+          "required": false,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "AgreementAccepted",
+      "family": "agreement",
+      "signer": "The other party",
+      "payload": "payloads.schema.json#/$defs/AgreementAccepted",
+      "refs": [
+        {
+          "rel": "acknowledges",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "AgreementTerminated",
+      "family": "agreement",
+      "signer": "Either party",
+      "payload": "payloads.schema.json#/$defs/AgreementTerminated",
+      "refs": [
+        {
+          "rel": "terminates",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "InvoiceIssued",
+      "family": "obligation",
+      "signer": "Issuer (obligee)",
+      "payload": "payloads.schema.json#/$defs/InvoiceIssued",
+      "refs": [
+        {
+          "rel": "under",
+          "required": false,
+          "max": 1
+        },
+        {
+          "rel": "settledBy",
+          "required": false,
+          "max": null
+        }
+      ],
+      "asserts": [
+        "obligation.asserted"
+      ]
+    },
+    {
+      "type": "ObligationAccepted",
+      "family": "obligation",
+      "signer": "The counterparty of the asserter",
+      "payload": "payloads.schema.json#/$defs/ObligationAccepted",
+      "refs": [
+        {
+          "rel": "acknowledges",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "obligation.accepted"
+      ]
+    },
+    {
+      "type": "ObligationRejected",
+      "family": "obligation",
+      "signer": "The counterparty of the asserter",
+      "payload": "payloads.schema.json#/$defs/ObligationRejected",
+      "refs": [
+        {
+          "rel": "rejects",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "InvoiceCancelled",
+      "family": "obligation",
+      "signer": "Issuer",
+      "payload": "payloads.schema.json#/$defs/InvoiceCancelled",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "CreditNoteIssued",
+      "family": "obligation",
+      "signer": "Issuer",
+      "payload": "payloads.schema.json#/$defs/CreditNoteIssued",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "PerformanceRecorded",
+      "family": "obligation",
+      "signer": "Either party",
+      "payload": "payloads.schema.json#/$defs/PerformanceRecorded",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "performance.completed"
+      ]
+    },
+    {
+      "type": "PaymentRecorded",
+      "family": "payment",
+      "signer": "Payer",
+      "payload": "payloads.schema.json#/$defs/PaymentRecorded",
+      "refs": [
+        {
+          "rel": "settles",
+          "required": false,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "payment.settled"
+      ]
+    },
+    {
+      "type": "PaymentConfirmed",
+      "family": "payment",
+      "signer": "Payee",
+      "payload": "payloads.schema.json#/$defs/PaymentConfirmed",
+      "refs": [
+        {
+          "rel": "acknowledges",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "payment.settled"
+      ]
+    },
+    {
+      "type": "RefundIssued",
+      "family": "payment",
+      "signer": "Payee of the original payment",
+      "payload": "payloads.schema.json#/$defs/RefundIssued",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "payment.settled"
+      ]
+    },
+    {
+      "type": "LoanOriginated",
+      "family": "loan",
+      "signer": "Lender (obligee)",
+      "payload": "payloads.schema.json#/$defs/LoanOriginated",
+      "refs": [
+        {
+          "rel": "under",
+          "required": false,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "obligation.asserted"
+      ]
+    },
+    {
+      "type": "RepaymentRecorded",
+      "family": "loan",
+      "signer": "Borrower or lender",
+      "payload": "payloads.schema.json#/$defs/RepaymentRecorded",
+      "refs": [
+        {
+          "rel": "settles",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "payment.settled"
+      ]
+    },
+    {
+      "type": "DelinquencyNoticed",
+      "family": "loan",
+      "signer": "Lender",
+      "payload": "payloads.schema.json#/$defs/DelinquencyNoticed",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "loan.delinquent"
+      ]
+    },
+    {
+      "type": "DefaultDeclared",
+      "family": "loan",
+      "signer": "Lender",
+      "payload": "payloads.schema.json#/$defs/DefaultDeclared",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "loan.defaulted"
+      ]
+    },
+    {
+      "type": "LoanRestructured",
+      "family": "loan",
+      "signer": "Lender",
+      "payload": "payloads.schema.json#/$defs/LoanRestructured",
+      "refs": [
+        {
+          "rel": "supersedes",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "obligation.asserted"
+      ]
+    },
+    {
+      "type": "LoanClosed",
+      "family": "loan",
+      "signer": "Lender",
+      "payload": "payloads.schema.json#/$defs/LoanClosed",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "EvidenceRecorded",
+      "family": "evidence",
+      "signer": "Any party",
+      "payload": "payloads.schema.json#/$defs/EvidenceRecorded",
+      "refs": [
+        {
+          "rel": "evidences",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "ObservationRecorded",
+      "family": "evidence",
+      "signer": "Observer",
+      "payload": "payloads.schema.json#/$defs/ObservationRecorded",
+      "refs": [
+        {
+          "rel": "observes",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "IdentityAttested",
+      "family": "identity",
+      "signer": "Attester",
+      "payload": "payloads.schema.json#/$defs/IdentityAttested",
+      "refs": [],
+      "asserts": []
+    },
+    {
+      "type": "AttestationRevoked",
+      "family": "identity",
+      "signer": "Attester or delegator",
+      "payload": "payloads.schema.json#/$defs/AttestationRevoked",
+      "refs": [
+        {
+          "rel": "revokes",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "WalletOwnershipProven",
+      "family": "identity",
+      "signer": "Subject",
+      "payload": "payloads.schema.json#/$defs/WalletOwnershipProven",
+      "refs": [],
+      "asserts": []
+    },
+    {
+      "type": "IdentityLinked",
+      "family": "identity",
+      "signer": "One of the two DIDs",
+      "payload": "payloads.schema.json#/$defs/IdentityLinked",
+      "refs": [],
+      "asserts": []
+    },
+    {
+      "type": "KeyRotated",
+      "family": "identity",
+      "signer": "Stream owner, or a recovery set",
+      "payload": "payloads.schema.json#/$defs/KeyRotated",
+      "refs": [],
+      "asserts": []
+    },
+    {
+      "type": "AuthorityDelegated",
+      "family": "identity",
+      "signer": "Delegator",
+      "payload": "payloads.schema.json#/$defs/AuthorityDelegated",
+      "refs": [
+        {
+          "rel": "supersedes",
+          "required": false,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "AuthorisationGranted",
+      "family": "identity",
+      "signer": "Holder",
+      "payload": "payloads.schema.json#/$defs/AuthorisationGranted",
+      "refs": [],
+      "asserts": []
+    },
+    {
+      "type": "AuthorisationRevoked",
+      "family": "identity",
+      "signer": "Holder",
+      "payload": "payloads.schema.json#/$defs/AuthorisationRevoked",
+      "refs": [
+        {
+          "rel": "revokes",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "DisputeOpened",
+      "family": "dispute",
+      "signer": "A subject, or the signer",
+      "payload": "payloads.schema.json#/$defs/DisputeOpened",
+      "refs": [
+        {
+          "rel": "disputes",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "DisputeResponded",
+      "family": "dispute",
+      "signer": "The respondent",
+      "payload": "payloads.schema.json#/$defs/DisputeResponded",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "DisputeResolved",
+      "family": "dispute",
+      "signer": "Resolver",
+      "payload": "payloads.schema.json#/$defs/DisputeResolved",
+      "refs": [
+        {
+          "rel": "resolves",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "AppealFiled",
+      "family": "dispute",
+      "signer": "A party",
+      "payload": "payloads.schema.json#/$defs/AppealFiled",
+      "refs": [
+        {
+          "rel": "appeals",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "DisputeWithdrawn",
+      "family": "dispute",
+      "signer": "The opener",
+      "payload": "payloads.schema.json#/$defs/DisputeWithdrawn",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "CorrectionIssued",
+      "family": "dispute",
+      "signer": "The original signer",
+      "payload": "payloads.schema.json#/$defs/CorrectionIssued",
+      "refs": [
+        {
+          "rel": "supersedes",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "SubjectStatementAdded",
+      "family": "dispute",
+      "signer": "A subject",
+      "payload": "payloads.schema.json#/$defs/SubjectStatementAdded",
+      "refs": [
+        {
+          "rel": "about",
+          "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": []
+    },
+    {
+      "type": "StreamCheckpoint",
+      "family": "anchoring",
+      "signer": "Stream owner",
+      "payload": "payloads.schema.json#/$defs/StreamCheckpoint",
+      "refs": [],
+      "asserts": []
+    }
+  ]
+}

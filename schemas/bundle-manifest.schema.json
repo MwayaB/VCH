@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/bundle-manifest.schema.json",
+  "title": "VCH export bundle manifest",
+  "description": "manifest.json at the root of an export bundle (spec/09-export-bundle.md). Snapshots are hints with timestamps, not authority.",
+  "type": "object",
+  "properties": {
+    "vchBundle": {
+      "const": "0.1"
+    },
+    "exportedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "owner": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/did"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/eventId"
+          },
+          "envelope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "cid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "cid",
+              "file"
+            ],
+            "additionalProperties": false
+          },
+          "wrappedKeys": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inclusion": {
+            "$ref": "common.schema.json#/$defs/inclusionProof"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/anchorRef"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "envelope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "$ref": "common.schema.json#/$defs/sha256Digest"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issuer": {
+            "$ref": "common.schema.json#/$defs/did"
+          },
+          "subject": {
+            "$ref": "common.schema.json#/$defs/did"
+          },
+          "validUntil": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "uri",
+              "index"
+            ],
+            "additionalProperties": false
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "digest",
+          "type",
+          "issuer",
+          "subject",
+          "file"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "dids": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "did": {
+                "$ref": "common.schema.json#/$defs/did"
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fetchedAt": {
+                "$ref": "common.schema.json#/$defs/timestamp"
+              }
+            },
+            "required": [
+              "did",
+              "file",
+              "fetchedAt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "statusLists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fetchedAt": {
+                "$ref": "common.schema.json#/$defs/timestamp"
+              },
+              "digest": {
+                "$ref": "common.schema.json#/$defs/sha256Digest"
+              }
+            },
+            "required": [
+              "uri",
+              "file",
+              "fetchedAt"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "locators": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "vchBundle",
+    "exportedAt",
+    "owner",
+    "events"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "invoiceNo": "INV-2026-0142",
+  "issuer": "did:web:shop.example",
+  "recipient": {
+    "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+    "hint": "Customer"
+  },
+  "currency": "MWK",
+  "amount": "125500.00",
+  "lines": [
+    {
+      "desc": "Maize flour 50kg",
+      "qty": "5",
+      "unitPrice": "25100.00"
+    }
+  ],
+  "issueDate": "2026-12-07",
+  "terms": {
+    "net": 14,
+    "dueDate": "2026-12-21"
+  },
+  "related": [
+    "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+  ],
+  "documents": [
+    {
+      "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+      "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+      "mediaType": "application/pdf",
+      "bytes": 48211
+    }
+  ],
+  "disputeTerms": {
+    "resolvers": [
+      "did:web:adr.example"
+    ],
+    "jurisdiction": "MW"
+  },
+  "settlementPreference": [
+    {
+      "method": "eip155:100",
+      "asset": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+      "payTo": "0x3333333333333333333333333333333333333333"
+    },
+    {
+      "method": "mobile-money/airtel-mw",
+      "payTo": "0999000000"
+    }
+  ]
+}

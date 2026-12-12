@@ -1,0 +1,30 @@
+{
+  "name": "strict",
+  "chains": [
+    {
+      "chain": "eip155:100",
+      "depth": 12
+    }
+  ],
+  "observers": {
+    "mra-eis/lookup": [
+      "did:web:kyc.example"
+    ]
+  },
+  "attesters": {
+    "LegalEntity": [
+      "did:web:kyc.example"
+    ]
+  },
+  "freshness": {
+    "mra-eis/lookup": "PT24H"
+  },
+  "paymentAcceptance": "observed",
+  "countPending": false,
+  "requireBindings": {
+    "fiscal.registered": [
+      "tax-id"
+    ]
+  },
+  "keyGrace": "PT0S"
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "amount",
+  "claim": "obligation.asserted",
+  "statement": "Invoice should be 100, not 120",
+  "requestedRemedy": "Reduce amount to 100.00",
+  "resolverPreference": [
+    "did:web:adr.example"
+  ]
+}

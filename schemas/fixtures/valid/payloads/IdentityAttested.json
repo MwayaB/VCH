@@ -1,0 +1,12 @@
+{
+  "credentialType": "LegalEntity",
+  "credentialDigest": "sha256:e265b6f564601a1fe8dc42785cd18a868bd8013eb5899560e79248767a683e6b",
+  "subject": "did:web:shop.example",
+  "assurance": "A2",
+  "validFrom": "2026-12-01T00:00:00Z",
+  "validUntil": "2027-12-01T00:00:00Z",
+  "status": {
+    "list": "https://kyc.example/status/7",
+    "index": 412
+  }
+}

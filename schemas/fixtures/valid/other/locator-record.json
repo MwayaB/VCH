@@ -1,0 +1,14 @@
+{
+  "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+  "locators": [
+    {
+      "type": "https",
+      "uri": "https://host-b.example/events/x"
+    },
+    {
+      "type": "ipfs",
+      "uri": "ipfs://bafy"
+    }
+  ],
+  "observedAt": "2026-12-09T09:00:00Z"
+}

@@ -1,0 +1,33 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:1a2e062938ec878167816441d3e0b565db1c49b0eca72babbad3dc1b01f1d036",
+  "type": "LoanRestructured",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:bf2aece3092c29e5d862cd674884d5b386b8fdfb13d9f4e2f6bd9abd323efcec",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [
+    {
+      "rel": "supersedes",
+      "id": "urn:vch:evt:sha256:96a8811b2f3440311c46cb4404bb037871cf6433dfb7974d31d4de2950c5760c"
+    }
+  ],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payloadCommitment": {
+    "digests": [
+      "sha256:2f55e9ae76c8cb6db7f610ee8675aaa3be99dfd173fe69c595223bac9bad3b98",
+      "sha256:b4ffa5bed97e4422414768c70aabcac77a0cc07b8097cf4d3541f87b0c65aac8"
+    ]
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

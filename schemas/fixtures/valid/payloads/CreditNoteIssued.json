@@ -1,0 +1,13 @@
+{
+  "amount": "5000.00",
+  "currency": "MWK",
+  "reason": "damaged goods",
+  "documents": [
+    {
+      "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+      "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+      "mediaType": "application/pdf",
+      "bytes": 48211
+    }
+  ]
+}

@@ -47,3 +47,13 @@ These need facts from outside the repository. None blocks implementation, becaus
 ## Sign-off
 
 Phase A is closed when the owner confirms. Implementation scope is in `PHASE-B-SCOPE.md`. Coding starts only after that confirmation.
+
+## Post-closure clarifications
+
+Writing the schemas exposed small gaps. They were fixed in the spec in the same change (D43), and none reopens a Phase A decision.
+
+- Proof encodings were undefined for the EIP-712 suite. Now `{ alg: "EIP712", kid, sig }`.
+- The syntax of namespaced extension event types was undefined. Now `<reverse-DNS>/<PascalCaseName>`.
+- Which refs each event type may carry, and how many, is now stated in `02-schemas.md`.
+- Several field types were open and are now fixed (`02-schemas.md`, "Field types fixed by the schemas").
+- A presentation example used a key id that was not a DID URL. Corrected.

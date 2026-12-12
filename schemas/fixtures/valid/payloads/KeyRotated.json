@@ -1,0 +1,7 @@
+{
+  "fromKey": "did:web:shop.example#key-1",
+  "toKey": "did:web:shop.example#key-2",
+  "effectiveFrom": "2026-12-09T00:00:00Z",
+  "mode": "self",
+  "grace": "PT0S"
+}

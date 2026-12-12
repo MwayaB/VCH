@@ -1,0 +1,3268 @@
+{
+  "$comment": "Each instance MUST fail validation against its schema. schema is a file name, or file#/$defs/Name for a payload definition.",
+  "cases": [
+    {
+      "name": "envelope: missing signer",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: vch version 0.2",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.2",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: id with short hex",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:abc",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: seq 1 without prev",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: seq 0 with prev",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:761ee4bc74e7e7870e035e2a004546b3d316093f7b390c173ac19ed80ea13b2d",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 0,
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ],
+        "prev": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      }
+    },
+    {
+      "name": "envelope: payload and payloadCommitment both present",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ],
+        "payload": {}
+      }
+    },
+    {
+      "name": "envelope: neither payload nor payloadCommitment",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: empty proofs",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": []
+      }
+    },
+    {
+      "name": "envelope: unknown proof alg",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "RS256",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: EIP712 proof carrying jws instead of sig",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EIP712",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: empty subjects",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: duplicate subjects",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:web:shop.example"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: unknown rel",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "mentions",
+            "id": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: ref id malformed",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "under",
+            "id": "not-an-id"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: unknown top-level field",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ],
+        "foo": "bar"
+      }
+    },
+    {
+      "name": "envelope: signer without key fragment",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: claimedAt not a timestamp",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "yesterday",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: bare unnamespaced unknown type",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "Foo",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: PaymentRecorded with an acknowledges ref",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:88504b92528d55ae7cba97f191e729a89dcf657029e6de7190aeb1fcc7dafc2b",
+        "type": "PaymentRecorded",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:4d573d2b4f3d76a1060f69767737701c2066feedc4d123979db55d2307d4001e",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "acknowledges",
+            "id": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:15c2b7e646586d582d331a31944f36f5c55e57582b87493e518d7d0b88eb704f",
+            "sha256:4f8fecfc194fbf9eb0bf57a9833c52aff05706475282b7ad9b1ef4efde9476ee"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: PaymentRecorded with two settles refs",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:88504b92528d55ae7cba97f191e729a89dcf657029e6de7190aeb1fcc7dafc2b",
+        "type": "PaymentRecorded",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:4d573d2b4f3d76a1060f69767737701c2066feedc4d123979db55d2307d4001e",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "settles",
+            "id": "urn:vch:evt:sha256:ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+          },
+          {
+            "rel": "settles",
+            "id": "urn:vch:evt:sha256:3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:15c2b7e646586d582d331a31944f36f5c55e57582b87493e518d7d0b88eb704f",
+            "sha256:4f8fecfc194fbf9eb0bf57a9833c52aff05706475282b7ad9b1ef4efde9476ee"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: PaymentConfirmed without refs",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:6a58df04d5d0fde782c53aaf200fe8b1054b6a31172a77b3b2a95159d381465f",
+        "type": "PaymentConfirmed",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:a44b64c1a01022b4fdd3fde3941f31e258209b51df9eabd88d50e3d18cd8cb41",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:32651f8c09d817279f2c843abc3755818ba01b8c06f7875ea19630e30911bebe",
+            "sha256:9f326cd9cbd80d8a55d12a3c9dfa90a0441473ba279836cfdeb1cae780333445"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: PaymentConfirmed with two acknowledges refs",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:6a58df04d5d0fde782c53aaf200fe8b1054b6a31172a77b3b2a95159d381465f",
+        "type": "PaymentConfirmed",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:a44b64c1a01022b4fdd3fde3941f31e258209b51df9eabd88d50e3d18cd8cb41",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "acknowledges",
+            "id": "urn:vch:evt:sha256:ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+          },
+          {
+            "rel": "acknowledges",
+            "id": "urn:vch:evt:sha256:3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:32651f8c09d817279f2c843abc3755818ba01b8c06f7875ea19630e30911bebe",
+            "sha256:9f326cd9cbd80d8a55d12a3c9dfa90a0441473ba279836cfdeb1cae780333445"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: ObligationRejected using acknowledges",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:96ec1ba70761723308d114da93ec34bf6e179585212fb177ecbadaee63a76626",
+        "type": "ObligationRejected",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:c5b02b16b472d58aa5721c1597438759803748e443f428c9ee97136b9aabb2b7",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "acknowledges",
+            "id": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:09c3efec04e6ec133f54990976fb7eef73fe9364a1d174dd342badbcccfa28f5",
+            "sha256:83df9cc86b2a32a2a1d159410203bfd78dff0b9b9cf20ec8d6e791176be98241"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: IdentityAttested with any ref",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:ecca8267fb1f2d42c208faea5ab57b3453bed02da487c11762a0b93f1bd641ed",
+        "type": "IdentityAttested",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:b8dc59e53962edf4281e8bbf9a7ffb7b06683acda8703016811c592f6bb38db9",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "about",
+            "id": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:d5c863b63e146364a20d9d860e196a65b9eedae5120651c9398609881c69025d",
+            "sha256:e4568b5d893473f92f53e2647ae54be88a6fddd84a0691e61bdc5ec3cb086ed9"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: InvoiceIssued with a settles ref",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [
+          {
+            "rel": "settles",
+            "id": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+            "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: RepaymentRecorded without settles",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:6402e35ce993f364b80d2ae2a5903387e3c68dd53d5009fc37840b4239c3903d",
+        "type": "RepaymentRecorded",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:51c3ba62b6488518df09f1fb94aa870ee542eab2d1822ebd2d5554916ff7089a",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:e8477d72eb910aecb5ab0661fe6563be65b1852a26b2b537ba4488021d3ec5d8",
+            "sha256:30079aeadb4dccca636329a12c7fa80132c089ff19d07612d3ea958be195fd7d"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: EvidenceRecorded without evidences",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:8adf5e83ccc68401db25c45cf3a7c86ba97537a0af8990a8cbd10c5c59d8645b",
+        "type": "EvidenceRecorded",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:f596b6ebb003c134c47d648e5728d106932755df9d0da8cbc2077b587f815428",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:905bc16bd6cfcd6640f0ec789fa5e4939be029a05da63a47eb2aa243b01d57fb",
+            "sha256:723a4c2a3627a40adb579a42fb5e4e23ab0ea8f7ef1f007f21ad2ab9ebe6e7c9"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "envelope: AuthorisationRevoked without revokes",
+      "schema": "envelope.schema.json",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:7a30856f0b0504b5eb75e22fc6a31a8594d279b2607bb7019f18ec7551fb6187",
+        "type": "AuthorisationRevoked",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:c756782ac86eef1523f0aefc28c94378dfaa2378d5b12c7c1604df8fa98b7cf7",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:33a665c7562a1012bf51911d225588a73be085055fa463d90de9cc68d05ec3f2",
+            "sha256:a79ab3f30a873780a91339624e5460385b2d0194a85cb152acbae3a8802cb59a"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceIssued: missing amount",
+      "schema": "payloads.schema.json#/$defs/InvoiceIssued",
+      "instance": {
+        "invoiceNo": "INV-2026-0142",
+        "issuer": "did:web:shop.example",
+        "recipient": {
+          "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "hint": "Customer"
+        },
+        "currency": "MWK",
+        "lines": [
+          {
+            "desc": "Maize flour 50kg",
+            "qty": "5",
+            "unitPrice": "25100.00"
+          }
+        ],
+        "issueDate": "2026-12-07",
+        "terms": {
+          "net": 14,
+          "dueDate": "2026-12-21"
+        },
+        "related": [
+          "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+        ],
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ],
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ],
+          "jurisdiction": "MW"
+        },
+        "settlementPreference": [
+          {
+            "method": "eip155:100",
+            "asset": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+            "payTo": "0x3333333333333333333333333333333333333333"
+          },
+          {
+            "method": "mobile-money/airtel-mw",
+            "payTo": "0999000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceIssued: amount with a comma",
+      "schema": "payloads.schema.json#/$defs/InvoiceIssued",
+      "instance": {
+        "invoiceNo": "INV-2026-0142",
+        "issuer": "did:web:shop.example",
+        "recipient": {
+          "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "hint": "Customer"
+        },
+        "currency": "MWK",
+        "amount": "12,00",
+        "lines": [
+          {
+            "desc": "Maize flour 50kg",
+            "qty": "5",
+            "unitPrice": "25100.00"
+          }
+        ],
+        "issueDate": "2026-12-07",
+        "terms": {
+          "net": 14,
+          "dueDate": "2026-12-21"
+        },
+        "related": [
+          "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+        ],
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ],
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ],
+          "jurisdiction": "MW"
+        },
+        "settlementPreference": [
+          {
+            "method": "eip155:100",
+            "asset": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+            "payTo": "0x3333333333333333333333333333333333333333"
+          },
+          {
+            "method": "mobile-money/airtel-mw",
+            "payTo": "0999000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceIssued: negative amount",
+      "schema": "payloads.schema.json#/$defs/InvoiceIssued",
+      "instance": {
+        "invoiceNo": "INV-2026-0142",
+        "issuer": "did:web:shop.example",
+        "recipient": {
+          "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "hint": "Customer"
+        },
+        "currency": "MWK",
+        "amount": "-5",
+        "lines": [
+          {
+            "desc": "Maize flour 50kg",
+            "qty": "5",
+            "unitPrice": "25100.00"
+          }
+        ],
+        "issueDate": "2026-12-07",
+        "terms": {
+          "net": 14,
+          "dueDate": "2026-12-21"
+        },
+        "related": [
+          "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+        ],
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ],
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ],
+          "jurisdiction": "MW"
+        },
+        "settlementPreference": [
+          {
+            "method": "eip155:100",
+            "asset": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+            "payTo": "0x3333333333333333333333333333333333333333"
+          },
+          {
+            "method": "mobile-money/airtel-mw",
+            "payTo": "0999000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceIssued: amount as a float",
+      "schema": "payloads.schema.json#/$defs/InvoiceIssued",
+      "instance": {
+        "invoiceNo": "INV-2026-0142",
+        "issuer": "did:web:shop.example",
+        "recipient": {
+          "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "hint": "Customer"
+        },
+        "currency": "MWK",
+        "amount": 12.5,
+        "lines": [
+          {
+            "desc": "Maize flour 50kg",
+            "qty": "5",
+            "unitPrice": "25100.00"
+          }
+        ],
+        "issueDate": "2026-12-07",
+        "terms": {
+          "net": 14,
+          "dueDate": "2026-12-21"
+        },
+        "related": [
+          "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+        ],
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ],
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ],
+          "jurisdiction": "MW"
+        },
+        "settlementPreference": [
+          {
+            "method": "eip155:100",
+            "asset": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+            "payTo": "0x3333333333333333333333333333333333333333"
+          },
+          {
+            "method": "mobile-money/airtel-mw",
+            "payTo": "0999000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceIssued: lowercase currency",
+      "schema": "payloads.schema.json#/$defs/InvoiceIssued",
+      "instance": {
+        "invoiceNo": "INV-2026-0142",
+        "issuer": "did:web:shop.example",
+        "recipient": {
+          "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "hint": "Customer"
+        },
+        "currency": "mwk",
+        "amount": "125500.00",
+        "lines": [
+          {
+            "desc": "Maize flour 50kg",
+            "qty": "5",
+            "unitPrice": "25100.00"
+          }
+        ],
+        "issueDate": "2026-12-07",
+        "terms": {
+          "net": 14,
+          "dueDate": "2026-12-21"
+        },
+        "related": [
+          "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+        ],
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ],
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ],
+          "jurisdiction": "MW"
+        },
+        "settlementPreference": [
+          {
+            "method": "eip155:100",
+            "asset": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+            "payTo": "0x3333333333333333333333333333333333333333"
+          },
+          {
+            "method": "mobile-money/airtel-mw",
+            "payTo": "0999000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceIssued: issuer not a DID",
+      "schema": "payloads.schema.json#/$defs/InvoiceIssued",
+      "instance": {
+        "invoiceNo": "INV-2026-0142",
+        "issuer": "shop.example",
+        "recipient": {
+          "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "hint": "Customer"
+        },
+        "currency": "MWK",
+        "amount": "125500.00",
+        "lines": [
+          {
+            "desc": "Maize flour 50kg",
+            "qty": "5",
+            "unitPrice": "25100.00"
+          }
+        ],
+        "issueDate": "2026-12-07",
+        "terms": {
+          "net": 14,
+          "dueDate": "2026-12-21"
+        },
+        "related": [
+          "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+        ],
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ],
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ],
+          "jurisdiction": "MW"
+        },
+        "settlementPreference": [
+          {
+            "method": "eip155:100",
+            "asset": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+            "payTo": "0x3333333333333333333333333333333333333333"
+          },
+          {
+            "method": "mobile-money/airtel-mw",
+            "payTo": "0999000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InvoiceIssued: settlementPreference entry without payTo",
+      "schema": "payloads.schema.json#/$defs/InvoiceIssued",
+      "instance": {
+        "invoiceNo": "INV-2026-0142",
+        "issuer": "did:web:shop.example",
+        "recipient": {
+          "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "hint": "Customer"
+        },
+        "currency": "MWK",
+        "amount": "125500.00",
+        "lines": [
+          {
+            "desc": "Maize flour 50kg",
+            "qty": "5",
+            "unitPrice": "25100.00"
+          }
+        ],
+        "issueDate": "2026-12-07",
+        "terms": {
+          "net": 14,
+          "dueDate": "2026-12-21"
+        },
+        "related": [
+          "urn:vch:evt:sha256:46a81739c6ee7c1d5ed084e7de843a7ed79435cd445513e4dd5c4e5ac395fb4b"
+        ],
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ],
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ],
+          "jurisdiction": "MW"
+        },
+        "settlementPreference": [
+          {
+            "method": "eip155:100"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentRecorded: settlement without ref",
+      "schema": "payloads.schema.json#/$defs/PaymentRecorded",
+      "instance": {
+        "payer": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+        "payee": "did:web:shop.example",
+        "amount": "125500.00",
+        "currency": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+        "settlement": {
+          "method": "eip155:100"
+        },
+        "purpose": "purchase",
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentRecorded: settlement carrying an evidence field",
+      "schema": "payloads.schema.json#/$defs/PaymentRecorded",
+      "instance": {
+        "payer": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+        "payee": "did:web:shop.example",
+        "amount": "125500.00",
+        "currency": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+        "settlement": {
+          "method": "eip155:100",
+          "ref": {
+            "txHash": "0x1b5b9ccb3e8d006a5230de9bda23ff91edc794d4f56410560830b418528e446c",
+            "logIndex": 3
+          },
+          "evidence": null
+        },
+        "purpose": "purchase",
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentRecorded: account reference with unhashed commit",
+      "schema": "payloads.schema.json#/$defs/PaymentRecorded",
+      "instance": {
+        "payer": {
+          "account": {
+            "method": "mobile-money/airtel-mw",
+            "commit": "0999000000"
+          }
+        },
+        "payee": "did:web:shop.example",
+        "amount": "125500.00",
+        "currency": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+        "settlement": {
+          "method": "eip155:100",
+          "ref": {
+            "txHash": "0x1b5b9ccb3e8d006a5230de9bda23ff91edc794d4f56410560830b418528e446c",
+            "logIndex": 3
+          }
+        },
+        "purpose": "purchase",
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentRecorded: missing payee",
+      "schema": "payloads.schema.json#/$defs/PaymentRecorded",
+      "instance": {
+        "payer": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+        "amount": "125500.00",
+        "currency": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+        "settlement": {
+          "method": "eip155:100",
+          "ref": {
+            "txHash": "0x1b5b9ccb3e8d006a5230de9bda23ff91edc794d4f56410560830b418528e446c",
+            "logIndex": 3
+          }
+        },
+        "purpose": "purchase",
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ]
+      }
+    },
+    {
+      "name": "EvidenceRecorded: missing claim",
+      "schema": "payloads.schema.json#/$defs/EvidenceRecorded",
+      "instance": {
+        "kind": "fiscal-receipt-copy",
+        "source": {
+          "heldBy": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "capturedAt": "2026-12-08T09:30:00Z",
+          "via": "qr-scan"
+        },
+        "item": {
+          "scheme": "mra-eis",
+          "number": "R-000123",
+          "qrPayload": "https://eis.example/validate?x=1",
+          "origin": "online"
+        },
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ]
+      }
+    },
+    {
+      "name": "EvidenceRecorded: claim without a namespace",
+      "schema": "payloads.schema.json#/$defs/EvidenceRecorded",
+      "instance": {
+        "claim": "registered",
+        "kind": "fiscal-receipt-copy",
+        "source": {
+          "heldBy": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "capturedAt": "2026-12-08T09:30:00Z",
+          "via": "qr-scan"
+        },
+        "item": {
+          "scheme": "mra-eis",
+          "number": "R-000123",
+          "qrPayload": "https://eis.example/validate?x=1",
+          "origin": "online"
+        },
+        "documents": [
+          {
+            "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+            "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+            "mediaType": "application/pdf",
+            "bytes": 48211
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObservationRecorded: unknown result",
+      "schema": "payloads.schema.json#/$defs/ObservationRecorded",
+      "instance": {
+        "claim": "fiscal.registered",
+        "procedure": "mra-eis/lookup",
+        "observedAt": "2026-12-08T10:00:00Z",
+        "result": "maybe",
+        "matched": [
+          "issuerTin",
+          "amount",
+          "date"
+        ],
+        "mismatched": [],
+        "evidence": "urn:vch:evt:sha256:ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+        "response": {
+          "commit": "sha256:a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+        }
+      }
+    },
+    {
+      "name": "ObservationRecorded: procedure without a slash",
+      "schema": "payloads.schema.json#/$defs/ObservationRecorded",
+      "instance": {
+        "claim": "fiscal.registered",
+        "procedure": "lookup",
+        "observedAt": "2026-12-08T10:00:00Z",
+        "result": "confirmed",
+        "matched": [
+          "issuerTin",
+          "amount",
+          "date"
+        ],
+        "mismatched": [],
+        "evidence": "urn:vch:evt:sha256:ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+        "response": {
+          "commit": "sha256:a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+        }
+      }
+    },
+    {
+      "name": "KeyRotated: recovery mode without approvals",
+      "schema": "payloads.schema.json#/$defs/KeyRotated",
+      "instance": {
+        "fromKey": "did:web:shop.example#key-1",
+        "toKey": "did:web:shop.example#key-2",
+        "effectiveFrom": "2026-12-09T00:00:00Z",
+        "mode": "recovery",
+        "grace": "PT0S"
+      }
+    },
+    {
+      "name": "KeyRotated: grace not an ISO duration",
+      "schema": "payloads.schema.json#/$defs/KeyRotated",
+      "instance": {
+        "fromKey": "did:web:shop.example#key-1",
+        "toKey": "did:web:shop.example#key-2",
+        "effectiveFrom": "2026-12-09T00:00:00Z",
+        "mode": "self",
+        "grace": "7 days"
+      }
+    },
+    {
+      "name": "AuthorityDelegated: unknown role",
+      "schema": "payloads.schema.json#/$defs/AuthorityDelegated",
+      "instance": {
+        "delegate": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#key-1",
+        "role": "boss",
+        "scope": {
+          "eventTypes": [
+            "InvoiceIssued",
+            "CreditNoteIssued"
+          ],
+          "maxAmount": "5000000.00",
+          "currency": "MWK"
+        },
+        "validFrom": "2026-12-01T00:00:00Z",
+        "validUntil": "2027-06-01T00:00:00Z",
+        "maxDepth": 0
+      }
+    },
+    {
+      "name": "AuthorityDelegated: negative maxDepth",
+      "schema": "payloads.schema.json#/$defs/AuthorityDelegated",
+      "instance": {
+        "delegate": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#key-1",
+        "role": "representative",
+        "scope": {
+          "eventTypes": [
+            "InvoiceIssued",
+            "CreditNoteIssued"
+          ],
+          "maxAmount": "5000000.00",
+          "currency": "MWK"
+        },
+        "validFrom": "2026-12-01T00:00:00Z",
+        "validUntil": "2027-06-01T00:00:00Z",
+        "maxDepth": -1
+      }
+    },
+    {
+      "name": "AuthorisationGranted: missing validUntil",
+      "schema": "payloads.schema.json#/$defs/AuthorisationGranted",
+      "instance": {
+        "verifier": "did:web:bureau.example",
+        "scope": {
+          "claims": [
+            "payment.settled",
+            "fiscal.registered"
+          ],
+          "eventFamilies": [
+            "invoice",
+            "payment"
+          ],
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "purpose": "SME credit assessment",
+        "validFrom": "2026-12-09T00:00:00Z",
+        "renewal": "on-request"
+      }
+    },
+    {
+      "name": "AuthorisationGranted: missing purpose",
+      "schema": "payloads.schema.json#/$defs/AuthorisationGranted",
+      "instance": {
+        "verifier": "did:web:bureau.example",
+        "scope": {
+          "claims": [
+            "payment.settled",
+            "fiscal.registered"
+          ],
+          "eventFamilies": [
+            "invoice",
+            "payment"
+          ],
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "validFrom": "2026-12-09T00:00:00Z",
+        "validUntil": "2027-06-30T00:00:00Z",
+        "renewal": "on-request"
+      }
+    },
+    {
+      "name": "AuthorisationRevoked: missing effectiveFrom",
+      "schema": "payloads.schema.json#/$defs/AuthorisationRevoked",
+      "instance": {}
+    },
+    {
+      "name": "DisputeOpened: unknown kind",
+      "schema": "payloads.schema.json#/$defs/DisputeOpened",
+      "instance": {
+        "kind": "rude",
+        "claim": "obligation.asserted",
+        "statement": "Invoice should be 100, not 120",
+        "requestedRemedy": "Reduce amount to 100.00",
+        "resolverPreference": [
+          "did:web:adr.example"
+        ]
+      }
+    },
+    {
+      "name": "DisputeResolved: Dismissed carrying effects",
+      "schema": "payloads.schema.json#/$defs/DisputeResolved",
+      "instance": {
+        "outcome": "Dismissed",
+        "effects": [
+          {
+            "action": "setAmount",
+            "target": "urn:vch:evt:sha256:52d6e3de4fa0dcc29946695f93940c3e7f26f30e1e39f4b1a49ad98839112786",
+            "amount": "100.00"
+          }
+        ],
+        "authorityCredential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0",
+        "decisionDocCommitment": "sha256:86ae35d58a6aa3b5742df94ef9d7162219f0106a911ae1954c1f0604aaec805d",
+        "appealWindowDays": 14
+      }
+    },
+    {
+      "name": "DisputeResolved: RecordCorrected with only an uphold effect",
+      "schema": "payloads.schema.json#/$defs/DisputeResolved",
+      "instance": {
+        "outcome": "RecordCorrected",
+        "effects": [
+          {
+            "action": "uphold",
+            "target": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "authorityCredential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0",
+        "decisionDocCommitment": "sha256:86ae35d58a6aa3b5742df94ef9d7162219f0106a911ae1954c1f0604aaec805d",
+        "appealWindowDays": 14
+      }
+    },
+    {
+      "name": "DisputeResolved: unknown effect action",
+      "schema": "payloads.schema.json#/$defs/DisputeResolved",
+      "instance": {
+        "outcome": "RecordCorrected",
+        "effects": [
+          {
+            "action": "delete",
+            "target": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "authorityCredential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0",
+        "decisionDocCommitment": "sha256:86ae35d58a6aa3b5742df94ef9d7162219f0106a911ae1954c1f0604aaec805d",
+        "appealWindowDays": 14
+      }
+    },
+    {
+      "name": "DisputeResolved: setAmount without amount",
+      "schema": "payloads.schema.json#/$defs/DisputeResolved",
+      "instance": {
+        "outcome": "RecordCorrected",
+        "effects": [
+          {
+            "action": "setAmount",
+            "target": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "authorityCredential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0",
+        "decisionDocCommitment": "sha256:86ae35d58a6aa3b5742df94ef9d7162219f0106a911ae1954c1f0604aaec805d",
+        "appealWindowDays": 14
+      }
+    },
+    {
+      "name": "DisputeResolved: unlink missing from",
+      "schema": "payloads.schema.json#/$defs/DisputeResolved",
+      "instance": {
+        "outcome": "RecordCorrected",
+        "effects": [
+          {
+            "action": "unlink",
+            "payment": "urn:vch:evt:sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ],
+        "authorityCredential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0",
+        "decisionDocCommitment": "sha256:86ae35d58a6aa3b5742df94ef9d7162219f0106a911ae1954c1f0604aaec805d",
+        "appealWindowDays": 14
+      }
+    },
+    {
+      "name": "DisputeResolved: missing authorityCredential",
+      "schema": "payloads.schema.json#/$defs/DisputeResolved",
+      "instance": {
+        "outcome": "RecordCorrected",
+        "effects": [
+          {
+            "action": "setAmount",
+            "target": "urn:vch:evt:sha256:52d6e3de4fa0dcc29946695f93940c3e7f26f30e1e39f4b1a49ad98839112786",
+            "amount": "100.00"
+          }
+        ],
+        "decisionDocCommitment": "sha256:86ae35d58a6aa3b5742df94ef9d7162219f0106a911ae1954c1f0604aaec805d",
+        "appealWindowDays": 14
+      }
+    },
+    {
+      "name": "AgreementTerminated: unknown reason",
+      "schema": "payloads.schema.json#/$defs/AgreementTerminated",
+      "instance": {
+        "effectiveOn": "2027-06-30",
+        "reason": "bored"
+      }
+    },
+    {
+      "name": "AgreementRecorded: one party only",
+      "schema": "payloads.schema.json#/$defs/AgreementRecorded",
+      "instance": {
+        "parties": [
+          {
+            "role": "landlord",
+            "did": "did:web:shop.example"
+          }
+        ],
+        "kind": "rental",
+        "effectiveFrom": "2027-01-01",
+        "effectiveUntil": "2027-12-31",
+        "terms": {
+          "rent": "150000.00",
+          "currency": "MWK",
+          "period": "month"
+        }
+      }
+    },
+    {
+      "name": "LoanOriginated: empty schedule",
+      "schema": "payloads.schema.json#/$defs/LoanOriginated",
+      "instance": {
+        "lender": "did:web:lender.example",
+        "borrower": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+        "principal": "300000.00",
+        "currency": "MWK",
+        "schedule": [],
+        "cureDays": 14,
+        "interest": {
+          "rate": "0.10",
+          "period": "year"
+        },
+        "disputeTerms": {
+          "resolvers": [
+            "did:web:adr.example"
+          ]
+        }
+      }
+    },
+    {
+      "name": "LoanClosed: unknown reason",
+      "schema": "payloads.schema.json#/$defs/LoanClosed",
+      "instance": {
+        "reason": "forgotten",
+        "note": "final instalment received"
+      }
+    },
+    {
+      "name": "IdentityLinked: unknown relation",
+      "schema": "payloads.schema.json#/$defs/IdentityLinked",
+      "instance": {
+        "a": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+        "b": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+        "relation": "friend",
+        "counterProof": {
+          "kid": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#key-1",
+          "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+        }
+      }
+    },
+    {
+      "name": "IdentityLinked: missing counterProof",
+      "schema": "payloads.schema.json#/$defs/IdentityLinked",
+      "instance": {
+        "a": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+        "b": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+        "relation": "succession"
+      }
+    },
+    {
+      "name": "AttestationRevoked: unknown reason",
+      "schema": "payloads.schema.json#/$defs/AttestationRevoked",
+      "instance": {
+        "effectiveFrom": "2026-12-20T00:00:00Z",
+        "reason": "whim",
+        "note": "key compromise reported"
+      }
+    },
+    {
+      "name": "IdentityAttested: status without index",
+      "schema": "payloads.schema.json#/$defs/IdentityAttested",
+      "instance": {
+        "credentialType": "LegalEntity",
+        "credentialDigest": "sha256:e265b6f564601a1fe8dc42785cd18a868bd8013eb5899560e79248767a683e6b",
+        "subject": "did:web:shop.example",
+        "assurance": "A2",
+        "validFrom": "2026-12-01T00:00:00Z",
+        "validUntil": "2027-12-01T00:00:00Z",
+        "status": {
+          "list": "https://kyc.example/status/7"
+        }
+      }
+    },
+    {
+      "name": "StreamCheckpoint: head not an event id",
+      "schema": "payloads.schema.json#/$defs/StreamCheckpoint",
+      "instance": {
+        "stream": "did:web:shop.example",
+        "seq": 41,
+        "head": "abc"
+      }
+    },
+    {
+      "name": "request: missing purpose",
+      "schema": "request.schema.json",
+      "instance": {
+        "vchProfile": "full-disclosure/0.1",
+        "verifier": "did:web:lender.example",
+        "nonce": "b7c1e9aa",
+        "scope": {
+          "from": "2025-12-01",
+          "to": "2026-12-07",
+          "eventFamilies": [
+            "invoice",
+            "payment",
+            "loan"
+          ]
+        },
+        "requires": {
+          "didControl": true,
+          "enumerationAttestation": {
+            "acceptedIssuers": [
+              "did:web:kyc.example"
+            ],
+            "minAssurance": "A2"
+          }
+        },
+        "authorisation": null,
+        "delivery": {
+          "method": "presentation"
+        },
+        "expiresAt": "2026-12-14T00:00:00Z",
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:lender.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "request: authorisation field absent",
+      "schema": "request.schema.json",
+      "instance": {
+        "vchProfile": "full-disclosure/0.1",
+        "verifier": "did:web:lender.example",
+        "nonce": "b7c1e9aa",
+        "purpose": "Underwriting for loan application 1042",
+        "scope": {
+          "from": "2025-12-01",
+          "to": "2026-12-07",
+          "eventFamilies": [
+            "invoice",
+            "payment",
+            "loan"
+          ]
+        },
+        "requires": {
+          "didControl": true,
+          "enumerationAttestation": {
+            "acceptedIssuers": [
+              "did:web:kyc.example"
+            ],
+            "minAssurance": "A2"
+          }
+        },
+        "delivery": {
+          "method": "presentation"
+        },
+        "expiresAt": "2026-12-14T00:00:00Z",
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:lender.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "request: delivery method bundle",
+      "schema": "request.schema.json",
+      "instance": {
+        "vchProfile": "full-disclosure/0.1",
+        "verifier": "did:web:lender.example",
+        "nonce": "b7c1e9aa",
+        "purpose": "Underwriting for loan application 1042",
+        "scope": {
+          "from": "2025-12-01",
+          "to": "2026-12-07",
+          "eventFamilies": [
+            "invoice",
+            "payment",
+            "loan"
+          ]
+        },
+        "requires": {
+          "didControl": true,
+          "enumerationAttestation": {
+            "acceptedIssuers": [
+              "did:web:kyc.example"
+            ],
+            "minAssurance": "A2"
+          }
+        },
+        "authorisation": null,
+        "delivery": {
+          "method": "bundle"
+        },
+        "expiresAt": "2026-12-14T00:00:00Z",
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:lender.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "response: delivery method bundle",
+      "schema": "response.schema.json",
+      "instance": {
+        "vchProfile": "full-disclosure/0.1",
+        "requestDigest": "sha256:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+        "holder": [
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"
+        ],
+        "controlProofs": [
+          {
+            "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+            "alg": "ES256K",
+            "sig": "MEUCIQDfake"
+          },
+          {
+            "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+            "alg": "EdDSA",
+            "sig": "c2lnbmF0dXJl"
+          }
+        ],
+        "enumeration": {
+          "issuer": "did:web:kyc.example",
+          "assurance": "A2",
+          "asOf": "2026-12-07T09:00:00Z",
+          "setDigest": "sha256:03f35fdce958bf17194ac7ed0660399ef5ed1c2bb2ac5e7b494101db6fc7b353",
+          "credential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+        },
+        "scopeApplied": {
+          "from": "2025-12-01",
+          "to": "2026-12-07",
+          "eventFamilies": [
+            "invoice",
+            "payment",
+            "loan"
+          ]
+        },
+        "delivery": {
+          "method": "bundle",
+          "presentationDigest": "sha256:148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940"
+        }
+      }
+    },
+    {
+      "name": "response: requestDigest not a digest",
+      "schema": "response.schema.json",
+      "instance": {
+        "vchProfile": "full-disclosure/0.1",
+        "requestDigest": "abc",
+        "holder": [
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+          "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"
+        ],
+        "controlProofs": [
+          {
+            "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+            "alg": "ES256K",
+            "sig": "MEUCIQDfake"
+          },
+          {
+            "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+            "alg": "EdDSA",
+            "sig": "c2lnbmF0dXJl"
+          }
+        ],
+        "enumeration": {
+          "issuer": "did:web:kyc.example",
+          "assurance": "A2",
+          "asOf": "2026-12-07T09:00:00Z",
+          "setDigest": "sha256:03f35fdce958bf17194ac7ed0660399ef5ed1c2bb2ac5e7b494101db6fc7b353",
+          "credential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+        },
+        "scopeApplied": {
+          "from": "2025-12-01",
+          "to": "2026-12-07",
+          "eventFamilies": [
+            "invoice",
+            "payment",
+            "loan"
+          ]
+        },
+        "delivery": {
+          "method": "presentation",
+          "presentationDigest": "sha256:bfac314fefdc07451af1792a81cbaeda24a9363f7d4d4b7ff2938c4231ea7e36",
+          "location": "https://holder-host.example/presentations/abc123"
+        }
+      }
+    },
+    {
+      "name": "presentation: requestDigest in the wrong form",
+      "schema": "presentation.schema.json",
+      "instance": {
+        "vchPresentation": "0.1",
+        "requestDigest": "abc",
+        "authorisation": {
+          "envelope": {
+            "vch": "0.1",
+            "id": "urn:vch:evt:sha256:d9899b8614e20b3571fa656eafd37df1245525f5859bd38988c0829639071db0",
+            "type": "AuthorisationGranted",
+            "stream": "did:web:shop.example",
+            "seq": 1,
+            "prev": "urn:vch:evt:sha256:9625eb231207d8b35f3567ced781d6e55d3d6dfd783b8a0f630ef3f49fd9ee2d",
+            "signer": "did:web:shop.example#key-1",
+            "subjects": [
+              "did:web:shop.example",
+              "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+            ],
+            "refs": [],
+            "claimedAt": "2026-12-07T09:00:00Z",
+            "payloadCommitment": {
+              "digests": [
+                "sha256:da93759c7035883505d478c476cc05e4c79af8aa08426ef827dbf277cace7b93",
+                "sha256:8dd185c5283f013da9574acff9831e8e05d6968f8b106dbf599c8fafe83f5571"
+              ]
+            },
+            "proofs": [
+              {
+                "alg": "EdDSA",
+                "kid": "did:web:shop.example#key-1",
+                "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+              }
+            ]
+          },
+          "inclusion": {
+            "leafIndex": 3,
+            "treeSize": 8,
+            "path": [
+              "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+              "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+              "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+            ],
+            "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+          },
+          "anchors": [
+            {
+              "chain": "eip155:100",
+              "ref": {
+                "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                "logIndex": 0
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "envelope": {
+              "vch": "0.1",
+              "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+              "type": "InvoiceIssued",
+              "stream": "did:web:shop.example",
+              "seq": 1,
+              "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+              "signer": "did:web:shop.example#key-1",
+              "subjects": [
+                "did:web:shop.example",
+                "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+              ],
+              "refs": [],
+              "claimedAt": "2026-12-07T09:00:00Z",
+              "payloadCommitment": {
+                "digests": [
+                  "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+                  "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+                ]
+              },
+              "proofs": [
+                {
+                  "alg": "EdDSA",
+                  "kid": "did:web:shop.example#key-1",
+                  "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                }
+              ]
+            },
+            "disclosures": [
+              "WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+            ],
+            "evidence": [
+              {
+                "vch": "0.1",
+                "id": "urn:vch:evt:sha256:8adf5e83ccc68401db25c45cf3a7c86ba97537a0af8990a8cbd10c5c59d8645b",
+                "type": "EvidenceRecorded",
+                "stream": "did:web:shop.example",
+                "seq": 1,
+                "prev": "urn:vch:evt:sha256:f596b6ebb003c134c47d648e5728d106932755df9d0da8cbc2077b587f815428",
+                "signer": "did:web:shop.example#key-1",
+                "subjects": [
+                  "did:web:shop.example",
+                  "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+                ],
+                "refs": [
+                  {
+                    "rel": "evidences",
+                    "id": "urn:vch:evt:sha256:96b408051c4fc32911fd6c0a2df84002a6ab255d0f1e54efbca2123b03765c64"
+                  }
+                ],
+                "claimedAt": "2026-12-07T09:00:00Z",
+                "payloadCommitment": {
+                  "digests": [
+                    "sha256:905bc16bd6cfcd6640f0ec789fa5e4939be029a05da63a47eb2aa243b01d57fb",
+                    "sha256:723a4c2a3627a40adb579a42fb5e4e23ab0ea8f7ef1f007f21ad2ab9ebe6e7c9"
+                  ]
+                },
+                "proofs": [
+                  {
+                    "alg": "EdDSA",
+                    "kid": "did:web:shop.example#key-1",
+                    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                  }
+                ]
+              }
+            ],
+            "observations": [
+              {
+                "vch": "0.1",
+                "id": "urn:vch:evt:sha256:3677f8c39b292ab3656b668daec35b941e7a27743fd6f1284354eee4fe2247a5",
+                "type": "ObservationRecorded",
+                "stream": "did:web:shop.example",
+                "seq": 1,
+                "prev": "urn:vch:evt:sha256:9006b3d9a56e103ef84d1cffb6f34a5b6d1409707031d0f7ea799ce6db784c47",
+                "signer": "did:web:shop.example#key-1",
+                "subjects": [
+                  "did:web:shop.example",
+                  "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+                ],
+                "refs": [
+                  {
+                    "rel": "observes",
+                    "id": "urn:vch:evt:sha256:f24b79a1832e6b1af8b6baab390cd9c2f22dfbf68abae15d1099317ba97dedf1"
+                  }
+                ],
+                "claimedAt": "2026-12-07T09:00:00Z",
+                "payloadCommitment": {
+                  "digests": [
+                    "sha256:861c3ab3fb4117958e463000c5940d64a533d71d1a1dfeef2429b5dd9f0ec8fd",
+                    "sha256:9de6d5fc28ae20648b8a46b150787c6a2f780423e83c42f5b8a750ba31c7011a"
+                  ]
+                },
+                "proofs": [
+                  {
+                    "alg": "EdDSA",
+                    "kid": "did:web:shop.example#key-1",
+                    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                  }
+                ]
+              }
+            ],
+            "inclusion": {
+              "leafIndex": 3,
+              "treeSize": 8,
+              "path": [
+                "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+                "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+                "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+              ],
+              "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+            },
+            "anchors": [
+              {
+                "chain": "eip155:100",
+                "ref": {
+                  "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                  "logIndex": 0
+                }
+              }
+            ]
+          }
+        ],
+        "credentials": [
+          "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+        ],
+        "documents": [],
+        "verification": {
+          "dids": [],
+          "statusLists": []
+        },
+        "holderProof": {
+          "alg": "ES256K",
+          "kid": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111#blockchainAccountId",
+          "sig": "c2lnbmF0dXJl"
+        }
+      }
+    },
+    {
+      "name": "presentation: embedded envelope invalid",
+      "schema": "presentation.schema.json",
+      "instance": {
+        "vchPresentation": "0.1",
+        "requestDigest": "sha256:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+        "authorisation": {
+          "envelope": {
+            "vch": "0.1",
+            "id": "urn:vch:evt:sha256:d9899b8614e20b3571fa656eafd37df1245525f5859bd38988c0829639071db0",
+            "type": "AuthorisationGranted",
+            "stream": "did:web:shop.example",
+            "seq": 1,
+            "prev": "urn:vch:evt:sha256:9625eb231207d8b35f3567ced781d6e55d3d6dfd783b8a0f630ef3f49fd9ee2d",
+            "signer": "did:web:shop.example#key-1",
+            "subjects": [
+              "did:web:shop.example",
+              "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+            ],
+            "refs": [],
+            "claimedAt": "2026-12-07T09:00:00Z",
+            "payloadCommitment": {
+              "digests": [
+                "sha256:da93759c7035883505d478c476cc05e4c79af8aa08426ef827dbf277cace7b93",
+                "sha256:8dd185c5283f013da9574acff9831e8e05d6968f8b106dbf599c8fafe83f5571"
+              ]
+            },
+            "proofs": [
+              {
+                "alg": "EdDSA",
+                "kid": "did:web:shop.example#key-1",
+                "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+              }
+            ]
+          },
+          "inclusion": {
+            "leafIndex": 3,
+            "treeSize": 8,
+            "path": [
+              "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+              "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+              "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+            ],
+            "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+          },
+          "anchors": [
+            {
+              "chain": "eip155:100",
+              "ref": {
+                "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                "logIndex": 0
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "envelope": {
+              "vch": "0.1",
+              "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+              "type": "InvoiceIssued",
+              "stream": "did:web:shop.example",
+              "seq": 1,
+              "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+              "subjects": [
+                "did:web:shop.example",
+                "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+              ],
+              "refs": [],
+              "claimedAt": "2026-12-07T09:00:00Z",
+              "payloadCommitment": {
+                "digests": [
+                  "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+                  "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+                ]
+              },
+              "proofs": [
+                {
+                  "alg": "EdDSA",
+                  "kid": "did:web:shop.example#key-1",
+                  "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                }
+              ]
+            },
+            "disclosures": [
+              "WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+            ],
+            "evidence": [
+              {
+                "vch": "0.1",
+                "id": "urn:vch:evt:sha256:8adf5e83ccc68401db25c45cf3a7c86ba97537a0af8990a8cbd10c5c59d8645b",
+                "type": "EvidenceRecorded",
+                "stream": "did:web:shop.example",
+                "seq": 1,
+                "prev": "urn:vch:evt:sha256:f596b6ebb003c134c47d648e5728d106932755df9d0da8cbc2077b587f815428",
+                "signer": "did:web:shop.example#key-1",
+                "subjects": [
+                  "did:web:shop.example",
+                  "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+                ],
+                "refs": [
+                  {
+                    "rel": "evidences",
+                    "id": "urn:vch:evt:sha256:96b408051c4fc32911fd6c0a2df84002a6ab255d0f1e54efbca2123b03765c64"
+                  }
+                ],
+                "claimedAt": "2026-12-07T09:00:00Z",
+                "payloadCommitment": {
+                  "digests": [
+                    "sha256:905bc16bd6cfcd6640f0ec789fa5e4939be029a05da63a47eb2aa243b01d57fb",
+                    "sha256:723a4c2a3627a40adb579a42fb5e4e23ab0ea8f7ef1f007f21ad2ab9ebe6e7c9"
+                  ]
+                },
+                "proofs": [
+                  {
+                    "alg": "EdDSA",
+                    "kid": "did:web:shop.example#key-1",
+                    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                  }
+                ]
+              }
+            ],
+            "observations": [
+              {
+                "vch": "0.1",
+                "id": "urn:vch:evt:sha256:3677f8c39b292ab3656b668daec35b941e7a27743fd6f1284354eee4fe2247a5",
+                "type": "ObservationRecorded",
+                "stream": "did:web:shop.example",
+                "seq": 1,
+                "prev": "urn:vch:evt:sha256:9006b3d9a56e103ef84d1cffb6f34a5b6d1409707031d0f7ea799ce6db784c47",
+                "signer": "did:web:shop.example#key-1",
+                "subjects": [
+                  "did:web:shop.example",
+                  "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+                ],
+                "refs": [
+                  {
+                    "rel": "observes",
+                    "id": "urn:vch:evt:sha256:f24b79a1832e6b1af8b6baab390cd9c2f22dfbf68abae15d1099317ba97dedf1"
+                  }
+                ],
+                "claimedAt": "2026-12-07T09:00:00Z",
+                "payloadCommitment": {
+                  "digests": [
+                    "sha256:861c3ab3fb4117958e463000c5940d64a533d71d1a1dfeef2429b5dd9f0ec8fd",
+                    "sha256:9de6d5fc28ae20648b8a46b150787c6a2f780423e83c42f5b8a750ba31c7011a"
+                  ]
+                },
+                "proofs": [
+                  {
+                    "alg": "EdDSA",
+                    "kid": "did:web:shop.example#key-1",
+                    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                  }
+                ]
+              }
+            ],
+            "inclusion": {
+              "leafIndex": 3,
+              "treeSize": 8,
+              "path": [
+                "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+                "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+                "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+              ],
+              "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+            },
+            "anchors": [
+              {
+                "chain": "eip155:100",
+                "ref": {
+                  "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                  "logIndex": 0
+                }
+              }
+            ]
+          }
+        ],
+        "credentials": [
+          "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+        ],
+        "documents": [],
+        "verification": {
+          "dids": [],
+          "statusLists": []
+        },
+        "holderProof": {
+          "alg": "ES256K",
+          "kid": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111#blockchainAccountId",
+          "sig": "c2lnbmF0dXJl"
+        }
+      }
+    },
+    {
+      "name": "presentation: missing holderProof",
+      "schema": "presentation.schema.json",
+      "instance": {
+        "vchPresentation": "0.1",
+        "requestDigest": "sha256:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+        "authorisation": {
+          "envelope": {
+            "vch": "0.1",
+            "id": "urn:vch:evt:sha256:d9899b8614e20b3571fa656eafd37df1245525f5859bd38988c0829639071db0",
+            "type": "AuthorisationGranted",
+            "stream": "did:web:shop.example",
+            "seq": 1,
+            "prev": "urn:vch:evt:sha256:9625eb231207d8b35f3567ced781d6e55d3d6dfd783b8a0f630ef3f49fd9ee2d",
+            "signer": "did:web:shop.example#key-1",
+            "subjects": [
+              "did:web:shop.example",
+              "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+            ],
+            "refs": [],
+            "claimedAt": "2026-12-07T09:00:00Z",
+            "payloadCommitment": {
+              "digests": [
+                "sha256:da93759c7035883505d478c476cc05e4c79af8aa08426ef827dbf277cace7b93",
+                "sha256:8dd185c5283f013da9574acff9831e8e05d6968f8b106dbf599c8fafe83f5571"
+              ]
+            },
+            "proofs": [
+              {
+                "alg": "EdDSA",
+                "kid": "did:web:shop.example#key-1",
+                "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+              }
+            ]
+          },
+          "inclusion": {
+            "leafIndex": 3,
+            "treeSize": 8,
+            "path": [
+              "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+              "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+              "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+            ],
+            "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+          },
+          "anchors": [
+            {
+              "chain": "eip155:100",
+              "ref": {
+                "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                "logIndex": 0
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "envelope": {
+              "vch": "0.1",
+              "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+              "type": "InvoiceIssued",
+              "stream": "did:web:shop.example",
+              "seq": 1,
+              "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+              "signer": "did:web:shop.example#key-1",
+              "subjects": [
+                "did:web:shop.example",
+                "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+              ],
+              "refs": [],
+              "claimedAt": "2026-12-07T09:00:00Z",
+              "payloadCommitment": {
+                "digests": [
+                  "sha256:84610425b0ee937959adc9a0649cdb9ed72330db8dff3c318910852e66f7ad5f",
+                  "sha256:861efcadbb95b622f166ffa6b0f49e174e551697a807b96b1940ae3776cfab05"
+                ]
+              },
+              "proofs": [
+                {
+                  "alg": "EdDSA",
+                  "kid": "did:web:shop.example#key-1",
+                  "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                }
+              ]
+            },
+            "disclosures": [
+              "WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+            ],
+            "evidence": [
+              {
+                "vch": "0.1",
+                "id": "urn:vch:evt:sha256:8adf5e83ccc68401db25c45cf3a7c86ba97537a0af8990a8cbd10c5c59d8645b",
+                "type": "EvidenceRecorded",
+                "stream": "did:web:shop.example",
+                "seq": 1,
+                "prev": "urn:vch:evt:sha256:f596b6ebb003c134c47d648e5728d106932755df9d0da8cbc2077b587f815428",
+                "signer": "did:web:shop.example#key-1",
+                "subjects": [
+                  "did:web:shop.example",
+                  "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+                ],
+                "refs": [
+                  {
+                    "rel": "evidences",
+                    "id": "urn:vch:evt:sha256:96b408051c4fc32911fd6c0a2df84002a6ab255d0f1e54efbca2123b03765c64"
+                  }
+                ],
+                "claimedAt": "2026-12-07T09:00:00Z",
+                "payloadCommitment": {
+                  "digests": [
+                    "sha256:905bc16bd6cfcd6640f0ec789fa5e4939be029a05da63a47eb2aa243b01d57fb",
+                    "sha256:723a4c2a3627a40adb579a42fb5e4e23ab0ea8f7ef1f007f21ad2ab9ebe6e7c9"
+                  ]
+                },
+                "proofs": [
+                  {
+                    "alg": "EdDSA",
+                    "kid": "did:web:shop.example#key-1",
+                    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                  }
+                ]
+              }
+            ],
+            "observations": [
+              {
+                "vch": "0.1",
+                "id": "urn:vch:evt:sha256:3677f8c39b292ab3656b668daec35b941e7a27743fd6f1284354eee4fe2247a5",
+                "type": "ObservationRecorded",
+                "stream": "did:web:shop.example",
+                "seq": 1,
+                "prev": "urn:vch:evt:sha256:9006b3d9a56e103ef84d1cffb6f34a5b6d1409707031d0f7ea799ce6db784c47",
+                "signer": "did:web:shop.example#key-1",
+                "subjects": [
+                  "did:web:shop.example",
+                  "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+                ],
+                "refs": [
+                  {
+                    "rel": "observes",
+                    "id": "urn:vch:evt:sha256:f24b79a1832e6b1af8b6baab390cd9c2f22dfbf68abae15d1099317ba97dedf1"
+                  }
+                ],
+                "claimedAt": "2026-12-07T09:00:00Z",
+                "payloadCommitment": {
+                  "digests": [
+                    "sha256:861c3ab3fb4117958e463000c5940d64a533d71d1a1dfeef2429b5dd9f0ec8fd",
+                    "sha256:9de6d5fc28ae20648b8a46b150787c6a2f780423e83c42f5b8a750ba31c7011a"
+                  ]
+                },
+                "proofs": [
+                  {
+                    "alg": "EdDSA",
+                    "kid": "did:web:shop.example#key-1",
+                    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+                  }
+                ]
+              }
+            ],
+            "inclusion": {
+              "leafIndex": 3,
+              "treeSize": 8,
+              "path": [
+                "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+                "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+                "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+              ],
+              "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+            },
+            "anchors": [
+              {
+                "chain": "eip155:100",
+                "ref": {
+                  "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                  "logIndex": 0
+                }
+              }
+            ]
+          }
+        ],
+        "credentials": [
+          "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+        ],
+        "documents": [],
+        "verification": {
+          "dids": [],
+          "statusLists": []
+        }
+      }
+    },
+    {
+      "name": "bundle manifest: missing owner",
+      "schema": "bundle-manifest.schema.json",
+      "instance": {
+        "vchBundle": "0.1",
+        "exportedAt": "2026-12-09T12:00:00Z",
+        "events": [
+          {
+            "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "envelope": "envelopes/e1.json",
+            "payload": {
+              "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+              "file": "payloads/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"
+            },
+            "wrappedKeys": "keys/e1.json",
+            "inclusion": {
+              "leafIndex": 3,
+              "treeSize": 8,
+              "path": [
+                "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+                "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+                "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+              ],
+              "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+            },
+            "anchors": [
+              {
+                "chain": "eip155:100",
+                "ref": {
+                  "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                  "logIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "urn:vch:evt:sha256:ac0f09c0f8bf5e7a4b063d863255f16d8ce9abe600e288d934cf313bcbff63eb",
+            "envelope": "envelopes/e2.json"
+          }
+        ],
+        "credentials": [
+          {
+            "digest": "sha256:e265b6f564601a1fe8dc42785cd18a868bd8013eb5899560e79248767a683e6b",
+            "type": "LegalEntity",
+            "issuer": "did:web:kyc.example",
+            "subject": "did:web:shop.example",
+            "validUntil": "2027-12-01T00:00:00Z",
+            "status": {
+              "uri": "https://kyc.example/status/7",
+              "index": 412
+            },
+            "file": "credentials/c1.txt"
+          }
+        ],
+        "verification": {
+          "dids": [
+            {
+              "did": "did:web:kyc.example",
+              "file": "verification/did/kyc.json",
+              "fetchedAt": "2026-12-09T11:59:00Z"
+            }
+          ],
+          "statusLists": [
+            {
+              "uri": "https://kyc.example/status/7",
+              "file": "verification/status/7.json",
+              "fetchedAt": "2026-12-09T11:59:00Z",
+              "digest": "sha256:073c1634c496cdb649d1afe0a312bbb4b7e1741b271542e4a436c3b8824b1761"
+            }
+          ]
+        },
+        "locators": []
+      }
+    },
+    {
+      "name": "bundle manifest: credential without file",
+      "schema": "bundle-manifest.schema.json",
+      "instance": {
+        "vchBundle": "0.1",
+        "exportedAt": "2026-12-09T12:00:00Z",
+        "owner": [
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "events": [
+          {
+            "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "envelope": "envelopes/e1.json",
+            "payload": {
+              "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+              "file": "payloads/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"
+            },
+            "wrappedKeys": "keys/e1.json",
+            "inclusion": {
+              "leafIndex": 3,
+              "treeSize": 8,
+              "path": [
+                "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+                "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+                "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+              ],
+              "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+            },
+            "anchors": [
+              {
+                "chain": "eip155:100",
+                "ref": {
+                  "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                  "logIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "urn:vch:evt:sha256:ac0f09c0f8bf5e7a4b063d863255f16d8ce9abe600e288d934cf313bcbff63eb",
+            "envelope": "envelopes/e2.json"
+          }
+        ],
+        "credentials": [
+          {
+            "digest": "sha256:e265b6f564601a1fe8dc42785cd18a868bd8013eb5899560e79248767a683e6b",
+            "type": "LegalEntity",
+            "issuer": "did:web:kyc.example",
+            "subject": "did:web:shop.example",
+            "validUntil": "2027-12-01T00:00:00Z",
+            "status": {
+              "uri": "https://kyc.example/status/7",
+              "index": 412
+            }
+          }
+        ],
+        "verification": {
+          "dids": [
+            {
+              "did": "did:web:kyc.example",
+              "file": "verification/did/kyc.json",
+              "fetchedAt": "2026-12-09T11:59:00Z"
+            }
+          ],
+          "statusLists": [
+            {
+              "uri": "https://kyc.example/status/7",
+              "file": "verification/status/7.json",
+              "fetchedAt": "2026-12-09T11:59:00Z",
+              "digest": "sha256:073c1634c496cdb649d1afe0a312bbb4b7e1741b271542e4a436c3b8824b1761"
+            }
+          ]
+        },
+        "locators": []
+      }
+    },
+    {
+      "name": "bundle manifest: snapshot without fetchedAt",
+      "schema": "bundle-manifest.schema.json",
+      "instance": {
+        "vchBundle": "0.1",
+        "exportedAt": "2026-12-09T12:00:00Z",
+        "owner": [
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "events": [
+          {
+            "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "envelope": "envelopes/e1.json",
+            "payload": {
+              "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+              "file": "payloads/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"
+            },
+            "wrappedKeys": "keys/e1.json",
+            "inclusion": {
+              "leafIndex": 3,
+              "treeSize": 8,
+              "path": [
+                "0xe8bc163c82eee18733288c7d4ac636db3a6deb013ef2d37b68322be20edc45cc",
+                "0xad328846aa18b32a335816374511cac1063c704b8c57999e51da9f908290a7a4",
+                "0x41242b9fae56fad4e6e77dfe33cb18d1c3fc583f988cf25ef9f2d9be0d440bbb"
+              ],
+              "root": "0x4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+            },
+            "anchors": [
+              {
+                "chain": "eip155:100",
+                "ref": {
+                  "txHash": "0x79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd",
+                  "logIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "urn:vch:evt:sha256:ac0f09c0f8bf5e7a4b063d863255f16d8ce9abe600e288d934cf313bcbff63eb",
+            "envelope": "envelopes/e2.json"
+          }
+        ],
+        "credentials": [
+          {
+            "digest": "sha256:e265b6f564601a1fe8dc42785cd18a868bd8013eb5899560e79248767a683e6b",
+            "type": "LegalEntity",
+            "issuer": "did:web:kyc.example",
+            "subject": "did:web:shop.example",
+            "validUntil": "2027-12-01T00:00:00Z",
+            "status": {
+              "uri": "https://kyc.example/status/7",
+              "index": 412
+            },
+            "file": "credentials/c1.txt"
+          }
+        ],
+        "verification": {
+          "dids": [
+            {
+              "did": "did:web:kyc.example",
+              "file": "verification/did/kyc.json"
+            }
+          ],
+          "statusLists": [
+            {
+              "uri": "https://kyc.example/status/7",
+              "file": "verification/status/7.json",
+              "fetchedAt": "2026-12-09T11:59:00Z",
+              "digest": "sha256:073c1634c496cdb649d1afe0a312bbb4b7e1741b271542e4a436c3b8824b1761"
+            }
+          ]
+        },
+        "locators": []
+      }
+    },
+    {
+      "name": "policy: paymentAcceptance none",
+      "schema": "policy.schema.json",
+      "instance": {
+        "name": "x",
+        "chains": [
+          {
+            "chain": "eip155:100",
+            "depth": 12
+          }
+        ],
+        "observers": {
+          "mra-eis/lookup": [
+            "did:web:kyc.example"
+          ]
+        },
+        "attesters": {
+          "LegalEntity": [
+            "did:web:kyc.example"
+          ]
+        },
+        "freshness": {
+          "mra-eis/lookup": "PT24H"
+        },
+        "paymentAcceptance": "none",
+        "countPending": true,
+        "requireBindings": {},
+        "keyGrace": "PT0S"
+      }
+    },
+    {
+      "name": "policy: freshness not a duration",
+      "schema": "policy.schema.json",
+      "instance": {
+        "name": "x",
+        "chains": [
+          {
+            "chain": "eip155:100",
+            "depth": 12
+          }
+        ],
+        "observers": {
+          "mra-eis/lookup": [
+            "did:web:kyc.example"
+          ]
+        },
+        "attesters": {
+          "LegalEntity": [
+            "did:web:kyc.example"
+          ]
+        },
+        "freshness": {
+          "mra-eis/lookup": "a day"
+        },
+        "paymentAcceptance": "asserted",
+        "countPending": true,
+        "requireBindings": {},
+        "keyGrace": "PT0S"
+      }
+    },
+    {
+      "name": "policy: unknown binding type",
+      "schema": "policy.schema.json",
+      "instance": {
+        "name": "x",
+        "chains": [
+          {
+            "chain": "eip155:100",
+            "depth": 12
+          }
+        ],
+        "observers": {
+          "mra-eis/lookup": [
+            "did:web:kyc.example"
+          ]
+        },
+        "attesters": {
+          "LegalEntity": [
+            "did:web:kyc.example"
+          ]
+        },
+        "freshness": {
+          "mra-eis/lookup": "PT24H"
+        },
+        "paymentAcceptance": "asserted",
+        "countPending": true,
+        "requireBindings": {
+          "fiscal.registered": [
+            "passport"
+          ]
+        },
+        "keyGrace": "PT0S"
+      }
+    },
+    {
+      "name": "report: unknown obligation status",
+      "schema": "verification-report.schema.json",
+      "instance": {
+        "policy": "standard",
+        "asOf": null,
+        "now": "2026-12-09T10:00:00Z",
+        "events": [
+          {
+            "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "checks": {
+              "schema": "ok",
+              "id": "ok",
+              "signature": "ok",
+              "authority": "ok",
+              "stream": "ok",
+              "anchor": "ok",
+              "refs": "ok"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "claim": "payment.settled",
+            "assertedBy": [
+              {
+                "party": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+                "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa"
+              }
+            ],
+            "corroboratedBy": [],
+            "evidence": [],
+            "observations": [],
+            "contradictedBy": [],
+            "disputed": false,
+            "observed": true,
+            "pending": false
+          }
+        ],
+        "obligations": [
+          {
+            "event": "urn:vch:evt:sha256:5c88e7a226e11ad1204cb8d30cd5d6ff6cba69bc32da73134928e17c90c54086",
+            "status": "paid",
+            "outstanding": "0.00",
+            "claimedPaid": "125500.00",
+            "countedPaid": "125500.00",
+            "flags": []
+          }
+        ],
+        "authorisation": {
+          "grant": "urn:vch:evt:sha256:3492ad65d05a973fef8c825521eeb41ae64625a672a8aeeeabc696e16d62a020",
+          "activeAt": "2026-12-09T10:00:00Z"
+        },
+        "roleOverlaps": [
+          {
+            "party": "did:web:host.example",
+            "roles": [
+              "host",
+              "attester"
+            ]
+          }
+        ],
+        "notVerified": [
+          "goods delivered",
+          "legal validity",
+          "signer's real-world identity"
+        ]
+      }
+    },
+    {
+      "name": "report: claim missing observed",
+      "schema": "verification-report.schema.json",
+      "instance": {
+        "policy": "standard",
+        "asOf": null,
+        "now": "2026-12-09T10:00:00Z",
+        "events": [
+          {
+            "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "checks": {
+              "schema": "ok",
+              "id": "ok",
+              "signature": "ok",
+              "authority": "ok",
+              "stream": "ok",
+              "anchor": "ok",
+              "refs": "ok"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "claim": "payment.settled",
+            "assertedBy": [
+              {
+                "party": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+                "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa"
+              }
+            ],
+            "corroboratedBy": [],
+            "evidence": [],
+            "observations": [],
+            "contradictedBy": [],
+            "disputed": false,
+            "pending": false
+          }
+        ],
+        "obligations": [
+          {
+            "event": "urn:vch:evt:sha256:5c88e7a226e11ad1204cb8d30cd5d6ff6cba69bc32da73134928e17c90c54086",
+            "status": "settled",
+            "outstanding": "0.00",
+            "claimedPaid": "125500.00",
+            "countedPaid": "125500.00",
+            "flags": []
+          }
+        ],
+        "authorisation": {
+          "grant": "urn:vch:evt:sha256:3492ad65d05a973fef8c825521eeb41ae64625a672a8aeeeabc696e16d62a020",
+          "activeAt": "2026-12-09T10:00:00Z"
+        },
+        "roleOverlaps": [
+          {
+            "party": "did:web:host.example",
+            "roles": [
+              "host",
+              "attester"
+            ]
+          }
+        ],
+        "notVerified": [
+          "goods delivered",
+          "legal validity",
+          "signer's real-world identity"
+        ]
+      }
+    },
+    {
+      "name": "report: role overlap with one role",
+      "schema": "verification-report.schema.json",
+      "instance": {
+        "policy": "standard",
+        "asOf": null,
+        "now": "2026-12-09T10:00:00Z",
+        "events": [
+          {
+            "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "checks": {
+              "schema": "ok",
+              "id": "ok",
+              "signature": "ok",
+              "authority": "ok",
+              "stream": "ok",
+              "anchor": "ok",
+              "refs": "ok"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+            "claim": "payment.settled",
+            "assertedBy": [
+              {
+                "party": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+                "event": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa"
+              }
+            ],
+            "corroboratedBy": [],
+            "evidence": [],
+            "observations": [],
+            "contradictedBy": [],
+            "disputed": false,
+            "observed": true,
+            "pending": false
+          }
+        ],
+        "obligations": [
+          {
+            "event": "urn:vch:evt:sha256:5c88e7a226e11ad1204cb8d30cd5d6ff6cba69bc32da73134928e17c90c54086",
+            "status": "settled",
+            "outstanding": "0.00",
+            "claimedPaid": "125500.00",
+            "countedPaid": "125500.00",
+            "flags": []
+          }
+        ],
+        "authorisation": {
+          "grant": "urn:vch:evt:sha256:3492ad65d05a973fef8c825521eeb41ae64625a672a8aeeeabc696e16d62a020",
+          "activeAt": "2026-12-09T10:00:00Z"
+        },
+        "roleOverlaps": [
+          {
+            "party": "did:web:host.example",
+            "roles": [
+              "host"
+            ]
+          }
+        ],
+        "notVerified": [
+          "goods delivered",
+          "legal validity",
+          "signer's real-world identity"
+        ]
+      }
+    },
+    {
+      "name": "credential: missing exp",
+      "schema": "credential-claims.schema.json",
+      "instance": {
+        "iss": "did:web:kyc.example",
+        "sub": "did:web:shop.example",
+        "vct": "vch:credential:LegalEntity",
+        "iat": 1796112000,
+        "nbf": 1796112000,
+        "status": {
+          "status_list": {
+            "idx": 412,
+            "uri": "https://kyc.example/status/7"
+          }
+        },
+        "assurance": "A2",
+        "legalName": "Shop Ltd",
+        "entityType": "company",
+        "jurisdiction": "MW",
+        "registry": {
+          "scheme": "registry-mw",
+          "idCommit": "sha256:748d8735530048af931c59b9a6566dfc6d39276fa049c6050f1e75d324aad8da"
+        },
+        "taxId": {
+          "scheme": "mra-tin",
+          "commit": "sha256:ab547757da37eb600011051fb0e9fe0c9ea49d220086a939c76369d29bfa1542"
+        }
+      }
+    },
+    {
+      "name": "credential: LegalEntity without registry",
+      "schema": "credential-claims.schema.json",
+      "instance": {
+        "iss": "did:web:kyc.example",
+        "sub": "did:web:shop.example",
+        "vct": "vch:credential:LegalEntity",
+        "iat": 1796112000,
+        "nbf": 1796112000,
+        "exp": 1827648000,
+        "status": {
+          "status_list": {
+            "idx": 412,
+            "uri": "https://kyc.example/status/7"
+          }
+        },
+        "assurance": "A2",
+        "legalName": "Shop Ltd",
+        "entityType": "company",
+        "jurisdiction": "MW",
+        "taxId": {
+          "scheme": "mra-tin",
+          "commit": "sha256:ab547757da37eb600011051fb0e9fe0c9ea49d220086a939c76369d29bfa1542"
+        }
+      }
+    },
+    {
+      "name": "credential: unknown vct",
+      "schema": "credential-claims.schema.json",
+      "instance": {
+        "iss": "did:web:kyc.example",
+        "sub": "did:web:shop.example",
+        "vct": "vch:credential:Passport",
+        "iat": 1796112000,
+        "nbf": 1796112000,
+        "exp": 1827648000,
+        "status": {
+          "status_list": {
+            "idx": 412,
+            "uri": "https://kyc.example/status/7"
+          }
+        },
+        "assurance": "A2",
+        "legalName": "Shop Ltd",
+        "entityType": "company",
+        "jurisdiction": "MW",
+        "registry": {
+          "scheme": "registry-mw",
+          "idCommit": "sha256:748d8735530048af931c59b9a6566dfc6d39276fa049c6050f1e75d324aad8da"
+        },
+        "taxId": {
+          "scheme": "mra-tin",
+          "commit": "sha256:ab547757da37eb600011051fb0e9fe0c9ea49d220086a939c76369d29bfa1542"
+        }
+      }
+    },
+    {
+      "name": "credential: taxId with unhashed commit",
+      "schema": "credential-claims.schema.json",
+      "instance": {
+        "iss": "did:web:kyc.example",
+        "sub": "did:web:shop.example",
+        "vct": "vch:credential:LegalEntity",
+        "iat": 1796112000,
+        "nbf": 1796112000,
+        "exp": 1827648000,
+        "status": {
+          "status_list": {
+            "idx": 412,
+            "uri": "https://kyc.example/status/7"
+          }
+        },
+        "assurance": "A2",
+        "legalName": "Shop Ltd",
+        "entityType": "company",
+        "jurisdiction": "MW",
+        "registry": {
+          "scheme": "registry-mw",
+          "idCommit": "sha256:748d8735530048af931c59b9a6566dfc6d39276fa049c6050f1e75d324aad8da"
+        },
+        "taxId": {
+          "scheme": "mra-tin",
+          "commit": "12345678"
+        }
+      }
+    },
+    {
+      "name": "locator record: no locators",
+      "schema": "locator-record.schema.json",
+      "instance": {
+        "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
+        "locators": []
+      }
+    }
+  ]
+}

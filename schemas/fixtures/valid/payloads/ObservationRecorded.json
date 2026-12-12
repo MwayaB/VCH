@@ -1,0 +1,16 @@
+{
+  "claim": "fiscal.registered",
+  "procedure": "mra-eis/lookup",
+  "observedAt": "2026-12-08T10:00:00Z",
+  "result": "confirmed",
+  "matched": [
+    "issuerTin",
+    "amount",
+    "date"
+  ],
+  "mismatched": [],
+  "evidence": "urn:vch:evt:sha256:ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+  "response": {
+    "commit": "sha256:a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+  }
+}

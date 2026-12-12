@@ -6,7 +6,7 @@
 |---|---|---|
 | `vch` | yes | Spec version, `"0.1"` |
 | `id` | yes | `urn:vch:evt:sha256:<hex>`: SHA-256 of the JCS-canonical envelope without `id` and `proofs` |
-| `type` | yes | Event type below, or a namespaced extension |
+| `type` | yes | Event type below, or a namespaced extension: `<reverse-DNS>/<PascalCaseName>`, for example `org.vch.employment/PayStatementIssued` |
 | `stream` | yes | DID of the stream owner |
 | `seq` | yes | 0-based counter within the stream |
 | `prev` | if seq > 0 | id of the previous event in the stream |
@@ -52,7 +52,7 @@ Design notes:
 - `RecordContested` is folded into `DisputeOpened`. `IdentityRevoked` is `AttestationRevoked`.
 - `AuthorisationGranted` and `AuthorisationRevoked` are standing permissions for a verifier. They are different from key wrapping (a subject's technical access to content) and from per-request consent (the response to one request). See `06-privacy.md`. They are not the ConsentGranted and ConsentRevoked events removed earlier.
 - There is no non-commercial event family. See `00-overview.md`.
-- Domain profiles add namespaced event types, for example `PayStatementIssued` in an employment profile.
+- Domain profiles add namespaced event types, for example `org.vch.employment/PayStatementIssued`.
 
 ## Obligation events
 

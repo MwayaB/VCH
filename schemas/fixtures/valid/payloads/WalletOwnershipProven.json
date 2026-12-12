@@ -1,0 +1,6 @@
+{
+  "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+  "audience": "did:web:lender.example",
+  "nonce": "b7c1e9aa",
+  "expiresAt": "2026-12-08T10:10:00Z"
+}

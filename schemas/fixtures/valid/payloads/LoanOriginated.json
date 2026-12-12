@@ -1,0 +1,30 @@
+{
+  "lender": "did:web:lender.example",
+  "borrower": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+  "principal": "300000.00",
+  "currency": "MWK",
+  "schedule": [
+    {
+      "due": "2027-01-15",
+      "amount": "110000.00"
+    },
+    {
+      "due": "2027-02-15",
+      "amount": "110000.00"
+    },
+    {
+      "due": "2027-03-15",
+      "amount": "110000.00"
+    }
+  ],
+  "cureDays": 14,
+  "interest": {
+    "rate": "0.10",
+    "period": "year"
+  },
+  "disputeTerms": {
+    "resolvers": [
+      "did:web:adr.example"
+    ]
+  }
+}

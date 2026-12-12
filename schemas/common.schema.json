@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/common.schema.json",
+  "title": "VCH common definitions",
+  "description": "Shared types for the VCH v0.1 schemas. Normative companion to spec/02-schemas.md.",
+  "$defs": {
+    "eventId": {
+      "type": "string",
+      "pattern": "^urn:vch:evt:sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 of the JCS-canonical envelope without id and proofs"
+    },
+    "sha256Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "hex32": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "did": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:[^\\s#]+$"
+    },
+    "didUrl": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:[^\\s#]+#[^\\s]+$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "duration": {
+      "type": "string",
+      "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+      "description": "ISO 8601 duration"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "description": "Non-negative decimal string. Never a float"
+    },
+    "caip2": {
+      "type": "string",
+      "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217"
+        },
+        {
+          "type": "string",
+          "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}/[-a-z0-9]{3,8}:[-.%a-zA-Z0-9]{1,128}(/[-.%a-zA-Z0-9]{1,78})?$",
+          "description": "CAIP-19 asset id"
+        }
+      ]
+    },
+    "methodId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$",
+          "description": "CAIP-2 chain id"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)+$",
+          "description": "Rail id, for example mobile-money/airtel-mw"
+        },
+        {
+          "const": "cash"
+        }
+      ]
+    },
+    "claimName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$",
+      "description": "A core claim, or a namespaced extension claim"
+    },
+    "coreClaim": {
+      "enum": [
+        "obligation.asserted",
+        "obligation.accepted",
+        "performance.completed",
+        "payment.settled",
+        "fiscal.registered",
+        "loan.delinquent",
+        "loan.defaulted"
+      ]
+    },
+    "assurance": {
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    "jwsCompact": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*\\.[A-Za-z0-9_-]+$",
+      "description": "Compact JWS. The payload segment is empty for a detached payload"
+    },
+    "sdJwt": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+(~[A-Za-z0-9_-]*)*$",
+      "description": "SD-JWT VC, issued or presented, in compact form"
+    },
+    "base64url": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "hexSignature": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]+$"
+    },
+    "proof": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "alg": {
+              "enum": [
+                "EdDSA",
+                "ES256K"
+              ]
+            },
+            "kid": {
+              "$ref": "#/$defs/didUrl"
+            },
+            "jws": {
+              "$ref": "#/$defs/jwsCompact"
+            }
+          },
+          "required": [
+            "alg",
+            "kid",
+            "jws"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "alg": {
+              "const": "EIP712"
+            },
+            "kid": {
+              "$ref": "#/$defs/didUrl"
+            },
+            "sig": {
+              "$ref": "#/$defs/hexSignature"
+            }
+          },
+          "required": [
+            "alg",
+            "kid",
+            "sig"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "eventRef": {
+      "type": "object",
+      "properties": {
+        "rel": {
+          "enum": [
+            "about",
+            "supersedes",
+            "settles",
+            "settledBy",
+            "acknowledges",
+            "rejects",
+            "disputes",
+            "resolves",
+            "appeals",
+            "under",
+            "evidences",
+            "observes",
+            "revokes",
+            "terminates"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/eventId"
+        }
+      },
+      "required": [
+        "rel",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "accountRef": {
+      "type": "object",
+      "properties": {
+        "account": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "$ref": "#/$defs/methodId"
+            },
+            "commit": {
+              "$ref": "#/$defs/sha256Digest"
+            }
+          },
+          "required": [
+            "method",
+            "commit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "account"
+      ],
+      "additionalProperties": false
+    },
+    "partyRef": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/did"
+        },
+        {
+          "$ref": "#/$defs/accountRef"
+        }
+      ]
+    },
+    "settlement": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "$ref": "#/$defs/methodId"
+        },
+        "ref": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "method",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "documentRef": {
+      "type": "object",
+      "properties": {
+        "cid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "$ref": "#/$defs/sha256Digest"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "cid",
+        "commit"
+      ],
+      "additionalProperties": false
+    },
+    "anchorRef": {
+      "type": "object",
+      "properties": {
+        "chain": {
+          "$ref": "#/$defs/caip2"
+        },
+        "ref": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "chain",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "inclusionProof": {
+      "type": "object",
+      "properties": {
+        "leafIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "treeSize": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hex32"
+          }
+        },
+        "root": {
+          "$ref": "#/$defs/hex32"
+        }
+      },
+      "required": [
+        "leafIndex",
+        "treeSize",
+        "path",
+        "root"
+      ],
+      "additionalProperties": false
+    },
+    "disputeTerms": {
+      "type": "object",
+      "properties": {
+        "resolvers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/did"
+          },
+          "minItems": 1
+        },
+        "jurisdiction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resolvers"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

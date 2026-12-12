@@ -1,0 +1,9 @@
+{
+  "a": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+  "b": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+  "relation": "succession",
+  "counterProof": {
+    "kid": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#key-1",
+    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+  }
+}

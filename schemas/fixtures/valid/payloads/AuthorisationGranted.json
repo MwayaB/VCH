@@ -1,0 +1,19 @@
+{
+  "verifier": "did:web:bureau.example",
+  "scope": {
+    "claims": [
+      "payment.settled",
+      "fiscal.registered"
+    ],
+    "eventFamilies": [
+      "invoice",
+      "payment"
+    ],
+    "from": "2026-01-01",
+    "to": "2026-12-31"
+  },
+  "purpose": "SME credit assessment",
+  "validFrom": "2026-12-09T00:00:00Z",
+  "validUntil": "2027-06-30T00:00:00Z",
+  "renewal": "on-request"
+}

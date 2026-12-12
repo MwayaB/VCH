@@ -1,0 +1,23 @@
+{
+  "claim": "fiscal.registered",
+  "kind": "fiscal-receipt-copy",
+  "source": {
+    "heldBy": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+    "capturedAt": "2026-12-08T09:30:00Z",
+    "via": "qr-scan"
+  },
+  "item": {
+    "scheme": "mra-eis",
+    "number": "R-000123",
+    "qrPayload": "https://eis.example/validate?x=1",
+    "origin": "online"
+  },
+  "documents": [
+    {
+      "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+      "commit": "sha256:139d544b821b13ebea14f1b0fe18577222e415c2966e3a3511c4196055232202",
+      "mediaType": "application/pdf",
+      "bytes": 48211
+    }
+  ]
+}

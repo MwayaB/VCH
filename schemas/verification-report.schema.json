@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/verification-report.schema.json",
+  "title": "VCH verification report",
+  "description": "A verifier's record of what it checked and derived (spec/14-reducers.md). Not an event. Not anchored.",
+  "type": "object",
+  "properties": {
+    "policy": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "$ref": "policy.schema.json"
+        }
+      ]
+    },
+    "asOf": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      ]
+    },
+    "now": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/eventId"
+          },
+          "checks": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "checks"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "$ref": "common.schema.json#/$defs/eventId"
+          },
+          "claim": {
+            "$ref": "common.schema.json#/$defs/claimName"
+          },
+          "assertedBy": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "party": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "event": {
+                  "$ref": "common.schema.json#/$defs/eventId"
+                }
+              },
+              "required": [
+                "party",
+                "event"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "corroboratedBy": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "party": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "event": {
+                  "$ref": "common.schema.json#/$defs/eventId"
+                }
+              },
+              "required": [
+                "party",
+                "event"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "contradictedBy": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "disputed": {
+            "type": "boolean"
+          },
+          "observed": {
+            "type": "boolean"
+          },
+          "pending": {
+            "type": "boolean"
+          },
+          "bindingRequired": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "event",
+          "claim",
+          "assertedBy",
+          "corroboratedBy",
+          "evidence",
+          "observations",
+          "contradictedBy",
+          "disputed",
+          "observed",
+          "pending"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "obligations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "$ref": "common.schema.json#/$defs/eventId"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "partially-settled",
+              "settled",
+              "rejected",
+              "cancelled",
+              "superseded"
+            ]
+          },
+          "outstanding": {
+            "$ref": "common.schema.json#/$defs/amount"
+          },
+          "claimedPaid": {
+            "$ref": "common.schema.json#/$defs/amount"
+          },
+          "countedPaid": {
+            "$ref": "common.schema.json#/$defs/amount"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "event",
+          "status",
+          "outstanding",
+          "claimedPaid",
+          "countedPaid",
+          "flags"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "authorisation": {
+      "type": "object",
+      "properties": {
+        "grant": {
+          "$ref": "common.schema.json#/$defs/eventId"
+        },
+        "activeAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "grant"
+      ],
+      "additionalProperties": true
+    },
+    "roleOverlaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "party": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "host",
+                "attester",
+                "observer",
+                "verifier",
+                "custodian",
+                "resolver"
+              ]
+            },
+            "minItems": 2
+          }
+        },
+        "required": [
+          "party",
+          "roles"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "notVerified": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "policy",
+    "now",
+    "events",
+    "claims",
+    "obligations",
+    "notVerified"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,10 @@
+{
+  "instalments": [
+    1
+  ],
+  "noticedOn": "2027-02-20",
+  "delivery": {
+    "method": "sms",
+    "acknowledged": false
+  }
+}

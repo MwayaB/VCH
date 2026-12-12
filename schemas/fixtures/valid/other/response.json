@@ -1,0 +1,41 @@
+{
+  "vchProfile": "full-disclosure/0.1",
+  "requestDigest": "sha256:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+  "holder": [
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+    "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"
+  ],
+  "controlProofs": [
+    {
+      "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+      "alg": "ES256K",
+      "sig": "MEUCIQDfake"
+    },
+    {
+      "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+      "alg": "EdDSA",
+      "sig": "c2lnbmF0dXJl"
+    }
+  ],
+  "enumeration": {
+    "issuer": "did:web:kyc.example",
+    "assurance": "A2",
+    "asOf": "2026-12-07T09:00:00Z",
+    "setDigest": "sha256:03f35fdce958bf17194ac7ed0660399ef5ed1c2bb2ac5e7b494101db6fc7b353",
+    "credential": "eyJhbGciOiJFZERTQSJ9.eyJpc3MiOiJkaWQ6d2ViOmt5Yy5leGFtcGxlIn0.c2lnbmF0dXJl~WyJzYWx0IiwibmFtZSIsInZhbHVlIl0"
+  },
+  "scopeApplied": {
+    "from": "2025-12-01",
+    "to": "2026-12-07",
+    "eventFamilies": [
+      "invoice",
+      "payment",
+      "loan"
+    ]
+  },
+  "delivery": {
+    "method": "presentation",
+    "presentationDigest": "sha256:bfac314fefdc07451af1792a81cbaeda24a9363f7d4d4b7ff2938c4231ea7e36",
+    "location": "https://holder-host.example/presentations/abc123"
+  }
+}

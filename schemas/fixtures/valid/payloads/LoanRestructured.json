@@ -1,0 +1,14 @@
+{
+  "schedule": [
+    {
+      "due": "2027-04-15",
+      "amount": "110000.00"
+    },
+    {
+      "due": "2027-05-15",
+      "amount": "110000.00"
+    }
+  ],
+  "effectiveFrom": "2027-04-01",
+  "note": "restructured at borrower request"
+}

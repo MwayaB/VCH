@@ -1,0 +1,1298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/payloads.schema.json",
+  "title": "VCH event payloads",
+  "description": "One definition per core event type, for the decrypted payload (spec/02-schemas.md). Unknown fields are allowed and ignored by readers. Use payloads.schema.json#/$defs/<EventType>.",
+  "$defs": {
+    "AgreementRecorded": {
+      "type": "object",
+      "properties": {
+        "parties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "did": {
+                "$ref": "common.schema.json#/$defs/did"
+              },
+              "account": {
+                "$ref": "common.schema.json#/$defs/accountRef/properties/account"
+              }
+            },
+            "required": [
+              "role"
+            ],
+            "additionalProperties": true,
+            "anyOf": [
+              {
+                "required": [
+                  "did"
+                ]
+              },
+              {
+                "required": [
+                  "account"
+                ]
+              }
+            ]
+          },
+          "minItems": 2
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effectiveFrom": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "effectiveUntil": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "terms": {
+          "type": "object"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/documentRef"
+          }
+        },
+        "disputeTerms": {
+          "$ref": "common.schema.json#/$defs/disputeTerms"
+        }
+      },
+      "required": [
+        "parties",
+        "kind",
+        "effectiveFrom"
+      ],
+      "additionalProperties": true
+    },
+    "AgreementAccepted": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "AgreementTerminated": {
+      "type": "object",
+      "properties": {
+        "effectiveOn": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "reason": {
+          "enum": [
+            "expired",
+            "mutual",
+            "breach",
+            "other"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "effectiveOn",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "InvoiceIssued": {
+      "type": "object",
+      "properties": {
+        "invoiceNo": {
+          "type": "string"
+        },
+        "issuer": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "recipient": {
+          "type": "object",
+          "properties": {
+            "did": {
+              "$ref": "common.schema.json#/$defs/did"
+            },
+            "account": {
+              "$ref": "common.schema.json#/$defs/accountRef/properties/account"
+            },
+            "hint": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "amount": {
+          "$ref": "common.schema.json#/$defs/amount"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "desc": {
+                "type": "string"
+              },
+              "qty": {
+                "$ref": "common.schema.json#/$defs/amount"
+              },
+              "unitPrice": {
+                "$ref": "common.schema.json#/$defs/amount"
+              }
+            },
+            "required": [
+              "desc",
+              "qty",
+              "unitPrice"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "issueDate": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "terms": {
+          "type": "object",
+          "properties": {
+            "net": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dueDate": {
+              "$ref": "common.schema.json#/$defs/date"
+            }
+          },
+          "additionalProperties": true
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/eventId"
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/documentRef"
+          }
+        },
+        "disputeTerms": {
+          "$ref": "common.schema.json#/$defs/disputeTerms"
+        },
+        "settlementPreference": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "$ref": "common.schema.json#/$defs/methodId"
+              },
+              "asset": {
+                "$ref": "common.schema.json#/$defs/currency"
+              },
+              "payTo": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "method",
+              "payTo"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "issuer",
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": true
+    },
+    "ObligationAccepted": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "ObligationRejected": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "InvoiceCancelled": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "CreditNoteIssued": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "$ref": "common.schema.json#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/documentRef"
+          }
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": true
+    },
+    "PerformanceRecorded": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "completedOn": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/documentRef"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "PaymentRecorded": {
+      "type": "object",
+      "properties": {
+        "payer": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "payee": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "amount": {
+          "$ref": "common.schema.json#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "settlement": {
+          "$ref": "common.schema.json#/$defs/settlement"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/documentRef"
+          }
+        }
+      },
+      "required": [
+        "payer",
+        "payee",
+        "amount",
+        "currency",
+        "settlement"
+      ],
+      "additionalProperties": true
+    },
+    "PaymentConfirmed": {
+      "type": "object",
+      "properties": {
+        "receivedAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "RefundIssued": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "$ref": "common.schema.json#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "settlement": {
+          "$ref": "common.schema.json#/$defs/settlement"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "settlement"
+      ],
+      "additionalProperties": true
+    },
+    "LoanOriginated": {
+      "type": "object",
+      "properties": {
+        "lender": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "borrower": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "principal": {
+          "$ref": "common.schema.json#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "schedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "due": {
+                "$ref": "common.schema.json#/$defs/date"
+              },
+              "amount": {
+                "$ref": "common.schema.json#/$defs/amount"
+              }
+            },
+            "required": [
+              "due",
+              "amount"
+            ],
+            "additionalProperties": true
+          },
+          "minItems": 1
+        },
+        "cureDays": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interest": {
+          "type": "object"
+        },
+        "disputeTerms": {
+          "$ref": "common.schema.json#/$defs/disputeTerms"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/documentRef"
+          }
+        }
+      },
+      "required": [
+        "lender",
+        "borrower",
+        "principal",
+        "currency",
+        "schedule",
+        "cureDays"
+      ],
+      "additionalProperties": true
+    },
+    "RepaymentRecorded": {
+      "type": "object",
+      "properties": {
+        "payer": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "payee": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "amount": {
+          "$ref": "common.schema.json#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "settlement": {
+          "$ref": "common.schema.json#/$defs/settlement"
+        },
+        "instalment": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "payer",
+        "payee",
+        "amount",
+        "currency",
+        "settlement"
+      ],
+      "additionalProperties": true
+    },
+    "DelinquencyNoticed": {
+      "type": "object",
+      "properties": {
+        "instalments": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "noticedOn": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "delivery": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "instalments",
+        "noticedOn"
+      ],
+      "additionalProperties": true
+    },
+    "DefaultDeclared": {
+      "type": "object",
+      "properties": {
+        "instalments": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "declaredOn": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "basis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instalments",
+        "declaredOn"
+      ],
+      "additionalProperties": true
+    },
+    "LoanRestructured": {
+      "type": "object",
+      "properties": {
+        "schedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "due": {
+                "$ref": "common.schema.json#/$defs/date"
+              },
+              "amount": {
+                "$ref": "common.schema.json#/$defs/amount"
+              }
+            },
+            "required": [
+              "due",
+              "amount"
+            ],
+            "additionalProperties": true
+          },
+          "minItems": 1
+        },
+        "effectiveFrom": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schedule",
+        "effectiveFrom"
+      ],
+      "additionalProperties": true
+    },
+    "LoanClosed": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "enum": [
+            "repaid",
+            "settled",
+            "written_off"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "EvidenceRecorded": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "$ref": "common.schema.json#/$defs/claimName"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "heldBy": {
+              "$ref": "common.schema.json#/$defs/did"
+            },
+            "capturedAt": {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            },
+            "via": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "heldBy",
+            "capturedAt"
+          ],
+          "additionalProperties": true
+        },
+        "item": {
+          "type": "object"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/documentRef"
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "kind",
+        "source",
+        "item"
+      ],
+      "additionalProperties": true
+    },
+    "ObservationRecorded": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "$ref": "common.schema.json#/$defs/claimName"
+        },
+        "procedure": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"
+        },
+        "observedAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "result": {
+          "enum": [
+            "confirmed",
+            "mismatch",
+            "not-found",
+            "cancelled",
+            "unreachable"
+          ]
+        },
+        "matched": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mismatched": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/eventId"
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "commit": {
+              "$ref": "common.schema.json#/$defs/sha256Digest"
+            }
+          },
+          "required": [
+            "commit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "claim",
+        "procedure",
+        "observedAt",
+        "result"
+      ],
+      "additionalProperties": true
+    },
+    "IdentityAttested": {
+      "type": "object",
+      "properties": {
+        "credentialType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "credentialDigest": {
+          "$ref": "common.schema.json#/$defs/sha256Digest"
+        },
+        "subject": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "assurance": {
+          "$ref": "common.schema.json#/$defs/assurance"
+        },
+        "validFrom": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "validUntil": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "string",
+              "minLength": 1
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "list",
+            "index"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "credentialType",
+        "credentialDigest",
+        "subject",
+        "validFrom",
+        "validUntil",
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "AttestationRevoked": {
+      "type": "object",
+      "properties": {
+        "effectiveFrom": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "reason": {
+          "enum": [
+            "superseded",
+            "holder-request",
+            "administrative",
+            "compromised",
+            "issued-in-error"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "effectiveFrom",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "WalletOwnershipProven": {
+      "type": "object",
+      "properties": {
+        "did": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expiresAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "did",
+        "audience",
+        "nonce",
+        "expiresAt"
+      ],
+      "additionalProperties": true
+    },
+    "IdentityLinked": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "b": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "relation": {
+          "enum": [
+            "same-controller",
+            "succession"
+          ]
+        },
+        "counterProof": {
+          "type": "object",
+          "properties": {
+            "kid": {
+              "$ref": "common.schema.json#/$defs/didUrl"
+            },
+            "jws": {
+              "$ref": "common.schema.json#/$defs/jwsCompact"
+            }
+          },
+          "required": [
+            "kid",
+            "jws"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "relation",
+        "counterProof"
+      ],
+      "additionalProperties": true
+    },
+    "KeyRotated": {
+      "type": "object",
+      "properties": {
+        "fromKey": {
+          "$ref": "common.schema.json#/$defs/didUrl"
+        },
+        "toKey": {
+          "$ref": "common.schema.json#/$defs/didUrl"
+        },
+        "effectiveFrom": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "mode": {
+          "enum": [
+            "self",
+            "recovery"
+          ]
+        },
+        "grace": {
+          "$ref": "common.schema.json#/$defs/duration"
+        },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kid": {
+                "$ref": "common.schema.json#/$defs/didUrl"
+              },
+              "jws": {
+                "$ref": "common.schema.json#/$defs/jwsCompact"
+              }
+            },
+            "required": [
+              "kid",
+              "jws"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "timeLock": {
+          "$ref": "common.schema.json#/$defs/duration"
+        }
+      },
+      "required": [
+        "fromKey",
+        "toKey",
+        "effectiveFrom",
+        "mode"
+      ],
+      "additionalProperties": true,
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "recovery"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "approvals"
+        ]
+      }
+    },
+    "AuthorityDelegated": {
+      "type": "object",
+      "properties": {
+        "delegate": {
+          "$ref": "common.schema.json#/$defs/didUrl"
+        },
+        "role": {
+          "enum": [
+            "signer",
+            "representative",
+            "recovery",
+            "custodian"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "eventTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "maxAmount": {
+              "$ref": "common.schema.json#/$defs/amount"
+            },
+            "currency": {
+              "$ref": "common.schema.json#/$defs/currency"
+            },
+            "counterparties": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/did"
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "validFrom": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "validUntil": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "delegate",
+        "role",
+        "scope",
+        "validFrom",
+        "validUntil"
+      ],
+      "additionalProperties": true
+    },
+    "AuthorisationGranted": {
+      "type": "object",
+      "properties": {
+        "verifier": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "claims": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/claimName"
+              }
+            },
+            "eventFamilies": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "from": {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            "to": {
+              "$ref": "common.schema.json#/$defs/date"
+            }
+          },
+          "additionalProperties": true
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validFrom": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "validUntil": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "renewal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "verifier",
+        "scope",
+        "purpose",
+        "validUntil"
+      ],
+      "additionalProperties": true
+    },
+    "AuthorisationRevoked": {
+      "type": "object",
+      "properties": {
+        "effectiveFrom": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "effectiveFrom"
+      ],
+      "additionalProperties": true
+    },
+    "DisputeOpened": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "accuracy",
+            "amount",
+            "authenticity",
+            "unauthorised",
+            "identity_theft",
+            "other"
+          ]
+        },
+        "claim": {
+          "$ref": "common.schema.json#/$defs/claimName"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "requestedRemedy": {
+          "type": "string"
+        },
+        "resolverPreference": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/did"
+          }
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": true
+    },
+    "DisputeResponded": {
+      "type": "object",
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "additionalProperties": true
+    },
+    "DisputeResolved": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "enum": [
+            "RecordUpheld",
+            "RecordCorrected",
+            "RecordAnnulled",
+            "SettledByParties",
+            "Dismissed"
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "setAmount"
+                  },
+                  "target": {
+                    "$ref": "common.schema.json#/$defs/eventId"
+                  },
+                  "amount": {
+                    "$ref": "common.schema.json#/$defs/amount"
+                  }
+                },
+                "required": [
+                  "action",
+                  "target",
+                  "amount"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "annul"
+                  },
+                  "target": {
+                    "$ref": "common.schema.json#/$defs/eventId"
+                  }
+                },
+                "required": [
+                  "action",
+                  "target"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "uphold"
+                  },
+                  "target": {
+                    "$ref": "common.schema.json#/$defs/eventId"
+                  }
+                },
+                "required": [
+                  "action",
+                  "target"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "const": "unlink"
+                  },
+                  "payment": {
+                    "$ref": "common.schema.json#/$defs/eventId"
+                  },
+                  "from": {
+                    "$ref": "common.schema.json#/$defs/eventId"
+                  }
+                },
+                "required": [
+                  "action",
+                  "payment",
+                  "from"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "authorityCredential": {
+          "$ref": "common.schema.json#/$defs/sdJwt"
+        },
+        "decisionDocCommitment": {
+          "$ref": "common.schema.json#/$defs/sha256Digest"
+        },
+        "appealWindowDays": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "outcome",
+        "effects",
+        "authorityCredential"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "Dismissed"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "effects": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "RecordCorrected"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "effects": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "enum": [
+                        "setAmount",
+                        "unlink"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AppealFiled": {
+      "type": "object",
+      "properties": {
+        "grounds": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "grounds"
+      ],
+      "additionalProperties": true
+    },
+    "DisputeWithdrawn": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "CorrectionIssued": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": true,
+          "minProperties": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "fields",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "SubjectStatementAdded": {
+      "type": "object",
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "additionalProperties": true
+    },
+    "StreamCheckpoint": {
+      "type": "object",
+      "properties": {
+        "stream": {
+          "$ref": "common.schema.json#/$defs/did"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "head": {
+          "$ref": "common.schema.json#/$defs/eventId"
+        }
+      },
+      "required": [
+        "stream",
+        "seq",
+        "head"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

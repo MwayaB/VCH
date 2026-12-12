@@ -1,0 +1,13 @@
+{
+  "payer": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+  "payee": "did:web:lender.example",
+  "amount": "110000.00",
+  "currency": "MWK",
+  "settlement": {
+    "method": "bank/swift",
+    "ref": {
+      "reference": "TRX-1001"
+    }
+  },
+  "instalment": 0
+}

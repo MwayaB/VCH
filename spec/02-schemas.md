@@ -1,6 +1,6 @@
 # 02. Canonical schemas
 
-Normative field lists and examples. Formal JSON Schemas go in `schemas/` in Phase B and MUST match this file.
+Normative field lists and examples. The JSON Schemas in `schemas/` are the machine-readable form of this file and MUST match it. If they differ, fix both in the same change.
 
 Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 code or a CAIP-19 asset id. Times are RFC 3339. Dates are ISO 8601 calendar dates. Ids are `urn:vch:evt:sha256:<hex>`. Unknown payload fields are ignored by readers and covered by the digests like any other field.
 
@@ -28,6 +28,8 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 ```
 
 `payloadCommitment.digests` are SD-JWT-style: each is SHA-256 of `base64url(JSON([salt, name, value]))`. The holder reveals chosen `[salt, name, value]` triples. Public events may use `payload` instead. A `ref` is `{ "rel": "<rel>", "id": "<event id>" }`.
+
+A proof is `{ "alg", "kid", "jws" }` for `EdDSA` and `ES256K`, where `jws` is a compact JWS with a detached payload. For the EIP-712 wallet suite it is `{ "alg": "EIP712", "kid", "sig" }`, where `sig` is the `0x`-prefixed hex signature. An event with `seq` 0 has no `prev`. A core event type may carry only the `rel` values listed for it, each at most once, except `settledBy` on an invoice, which may repeat. Namespaced extension types may use any `rel`.
 
 ## Payloads by event type
 
@@ -73,6 +75,19 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 | `StreamCheckpoint` | Stream owner | `stream`, `seq`, `head` | none | none |
 
 `claim` values are from the core vocabulary or a namespaced extension (`13-claims-and-evidence.md`). `kind`, `procedure` and `reason` values come from profiles or the code lists in the relevant spec file.
+
+## Field types fixed by the schemas
+
+The table above leaves some field types open. The schemas fix them:
+
+- `parties` in `AgreementRecorded`: at least two entries, each with a `role` and either a `did` or an `account` reference.
+- `recipient` in `InvoiceIssued`: an object with optional `did`, `account` and `hint`. `related` is a list of event ids.
+- `interest` in `LoanOriginated` and `delivery` in `DelinquencyNoticed` are free-form objects, until a loan profile defines them.
+- `instalment` and `instalments` are zero-based integers into the schedule.
+- `resolverPreference` is a list of DIDs. `authorityCredential` is a compact SD-JWT VC string.
+- `scope` in `AuthorityDelegated`: optional `eventTypes`, `maxAmount`, `currency`, `counterparties`. In `AuthorisationGranted`: optional `claims`, `eventFamilies`, `from`, `to`.
+- `renewal`, `statement`, `reason` (where free) and `note` are strings.
+- `RecordCorrected` requires a `setAmount` or `unlink` effect. `Dismissed` requires an empty `effects` list.
 
 ## InvoiceIssued: minimal
 

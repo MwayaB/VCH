@@ -8,8 +8,8 @@
 
 ## Signature suites (mandatory to implement)
 
-- **EdDSA (Ed25519)** and **ES256K (secp256k1)** as JWS (RFC 7515), detached payload, signing the event id string.
-- **EIP-712 wallet suite:** an existing wallet signs the typed event id (domain name `VCH`, version `0.1`). Verify with ecrecover for EOAs and ERC-1271 for contract wallets and multisigs. Other chains' wallet-signing standards are defined by chain profiles.
+- **EdDSA (Ed25519)** and **ES256K (secp256k1)** as JWS (RFC 7515), detached payload, signing the event id string. Encoded as `{ alg, kid, jws }`.
+- **EIP-712 wallet suite:** an existing wallet signs the typed event id (domain name `VCH`, version `0.1`). Verify with ecrecover for EOAs and ERC-1271 for contract wallets and multisigs. Encoded as `{ alg: "EIP712", kid, sig }` with a `0x`-prefixed hex `sig`. Other chains' wallet-signing standards are defined by chain profiles.
 
 ## Merkle tree
 
