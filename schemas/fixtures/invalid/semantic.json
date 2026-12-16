@@ -1,0 +1,140 @@
+{
+  "$comment": "Instances that pass JSON Schema but MUST fail the named semantic check (see test/schemas.test.mjs).",
+  "cases": [
+    {
+      "name": "digests not sorted ascending",
+      "check": "digestsSorted",
+      "instance": {
+        "vch": "0.1",
+        "id": "urn:vch:evt:sha256:d806965a5d0bd882f78fe4a575af3bd1d7ba041871f7d7de256004c9cede229e",
+        "type": "InvoiceIssued",
+        "stream": "did:web:shop.example",
+        "seq": 1,
+        "prev": "urn:vch:evt:sha256:bac041bedd22463496778f19451e4dcaccd73722b66c4ac5f3ba27c6c52a60fd",
+        "signer": "did:web:shop.example#key-1",
+        "subjects": [
+          "did:web:shop.example",
+          "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+        ],
+        "refs": [],
+        "claimedAt": "2026-12-07T09:00:00Z",
+        "payloadCommitment": {
+          "digests": [
+            "sha256:f480cd8c975c01228750d08ba8d0fdd50ef1e8271851fd0c01e760ae63004bf6",
+            "sha256:dabc6a95a2b871f2fdc438916370dfd36a4cce5c3132496759a3574dba9662b2",
+            "sha256:d91453ebb7c6c6d2fb99430612d5b1b39c26f19c5a8974b06eeb23bb89117607",
+            "sha256:cf3c784c040f1a8495b7f01701f20f50c1372c4e1cefe27d15cb1f976ec45f83",
+            "sha256:58f3db78b97bcd7cdfea34b0d8d56be8c4e81c8917d62deb262535b3508e8a0e",
+            "sha256:2bdb8ae7ec3bddb2aa5fd0fbea682552b07c9217ad3840df9a0aed7f4d3aed41",
+            "sha256:1a9acfbf3e15d8142b408707e4c064a67822eaf04b8ea4c3357a086c3a8d3cd3",
+            "sha256:15d7019f0f1a636b14c4b6cf08a61872e8e0207c9148f36ce23680f107f25329"
+          ]
+        },
+        "proofs": [
+          {
+            "alg": "EdDSA",
+            "kid": "did:web:shop.example#key-1",
+            "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "delivery id differs from the sealed event id",
+      "check": "deliveryIdMatches",
+      "instance": {
+        "vchDelivery": "0.1",
+        "id": "urn:vch:evt:sha256:c9d0036bed6744bcdf692fc980d8717d7e5f5a4f4e8266b4a84982602fb1cd09",
+        "wraps": [
+          {
+            "suite": "vch-seal-1",
+            "enc": "X7Krdu2b2gNLGSxIxwaTWSUvzNoWjZJazArn0xbAtT4",
+            "ct": "-NyzQwjlxp9GozyvpivZIkdrGMeKEU6xRONKXjdPfWDEA0EOQYisJ4U2SjhxYwjN"
+          }
+        ],
+        "sealed": {
+          "vchSealed": "0.1",
+          "suite": "vch-seal-1",
+          "id": "urn:vch:evt:sha256:d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+          "nonce": "eDd7UldXtJRCf4kB",
+          "ciphertext": "yAbNnHFs-_20djxx3ROUs-YC_OgSkaAzi_jjIlQWrDIPXGtSZ2V0PxfmSIzhx_gF9aHwr07QUlDAIROflYV-MVBRCABcoGzjemQa6EA5vTw9GlMwY8Dh0qZwk1J-KKdk2wmO1BIE-niuNj-Boiv7B6qIBEkA07n10u05cA4QFaogoaxIC6TO4yoVcZzDJ8yQADmGFrRYOFa4R_p9494EcV0aUB9X44deR2UMzzVyRTeFgz_Uvpy52IRsxcVBj-WSWXukXxpT7NwAgWehnwIs7GDID2J32MFEi9c7PIBbD7mlOfkmx9YAzfjrtnVI5hgo0FLl812N0yFq73OeaGloJNWaTR57qRdzJXAFJdWoooRkUh0pkqPN_VOMaSpeJWS_89cAcsY9va2kRZ8o2p7WhLZ5mAst7amvPaIPE5eRLTw"
+        }
+      }
+    },
+    {
+      "name": "statement key id belongs to another DID",
+      "check": "statementKeysBelong",
+      "instance": {
+        "vchKeyAgreement": "0.1",
+        "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+        "seq": 1,
+        "keys": [
+          {
+            "keyId": "did:key:z6MkOther#ka-1",
+            "kem": "X25519",
+            "key": "gXQJloeiZiH04s3XzAOz2s7bP7liJVsar9Azyr6DFTA",
+            "role": "device"
+          }
+        ],
+        "validFrom": "2026-12-09T00:00:00Z",
+        "validUntil": "2027-03-09T00:00:00Z",
+        "proof": {
+          "alg": "EdDSA",
+          "kid": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+          "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6InZjaC1rYStqc29uIn0..c2lnbmF0dXJl"
+        }
+      }
+    },
+    {
+      "name": "statement proof key belongs to another DID",
+      "check": "statementKeysBelong",
+      "instance": {
+        "vchKeyAgreement": "0.1",
+        "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+        "seq": 1,
+        "keys": [
+          {
+            "keyId": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#ka-1",
+            "kem": "X25519",
+            "key": "gXQJloeiZiH04s3XzAOz2s7bP7liJVsar9Azyr6DFTA",
+            "role": "device"
+          }
+        ],
+        "validFrom": "2026-12-09T00:00:00Z",
+        "validUntil": "2027-03-09T00:00:00Z",
+        "proof": {
+          "alg": "EdDSA",
+          "kid": "did:key:z6MkOther#key-1",
+          "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6InZjaC1rYStqc29uIn0..c2lnbmF0dXJl"
+        }
+      }
+    },
+    {
+      "name": "statement revokes a key that is still listed",
+      "check": "statementKeysBelong",
+      "instance": {
+        "vchKeyAgreement": "0.1",
+        "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+        "seq": 1,
+        "keys": [
+          {
+            "keyId": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#ka-1",
+            "kem": "X25519",
+            "key": "gXQJloeiZiH04s3XzAOz2s7bP7liJVsar9Azyr6DFTA",
+            "role": "device"
+          }
+        ],
+        "validFrom": "2026-12-09T00:00:00Z",
+        "validUntil": "2027-03-09T00:00:00Z",
+        "proof": {
+          "alg": "EdDSA",
+          "kid": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+          "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6InZjaC1rYStqc29uIn0..c2lnbmF0dXJl"
+        },
+        "revoked": [
+          "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#ka-1"
+        ]
+      }
+    }
+  ]
+}

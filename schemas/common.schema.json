@@ -318,6 +318,79 @@
       ],
       "additionalProperties": false
     },
+    "b64u12": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16}$",
+      "description": "12 bytes, base64url without padding"
+    },
+    "b64u32": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "32 bytes, base64url without padding"
+    },
+    "b64u48": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{64}$",
+      "description": "48 bytes, base64url without padding"
+    },
+    "sealSuite": {
+      "const": "vch-seal-1"
+    },
+    "wrap": {
+      "type": "object",
+      "properties": {
+        "suite": {
+          "$ref": "#/$defs/sealSuite"
+        },
+        "enc": {
+          "$ref": "#/$defs/b64u32"
+        },
+        "ct": {
+          "$ref": "#/$defs/b64u48"
+        }
+      },
+      "required": [
+        "suite",
+        "enc",
+        "ct"
+      ],
+      "additionalProperties": false,
+      "description": "An event key wrapped to one recipient key. No recipient identifier (spec/16-sealing-and-delivery.md)"
+    },
+    "digestList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sha256Digest"
+      },
+      "uniqueItems": true,
+      "anyOf": [
+        {
+          "minItems": 8,
+          "maxItems": 8
+        },
+        {
+          "minItems": 16,
+          "maxItems": 16
+        },
+        {
+          "minItems": 32,
+          "maxItems": 32
+        },
+        {
+          "minItems": 64,
+          "maxItems": 64
+        },
+        {
+          "minItems": 128,
+          "maxItems": 128
+        },
+        {
+          "minItems": 256,
+          "maxItems": 256
+        }
+      ],
+      "description": "A power-of-two count of digests, 8 to 256. Sorted ascending: checked by the semantic tests, not by JSON Schema"
+    },
     "disputeTerms": {
       "type": "object",
       "properties": {

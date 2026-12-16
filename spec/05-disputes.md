@@ -18,6 +18,7 @@ Outcomes: `RecordUpheld`, `RecordCorrected`, `RecordAnnulled` (unauthorised or f
 - **R6** A `CorrectionIssued` by the original signer during an open dispute is linked to it and shown as a voluntary correction after dispute.
 - **R7** The subject may attach `SubjectStatementAdded` to any event naming them. Verifiers SHOULD display it.
 - **R8** Evidence may be recorded by any named party, the resolver, or an authorised third party, with `EvidenceRecorded`. It is optional for everyone, and encrypted to the parties and the resolver by default.
+- **R10** Opening a dispute includes giving the named resolver read access: the opener delivers wraps for the target event and the evidence to the resolver's inbox. A resolver can read only what it is given, and can refuse a dispute it cannot assess.
 - **R9** Resolution effects are machine-readable and come from the closed vocabulary below. Free-text decisions are stored by commitment. Interpreters never derive state from prose.
 
 ## Effects

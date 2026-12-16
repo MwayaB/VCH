@@ -6,14 +6,7 @@
   "type": "object",
   "properties": {
     "id": {
-      "anyOf": [
-        {
-          "$ref": "common.schema.json#/$defs/eventId"
-        },
-        {
-          "$ref": "common.schema.json#/$defs/did"
-        }
-      ]
+      "$ref": "common.schema.json#/$defs/eventId"
     },
     "locators": {
       "type": "array",

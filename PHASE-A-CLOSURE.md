@@ -1,6 +1,6 @@
 # Phase A closure
 
-Status: **closed, pending owner sign-off.** All items below are done in the specification. Nothing in Phase A is left open inside the repository. Items that depend on outside facts are listed at the end and do not block implementation. No code has been written.
+Status: **closed.** Phase A was reopened once for the privacy review (`PRIVACY-REVIEW.md`) and is closed again once the owner confirms the section below. All items in this file are done in the specification. Items that depend on outside facts are listed at the end and do not block implementation. No library code has been written.
 
 ## Checklist
 
@@ -38,6 +38,7 @@ Priority 0 items block the schemas. Priority 1 items are needed for coherent sem
 
 ## External dependencies
 
+- An independent cryptographic review of `16-sealing-and-delivery.md`. It gates production use.
 These need facts from outside the repository. None blocks implementation, because each sits behind a profile or a verifier policy.
 
 - MRA developer documentation: the validation response format, what a lookup returns, and access terms (`12-receipts.md`).
@@ -57,3 +58,27 @@ Writing the schemas exposed small gaps. They were fixed in the spec in the same 
 - Which refs each event type may carry, and how many, is now stated in `02-schemas.md`.
 - Several field types were open and are now fixed (`02-schemas.md`, "Field types fixed by the schemas").
 - A presentation example used a key id that was not a DID URL. Corrected.
+
+## Privacy review (reopened and closed again)
+
+The review found that envelope metadata was readable by anyone holding an envelope. The owner accepted the recommended design and added points to settle. All are specified.
+
+| # | Priority | Item | Documents changed | Status |
+|---|---|---|---|---|
+| 19 | P0 | Sealed events with a per-event key. Hosts hold ciphertext | `00`, `01`, `03`, `06`, `10`, `15`, `16` (new) | Closed |
+| 20 | P0 | Key-agreement statements: verification, expiry, revocation, rotation | `16`, `04` | Closed |
+| 21 | P0 | HPKE context binding and the key-wrap format | `16` | Closed |
+| 22 | P0 | Commitment-count hiding: padded, sorted, indistinguishable digests | `16`, `02` | Closed |
+| 23 | P0 | What independent verification can and cannot establish | `03` | Closed |
+| 24 | P0 | Stable event-id linkability documented | `06`, `16` | Closed |
+| 25 | P1 | Multi-device keys, re-wrapping, recovery | `16`, `09` | Closed |
+| 26 | P1 | Inbox delivery integrity, replay protection, retry, receipts | `16` | Closed |
+| 27 | P1 | Historical key revocation limits documented | `04`, `06`, `16` | Closed |
+| 28 | P1 | Loss of public fork detection documented | `06`, `14`, `16` | Closed |
+| 29 | P1 | Bundles: hosting export, full export, encryption | `09`, `10` | Closed |
+| 30 | P1 | Discovery without public indexes, host read access, dispute access | `15`, `06`, `08`, `05` | Closed |
+| 31 | P2 | Independent cryptographic review | `PHASE-B-SCOPE.md` gate | Before production |
+| 32 | P2 | Test vectors and adversarial tests | `PHASE-B-SCOPE.md` | Before production |
+| 33 | P2 | Show what storage providers, inbox operators and verifiers can observe | `15`, `examples/live-demo.md`, `PHASE-B-SCOPE.md` | Before production |
+
+Consistency checks for this change: no spec text says an envelope is readable by a host, every cross-reference resolves, every JSON example in the new files validates, and the examples elsewhere were updated to the padded digest lists.

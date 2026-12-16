@@ -8,12 +8,12 @@ Goal: a minimal, conformant reference implementation of the core, small enough f
 
 | # | Deliverable | Source of truth | Acceptance |
 |---|---|---|---|
-| 1 | Normative JSON Schemas in `schemas/`: envelope, every payload in `02-schemas.md`, credential claims, request, response, presentation, bundle manifest, policy, verification report | `02`, `04`, `09`, `10`, `14` | Every example in the spec validates. Every invalid example fails |
-| 2 | Core library: JCS canonicalisation, event ids, signing and verification (EdDSA, ES256K, EIP-712), Merkle trees and inclusion proofs, salted payload commitments and disclosures | `01`, `02`, `03` | Test vectors pass. No network needed |
+| 1 | Normative JSON Schemas in `schemas/`: envelope, every payload in `02-schemas.md`, sealed event, wrap, delivery message and receipt, key-agreement statement, credential claims, request, response, presentation, bundle manifest, policy, verification report | `02`, `04`, `09`, `10`, `14`, `16` | Every example in the spec validates. Every invalid example fails |
+| 2 | Core library: JCS canonicalisation, event ids, signing and verification (EdDSA, ES256K, EIP-712), Merkle trees and inclusion proofs, salted payload commitments with padding and decoys, disclosures, and sealing: HPKE wraps, HKDF subkeys, ChaCha20-Poly1305, Padmé | `01`, `02`, `03`, `16` | Test vectors pass. No network needed |
 | 3 | Deterministic reducers and the verification report | `14`, `13` | Same events, policy and clock give byte-identical reports. Vectors run under `permissive`, `standard` and `strict` |
 | 4 | Identity library: credential verification (SD-JWT VC, holder binding, status lists), delegation chains, key rotation and succession, binding evaluation | `04` | Vectors cover expiry, retroactive and forward-only revocation, succession, custody |
-| 5 | Export and import: bundle writer and reader, ZIP transport, snapshots, re-verification, host-free round trip | `09`, `15` | Export on one implementation, verify offline on a second |
-| 6 | Disclosure: requests, responses, presentations, authorisation handling, standing-access checks | `10`, `06`, `02` | A presentation verifies, a presentation outside a grant is refused, a revoked grant stops future releases |
+| 5 | Export and import: full and hosting exports, age encryption, ZIP transport, snapshots, re-verification, re-wrapping and recovery, host-free round trip | `09`, `15`, `16` | Export on one implementation, verify offline on a second. A hosting export reveals nothing to the host |
+| 6 | Disclosure and delivery: key-agreement statements, delivery messages and receipts, requests, responses, presentations, authorisation handling, standing-access checks, read grants | `10`, `06`, `02`, `16` | A presentation verifies, a presentation outside a grant is refused, a revoked grant stops future releases, a replayed delivery is a no-op |
 | 7 | Dispute and correction flows: open, respond, evidence, resolve with each effect, appeal, supersession | `05`, `14` | Each effect has a vector. Disputed state is never reported as adverse |
 | 8 | EVM reference profile: the anchor contract, an anchor publisher, an `evm/tx-check` procedure, finality by depth | `03`, `11`, `contracts/` | Passes on a local chain and on a testnet |
 | 9 | Command-line tool for host-free use: keygen, sign, commit, anchor, export, verify | `15` | The whole lifecycle runs with no host |
@@ -47,11 +47,20 @@ TypeScript, ES modules. `@noble/curves` and `@noble/hashes`, `jose`, Ajv, Vitest
 - Role-neutral claims, so employment, rent, tuition and other domains add events without new core claims.
 - Chain profiles beyond EVM.
 
+## Gates before production
+
+1. **Independent cryptographic review** of `16-sealing-and-delivery.md`: the suite, the key schedule, context binding, padding, key-agreement statements and the bundle construction.
+2. **Test vectors** for every sealing and delivery step, from at least two independent implementations.
+3. **Adversarial tests**: tampered ciphertext, swapped ids, wraps replayed across events, cross-suite confusion, stale and replayed statements, forged receipts, flooded and reordered inboxes, truncated padding, duplicate and unsorted digests, wrong-key and retired-key wraps.
+4. **Opacity test**: a recording of everything a storage provider and an inbox operator receive during a full lifecycle contains no event type, DID, stream, sequence number, ref or timestamp from inside an event.
+5. **Observability demonstration**: the demo prints what each of storage, inbox operators and an authorised verifier can actually see (`15-hosts-and-locators.md`, `examples/live-demo.md`).
+
 ## Not in the initial implementation
 
 - Payroll, employment, rent or any other domain profile. The model accommodates them, and they are built after the core is stable.
 - Real MRA integration, real mobile money or bank integrations. The reference profiles are tested with mocks.
 - Invoice assignment (BNPL, factoring), zero-knowledge or BBS proofs, non-EVM chain profiles.
+- Header-level selective disclosure, blinded stream tags, metadata-hiding transport, private on-chain settlement.
 - Hosting services, a second production host, user interfaces, and wallets. Phase C builds a minimal second host and a demo front end.
 - Any scoring, bureau function, KYC procedure or payment initiation.
 
@@ -71,5 +80,5 @@ Each step ships its vectors before the next begins.
 
 | # | Deliverable | State |
 |---|---|---|
-| 1 | JSON Schemas | Done. `schemas/` has 11 schemas, an event-type registry, 93 valid fixtures and 88 invalid cases. `npm test` in `schemas/` validates every spec example, every fixture, and rejects every invalid case |
+| 1 | JSON Schemas | Done, including sealing and delivery (D44 to D54). `schemas/` has 15 schemas, an event-type registry, 101 valid fixtures, 121 invalid cases and 5 semantic cases. `npm test` in `schemas/` validates every spec example, every fixture, and rejects every invalid case |
 | 2 to 10 | Everything else | Not started |

@@ -87,7 +87,7 @@ test('valid fixtures for messages, presentations, bundles, policies, reports and
 
 test('every invalid case is rejected', () => {
   const { cases } = readJson(path.join(root, 'fixtures/invalid/cases.json'));
-  assert.ok(cases.length >= 60);
+  assert.ok(cases.length >= 100);
   const names = new Set();
   for (const c of cases) {
     assert.ok(!names.has(c.name), `duplicate case name: ${c.name}`);
@@ -96,6 +96,58 @@ test('every invalid case is rejected', () => {
     const ok = v(c.instance);
     if (process.env.VERBOSE) console.log(`${ok ? 'ACCEPTED' : 'rejected'} | ${c.name} | ${(v.errors || []).slice(0, 2).map((e) => `${e.instancePath || '/'} ${e.keyword}`).join('; ')}`);
     assert.equal(ok, false, `should have been rejected: ${c.name}`);
+  }
+});
+
+// ---- sealing and delivery ----
+const SEALING = {
+  'sealed-event.json': 'sealed-event.schema.json',
+  'wrap.json': 'common.schema.json#/$defs/wrap',
+  'delivery-inline.json': 'delivery.schema.json',
+  'delivery-hint.json': 'delivery.schema.json',
+  'delivery-receipt.json': 'delivery-receipt.schema.json',
+  'statement-single.json': 'key-agreement-statement.schema.json',
+  'statement-multidevice-recovery.json': 'key-agreement-statement.schema.json',
+  'statement-pkh-eip712.json': 'key-agreement-statement.schema.json',
+};
+test('valid sealing and delivery fixtures validate', () => {
+  assert.deepEqual(listJson(path.join(root, 'fixtures/valid/sealing')), Object.keys(SEALING).sort());
+  for (const [f, schema] of Object.entries(SEALING)) {
+    const v = validator(schema);
+    const inst = readJson(path.join(root, 'fixtures/valid/sealing', f));
+    assert.ok(v(inst), `${f}: ${JSON.stringify(v.errors)}`);
+  }
+});
+
+// Checks that JSON Schema cannot express.
+const semantic = {
+  digestsSorted: { schema: 'envelope.schema.json', run: (e) => { const d = e.payloadCommitment?.digests; return !d || d.every((x, i) => i === 0 || d[i - 1] < x); } },
+  deliveryIdMatches: { schema: 'delivery.schema.json', run: (m) => !m.sealed || m.sealed.id === m.id },
+  statementKeysBelong: { schema: 'key-agreement-statement.schema.json', run: (s) =>
+      s.keys.every((k) => k.keyId.startsWith(s.did + '#')) && s.proof.kid.startsWith(s.did + '#') &&
+      (s.revoked ?? []).every((r) => r.startsWith(s.did + '#') && !s.keys.some((k) => k.keyId === r)) },
+};
+test('valid fixtures pass the semantic checks', () => {
+  for (const f of listJson(path.join(root, 'fixtures/valid/envelopes'))) {
+    const e = readJson(path.join(root, 'fixtures/valid/envelopes', f));
+    assert.ok(semantic.digestsSorted.run(e), `${f}: digests not sorted`);
+  }
+  for (const f of ['delivery-inline.json', 'delivery-hint.json']) {
+    assert.ok(semantic.deliveryIdMatches.run(readJson(path.join(root, 'fixtures/valid/sealing', f))), f);
+  }
+  for (const f of listJson(path.join(root, 'fixtures/valid/sealing')).filter((n) => n.startsWith('statement-'))) {
+    assert.ok(semantic.statementKeysBelong.run(readJson(path.join(root, 'fixtures/valid/sealing', f))), f);
+  }
+});
+test('semantic invalid cases pass JSON Schema and fail their check', () => {
+  const { cases } = readJson(path.join(root, 'fixtures/invalid/semantic.json'));
+  assert.ok(cases.length >= 5);
+  for (const c of cases) {
+    const chk = semantic[c.check];
+    assert.ok(chk, `unknown check ${c.check}`);
+    const v = validator(chk.schema);
+    assert.ok(v(c.instance), `${c.name} should be schema-valid: ${JSON.stringify(v.errors)}`);
+    assert.equal(chk.run(c.instance), false, `${c.name} should fail ${c.check}`);
   }
 });
 
@@ -170,7 +222,12 @@ const MAP = [
   ['spec/09-export-bundle.md', 'Manifest', 0, 'bundle-manifest.schema.json'],
   ['spec/10-artifacts.md', 'Presentation shape', 0, 'presentation.schema.json'],
   ['spec/14-reducers.md', 'Verification report', 0, 'verification-report.schema.json'],
-  ['spec/15-hosts-and-locators.md', 'Locator records', 0, 'locator-record.schema.json'],
+  ['spec/15-hosts-and-locators.md', 'Discovery', 0, 'locator-record.schema.json'],
+  ['spec/16-sealing-and-delivery.md', 'Sealed event', 0, 'sealed-event.schema.json'],
+  ['spec/16-sealing-and-delivery.md', 'Key wrap', 0, 'common.schema.json#/$defs/wrap'],
+  ['spec/16-sealing-and-delivery.md', 'Key-agreement statements', 0, 'key-agreement-statement.schema.json'],
+  ['spec/16-sealing-and-delivery.md', 'Delivery messages', 0, 'delivery.schema.json'],
+  ['spec/16-sealing-and-delivery.md', 'Delivery receipts', 0, 'delivery-receipt.schema.json'],
 ];
 const SKIP = [['spec/03-signing-anchoring.md', 'Settlement references', 0, 'template with a placeholder method id']];
 const specFiles = () => fs.readdirSync(path.join(repo, 'spec')).filter((f) => f.endsWith('.md')).sort().map((f) => `spec/${f}`).concat(['examples/live-demo.md']);

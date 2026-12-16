@@ -4,7 +4,7 @@ Normative. Reducers turn verified events into derived state. They are determinis
 
 ## Inputs
 
-- **E:** the events that passed verification steps 1 to 7 (`03-signing-anchoring.md`). Failed events are excluded and listed in the report with the failing check.
+- **E:** the decrypted events that passed verification steps 0 to 7 (`03-signing-anchoring.md`). Failed events are excluded and listed in the report with the failing check.
 - **Policy P:** the verifier's settings (below).
 - **now:** the verifier's clock. Reducers MUST NOT read any other clock.
 - **asOf (optional):** evaluate the state as it stood at an anchor time. Events with a later anchor time, and pending events, are excluded.
@@ -37,6 +37,10 @@ Three named reference policies exist so that conformance vectors can run against
 ## Supersession and correction
 
 An event `e` supersedes `s` when `e` has a valid `supersedes` ref to `s`, signed by the same stream owner or by a representative with authority over that stream. `s` is `superseded` from `t(e)`. `CorrectionIssued` has the same effect and also records the changed fields. A superseded event stays in the output, its claims are excluded from totals, and the superseding event takes its place. An agreement amendment takes effect only when the other party has accepted it (see Agreements).
+
+## Fork detection
+
+A stream is **faulted** when two valid events share a stream and `seq`. Reducers compare only events the verifier can read. A fork between events it cannot read is invisible to it, and the report says so (`06-privacy.md`, Limits). Events anchored before the fork remain valid.
 
 ## Obligation state
 
@@ -110,7 +114,7 @@ Outcomes: `RecordUpheld` implies `uphold` on the target. `RecordCorrected` requi
 
 An `AuthorisationGranted` `G` is **active** at time `t` if `t(G) <= t`, `validFrom <= t < validUntil`, and no `AuthorisationRevoked` `R` with a `revokes` ref to `G` has `t(R) <= t` and `effectiveFrom <= t`. A presentation to the grant's verifier at `t` is within authorisation if `G` is active at `t` and the request's scope is inside `G.scope`. Revocation never reaches back to disclosures already made.
 
-The protocol cannot make a verifier forget, and the holder's stream is private, so enforcement is by whoever releases data: a holder's software, or a host acting on the holder's behalf, checks `G` before releasing. A verifier keeps `G` and its inclusion proof as part of its audit trail.
+The protocol cannot make a verifier forget, and the holder's stream is private, so enforcement is by whoever releases data: a holder's software, or a host acting on the holder's behalf, checks `G` before releasing. A host can do that only if the holder has given it read access to the events it filters (`06-privacy.md`). A verifier keeps `G` and its inclusion proof as part of its audit trail.
 
 ## Identity and authority state
 
@@ -132,6 +136,8 @@ States: `proposed` (recorded, not accepted by the other party), `active` (accept
   "obligations": [{ "event": "urn:vch:evt:sha256:...", "status": "settled", "outstanding": "0.00", "claimedPaid": "125500.00", "countedPaid": "125500.00", "flags": [] }],
   "authorisation": { "grant": "urn:vch:evt:sha256:...", "activeAt": "2026-12-09T10:00:00Z" },
   "roleOverlaps": [{ "party": "did:web:host.example", "roles": ["host", "attester"] }],
+  "unreadable": [],
+  "limits": ["fork detection covers readable events only"],
   "notVerified": ["goods delivered", "legal validity", "signer's real-world identity"]
 }
 ```

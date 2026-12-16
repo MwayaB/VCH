@@ -7,7 +7,7 @@
   "events": [
     {
       "id": "urn:vch:evt:sha256:8b5cc4df7eec7d32a7814eca4af047ae33b2d52342667715682e19c25b0b9faa",
-      "envelope": "envelopes/e1.json",
+      "sealed": "sealed/e1.json",
       "payload": {
         "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
         "file": "payloads/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"
@@ -35,7 +35,7 @@
     },
     {
       "id": "urn:vch:evt:sha256:ac0f09c0f8bf5e7a4b063d863255f16d8ce9abe600e288d934cf313bcbff63eb",
-      "envelope": "envelopes/e2.json"
+      "sealed": "sealed/e2.json"
     }
   ],
   "credentials": [
@@ -50,6 +50,13 @@
         "index": 412
       },
       "file": "credentials/c1.txt"
+    }
+  ],
+  "keyAgreement": [
+    {
+      "did": "did:web:shop.example",
+      "seq": 4,
+      "file": "statements/shop.json"
     }
   ],
   "verification": {

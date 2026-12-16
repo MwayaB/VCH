@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/delivery-receipt.schema.json",
+  "title": "VCH delivery receipt",
+  "description": "An inbox operator's signed statement that it accepted a message for a recipient (spec/16-sealing-and-delivery.md). Not an event.",
+  "type": "object",
+  "properties": {
+    "vchReceipt": {
+      "const": "0.1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/eventId"
+    },
+    "recipient": {
+      "$ref": "common.schema.json#/$defs/did"
+    },
+    "inbox": {
+      "$ref": "common.schema.json#/$defs/did"
+    },
+    "receivedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "proof": {
+      "$ref": "common.schema.json#/$defs/proof"
+    }
+  },
+  "required": [
+    "vchReceipt",
+    "id",
+    "recipient",
+    "inbox",
+    "receivedAt",
+    "proof"
+  ],
+  "additionalProperties": false
+}

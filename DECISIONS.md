@@ -19,8 +19,8 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 | D13 | Supporting evidence | accepted | Never required. Recorded per claim (D25) |
 | D14 | Non-commercial transfers | accepted | No separate event family. Unreferenced `PaymentRecorded` with an optional purpose tag |
 | D15 | Document provenance | accepted | `documents` payload field with `cid` and salted `commit`. Nothing document-specific in the contract |
-| D16 | Storage and retrieval of envelopes | accepted | Outside the core. Hosts are optional (D35) |
-| D17 | Delivery to subjects | accepted | The signer MUST deliver envelope and wrapped key to every subject, to storage the subject can export from |
+| D16 | Storage and retrieval of events | accepted | Outside the core. Hosts are optional (D35) and hold sealed events only (D44) |
+| D17 | Delivery to subjects | accepted | The signer MUST seal the event and deliver the sealed event and the subject's wraps to the subject's inbox, to storage the subject can export from (D50) |
 | D18 | Export bundle | accepted | Self-verifying bundle (`09-export-bundle.md`). See D36 |
 | D19 | Full disclosure | accepted | Optional profile, opt-in per verifier, never the default |
 | D20 | Settlement methods | accepted | `settlement` is `{ method, ref }`. Evidence and checks are recorded as claims and observations. Profiles define procedures. Token currencies are CAIP-19 asset ids |
@@ -39,14 +39,28 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 | D33 | Credential validity | accepted | Expiry and a status-list entry are required. Revocation carries `effectiveFrom` and a reason. Forward-only for administrative reasons, retroactive allowed for compromise and error. Historic checks use event time, present checks use now |
 | D34 | Authority, authorisation and custody | accepted | Signing authority (`AuthorityDelegated`) is separate from legal authority (representation credential) and from disclosure authorisation. Custody is an explicit delegation. Role overlaps are disclosed in reports |
 | D35 | Host independence | accepted | Everything can be done without a host. Hosts are optional services. Immutable commitments are separate from mutable locators (`15-hosts-and-locators.md`) |
-| D36 | Bundle and presentation | accepted | Different artefacts. A bundle is the owner's complete container with credentials and verification snapshots. A presentation is a request-bound slice for one verifier. Bundle encoding is a directory, transported as ZIP |
-| D37 | Wrapped keys across rotation | accepted | Wrapped to the key-agreement key at export. After rotation the owner re-wraps, and a signer SHOULD re-wrap on request |
+| D36 | Bundle and presentation | accepted | Different artefacts. A bundle is the owner's complete container with credentials and verification snapshots. A presentation is a request-bound slice for one verifier. Bundle encoding is a directory, transported as ZIP. Full and hosting exports. Encrypted off the owner's device (D52) |
+| D37 | Wrapped keys across rotation | accepted | The owner re-wraps to the new key after a rotation, and a signer SHOULD re-wrap on request. See D47 and D52 for multi-device keys and recovery |
 | D38 | Profile messages | accepted | Requests and responses are not anchored. The enumeration credential carries a digest of the DID set, not the set |
 | D39 | Pairwise DIDs | accepted | SHOULD for individuals. Unlinkability cannot be added to events already created |
 | D40 | Events that name other parties | accepted | No protocol-level counterparty consent. Onward disclosure is the holder's act under the law, and a party restricts it by what it puts in the event |
 | D41 | `IdentityLinked` | accepted | One envelope signer, with the other DID's signature as a counter-proof in the payload |
 | D42 | Domain expansion | accepted | Payroll and similar domains are profiles over role-neutral core claims. They are not in the initial implementation |
 | D43 | Schemas | accepted | `schemas/` is the machine-readable form of `02-schemas.md`. Proof encodings, extension type names (`<reverse-DNS>/<PascalCase>`), allowed refs per type and several field types were pinned down while writing them |
+| D44 | Sealed events | accepted | Every private event is sealed for storage and transport: the signed inner envelope, padded and encrypted under a fresh key per event. Events meant to be public may stay unsealed (U1, U2) |
+| D45 | Cryptographic suite | accepted | One mandatory suite, `vch-seal-1`: HPKE base mode (X25519, HKDF-SHA256, ChaCha20-Poly1305) for wraps, ChaCha20-Poly1305 for content, HKDF subkeys, event id bound into every context. Unknown suites are rejected. Bundles use age v1 (U7) |
+| D46 | Wrap format and context binding | accepted | A wrap is `{ suite, enc, ct }` with no recipient identifier. The event id is in both HPKE `info` and `aad`, the suite is in `info`, and HPKE binds the recipient key |
+| D47 | Key-agreement keys | accepted | Derived for `did:key`, `keyAgreement` for `did:web`, signed statements otherwise (U3). Statements carry `seq`, expiry, `revoked`, `audience` and `challenge`, are verified and rotated by fixed rules, and list up to 16 keys for multiple devices and a recovery key |
+| D48 | Padding | accepted | Padmé with a 256-byte floor. MUST for sealed events, SHOULD for payload parts (U6) |
+| D49 | Commitment padding | accepted | The digest count is a power of two, at least 8, with decoys indistinguishable from real digests, sorted and unique |
+| D50 | Delivery and inboxes | accepted | A delivery message carries one recipient's wraps and the sealed event or a hint. Processing is idempotent by id, retries are bounded, receipts are optional and signed by the inbox operator. The inbox API belongs to a hosting profile (U5) |
+| D51 | Discovery | accepted | No index keyed by DID, stream, subject or event type. Locator records are private. An inbox is advertised in a statement or a `VCHInbox` service entry |
+| D52 | Bundle encryption and recovery | accepted | A full export is encrypted (age v1) whenever it leaves the owner's device. A hosting export is opaque and unencrypted. Multi-device keys, re-wrapping and a recovery key are specified (U9) |
+| D53 | Host access | accepted | Read access only by explicit key wrap. Opening a dispute wraps to the resolver. No new object (U10) |
+| D54 | Anchoring and identifiers | accepted | Anchor `uri` SHOULD be empty. Individuals SHOULD use shared batches, and pairwise DIDs and streams (U11, U12) |
+| D55 | Header-level selective disclosure | accepted | Deferred to v0.2. It would change how event ids are derived (U4) |
+| D56 | Stated limits | accepted | Stable id linkability, loss of public fork detection (U8), no forward secrecy at rest, revocation is not recall, traffic metadata, and what independent verification can and cannot establish are documented (`03`, `06`, `16`) |
+| D57 | Review gate | accepted | An independent cryptographic review, test vectors, adversarial tests and an observability demonstration are required before production (`PHASE-B-SCOPE.md`) |
 
 ## Deferred to profiles or later phases
 
@@ -55,6 +69,10 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 - Profiles for non-EVM chains: anchor locator, settlement locator, finality and wallet signatures.
 - How a verifier discovers and trusts a rail operator's signing key (`did:web` is the likely default).
 - Zero-knowledge and BBS proofs.
+- Blinded stream tags, which would restore public fork detection without revealing streams.
+- Metadata-hiding transport (relays, mixnets, cover traffic).
+- Private on-chain settlement, as a settlement profile.
+- Header-level selective disclosure (D55).
 - Assignment of obligations to a financier (for BNPL and factoring).
 - A content-addressed archive format for bundles.
 - Employment and other domain profiles.
@@ -64,6 +82,7 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 - MRA developer documentation: whether the online validation response is an asymmetric signature or only a URL, what the validation page returns without authentication, and access terms (`12-receipts.md`).
 - Whether Malawian operators and banks offer signed records or authenticated data access (`11-settlement-methods.md`).
 - Local legal and regulatory questions: KYC reliance, data protection, credit reporting, consumer credit and payment services.
+- Independent cryptographic review of the sealing construction (D57). It gates production, not the specification.
 
 ## Changes since the first draft
 
@@ -74,4 +93,5 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 - Reducers, claim status and the verification report are normative (`14-reducers.md`).
 - Identity credential semantics, host independence and the bundle and presentation split are specified (`04`, `15`, `09`, `10`).
 - JSON Schemas implemented in `schemas/` with fixtures and tests (D43).
+- Privacy review (`PRIVACY-REVIEW.md`): events are sealed, keys are delivered privately, key-agreement statements, delivery messages and encrypted bundles are specified, and the limits are stated (D44 to D57, `16-sealing-and-delivery.md`).
 - `examples/live-demo.md` is the Phase C plan. `PHASE-A-CLOSURE.md` records closure and `PHASE-B-SCOPE.md` defines implementation scope.

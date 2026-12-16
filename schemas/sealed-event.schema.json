@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/sealed-event.schema.json",
+  "title": "VCH sealed event",
+  "description": "The only form in which a host holds an event (spec/16-sealing-and-delivery.md). It carries an id, a nonce and ciphertext and nothing else. Any added cleartext field would leak metadata, so extra fields are rejected.",
+  "type": "object",
+  "properties": {
+    "vchSealed": {
+      "const": "0.1"
+    },
+    "suite": {
+      "$ref": "common.schema.json#/$defs/sealSuite"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/eventId"
+    },
+    "nonce": {
+      "$ref": "common.schema.json#/$defs/b64u12"
+    },
+    "ciphertext": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 363
+    }
+  },
+  "required": [
+    "vchSealed",
+    "suite",
+    "id",
+    "nonce",
+    "ciphertext"
+  ],
+  "additionalProperties": false
+}

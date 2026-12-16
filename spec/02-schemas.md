@@ -19,7 +19,7 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
   "refs": [],
   "claimedAt": "2026-12-07T09:00:00Z",
   "payloadCommitment": {
-    "digests": ["sha256:...", "sha256:..."]
+    "digests": ["sha256:0a1b...", "sha256:2c3d...", "sha256:4e5f...", "sha256:6071...", "sha256:8293...", "sha256:a4b5...", "sha256:c6d7...", "sha256:e8f9..."]
   },
   "proofs": [
     { "alg": "EdDSA", "kid": "did:web:shop.example#key-1", "jws": "eyJ..." }
@@ -27,9 +27,11 @@ Conventions: amounts are decimal strings, never floats. Currency is an ISO 4217 
 }
 ```
 
-`payloadCommitment.digests` are SD-JWT-style: each is SHA-256 of `base64url(JSON([salt, name, value]))`. The holder reveals chosen `[salt, name, value]` triples. Public events may use `payload` instead. A `ref` is `{ "rel": "<rel>", "id": "<event id>" }`.
+`payloadCommitment.digests` are SD-JWT-style: each is SHA-256 of `base64url(JSON([salt, name, value]))`. The holder reveals chosen `[salt, name, value]` triples. Public events, meant to be public, may use `payload` instead and need not be sealed. Every sealed event uses `payloadCommitment`, with the padding rules in `16-sealing-and-delivery.md`: a power-of-two count of digests of at least 8, with decoys, sorted ascending. A `ref` is `{ "rel": "<rel>", "id": "<event id>" }`.
 
 A proof is `{ "alg", "kid", "jws" }` for `EdDSA` and `ES256K`, where `jws` is a compact JWS with a detached payload. For the EIP-712 wallet suite it is `{ "alg": "EIP712", "kid", "sig" }`, where `sig` is the `0x`-prefixed hex signature. An event with `seq` 0 has no `prev`. A core event type may carry only the `rel` values listed for it, each at most once, except `settledBy` on an invoice, which may repeat. Namespaced extension types may use any `rel`.
+
+Sealed events, wraps, delivery messages and receipts, and key-agreement statements are defined, with examples, in `16-sealing-and-delivery.md`. Their schemas are in `schemas/`.
 
 ## Payloads by event type
 

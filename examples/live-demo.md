@@ -22,7 +22,7 @@ The public demo follows a complete commercial lifecycle: a merchant issues an in
 
 **1. Issue.** The merchant creates an invoice and issues it (`InvoiceIssued`). Optionally the mock authority registers a fiscal receipt and the merchant records it as evidence for `fiscal.registered`. Event ids are batched and anchored.
 
-**2. The link.** The buyer opens the invoice link. Viewing creates no event. The buyer's browser creates the buyer's key on the first action. Host A never holds it.
+**2. The link.** The buyer opens the invoice link. Viewing creates no event. On the first action the buyer's browser creates a fresh `did:key` for this relationship, with a signing key and a key-agreement key, and answers the merchant's `challenge` with a key-agreement statement naming an inbox at Host A. Host A never holds the private keys.
 
 **3. Respond.** The buyer accepts (`ObligationAccepted`), rejects (`ObligationRejected`), or disputes. Acknowledging receipt without accepting is not a separate claim and has no event.
 
@@ -32,9 +32,19 @@ The public demo follows a complete commercial lifecycle: a merchant issues an in
 
 **6. Dispute variant.** The merchant invoices 120. The buyer pays the agreed 100 and opens a dispute on the amount. The claim shows as disputed, not adverse. The mock resolver rules with a `setAmount` effect, and the invoice reduces to settled at 100 with the full history visible.
 
-**7. Onboard.** The mock KYC provider issues the buyer a `PersonIdentity` credential bound to the buyer's DID. The buyer moves to Host B. Host B imports the buyer's export bundle, validates the KYC provider's credential as issued, and re-verifies everything. It does not reissue the credential. Any KYC Host B owes it performs itself. The buyer's key is imported, or the browser key is linked to the new account. Host B was never involved in the original events.
+**7. Onboard.** The buyer publishes a key-agreement statement with a higher `seq` that names an inbox at Host B. The mock KYC provider issues the buyer a `PersonIdentity` credential bound to the buyer's DID. The buyer moves to Host B. Host B imports the buyer's export bundle, validates the KYC provider's credential as issued, and re-verifies everything. It does not reissue the credential. Any KYC Host B owes it performs itself. The buyer's key is imported, or the browser key is linked to the new account. Host B was never involved in the original events.
 
 **8. Authorise and verify.** The buyer records an `AuthorisationGranted` for the mock bureau with scope, purpose and duration. The bureau requests a presentation under it. The verifier produces a verification report with claim status for each claim, showing that fiscal registration, acceptance, performance and settlement are separate.
+
+## What each party can observe
+
+The demo records, and prints at the end, what each party actually saw.
+
+| Party | Expected to see | Expected not to see |
+|---|---|---|
+| Host A storage and inbox | Sealed events by id, bucketed sizes, arrival times, network origins | Types, parties, links, streams, sequence numbers, inner timestamps |
+| Host B after onboarding | A hosting export: sealed events and payload parts | The same, and the buyer's wraps and credentials |
+| The mock bureau | Only the decrypted events in the presentation, and chosen disclosures | Unpresented events and undisclosed fields |
 
 ## What it must demonstrate
 
@@ -43,6 +53,7 @@ The public demo follows a complete commercial lifecycle: a merchant issues an in
 - A buyer can leave one host for another with the history and credentials intact, and the receiving host validates the original issuer.
 - Disclosure needs authorisation, and a bureau sees claim status, not a score.
 - A history can be created, signed, exported and verified with no host (the host-free round trip).
+- Storage providers and inbox operators hold only ciphertext, and the demo shows exactly what they saw.
 
 ## Needed from Phase B
 

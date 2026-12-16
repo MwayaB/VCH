@@ -37,3 +37,13 @@
 | Authorisation replay or use after revocation | Grants are scoped, expiring, cited in each request and checked by the releaser | A releaser that ignores revocation |
 | Locator manipulation or censorship by a host | Content addressed by id, bytes checked against it, locators are hints, bundles are exportable | Availability, not integrity |
 | Observer collusion with an asserter | Observer may not be an asserter, trust lists are the verifier's, reports name observers | Colluding trusted observers |
+| Host or storage provider reads relationships from envelopes | Events are sealed. Hosts hold ciphertext in size buckets | Timing, volume and network origin |
+| Inbox operator reconstructs who talks to whom | Delivery messages carry one recipient's wraps and a sealed event, with no DIDs or types in the clear | The operator sees recipient endpoints and arrival times |
+| Stable event ids link sightings across contexts | Ids reveal no content. Present only what is needed, use pairwise DIDs, anchor in shared batches | Linkability by id is inherent (`06-privacy.md`) |
+| Compromise of a key-agreement key | Rotation, per-relationship keys, deleting retired wraps | No forward secrecy at rest. Past captures stay readable |
+| Replay, spoofing or downgrade of a key-agreement statement | `seq`, `validUntil`, `challenge`, signature check, audience binding | First contact is only as strong as the channel that delivered the DID |
+| Delivery replay, reordering or flooding | Idempotent by id, id-bound wraps, retry rules, inbox policy | A network or operator can delay or drop |
+| Telling decoy digests from real ones, or counting fields | Power-of-two count, decoys indistinguishable from real digests, sorted list | A presentation shows which disclosures the holder chose |
+| Loss of public fork detection | Checkpoints, counterparties' copies, completeness credentials from readers | Forks between events nobody present can read go unseen |
+| Misuse of a read grant (host, indexer, resolver) | Grants are explicit wraps, limited to chosen events, listed in reports | A reader keeps what it read |
+| Total key loss | Recovery key, re-wrap by other recipients | Content lost if no copy of a wrap survives |

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/key-agreement-statement.schema.json",
+  "title": "VCH key-agreement statement",
+  "description": "A DID's signed key-agreement keys, inbox and validity (spec/16-sealing-and-delivery.md). Not an event. Every keyId MUST be a fragment of did and proof.kid MUST belong to did: checked by the semantic tests.",
+  "type": "object",
+  "properties": {
+    "vchKeyAgreement": {
+      "const": "0.1"
+    },
+    "did": {
+      "$ref": "common.schema.json#/$defs/did"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "$ref": "common.schema.json#/$defs/didUrl"
+          },
+          "kem": {
+            "const": "X25519"
+          },
+          "key": {
+            "$ref": "common.schema.json#/$defs/b64u32"
+          },
+          "role": {
+            "enum": [
+              "device",
+              "recovery"
+            ]
+          }
+        },
+        "required": [
+          "keyId",
+          "kem",
+          "key"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "revoked": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/didUrl"
+      }
+    },
+    "inbox": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "$ref": "common.schema.json#/$defs/did"
+    },
+    "challenge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validFrom": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "proof": {
+      "$ref": "common.schema.json#/$defs/proof"
+    }
+  },
+  "required": [
+    "vchKeyAgreement",
+    "did",
+    "seq",
+    "keys",
+    "validFrom",
+    "validUntil",
+    "proof"
+  ],
+  "additionalProperties": false
+}

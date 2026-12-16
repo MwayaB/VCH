@@ -1,0 +1,19 @@
+{
+  "vchKeyAgreement": "0.1",
+  "did": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111",
+  "seq": 0,
+  "keys": [
+    {
+      "keyId": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111#ka-1",
+      "kem": "X25519",
+      "key": "6zqb-3JC-5c0ziLCSkMuduMiWCuRGbxJT5OdUGsFfXY"
+    }
+  ],
+  "validFrom": "2026-12-09T00:00:00Z",
+  "validUntil": "2027-03-09T00:00:00Z",
+  "proof": {
+    "alg": "EIP712",
+    "kid": "did:pkh:eip155:100:0x1111111111111111111111111111111111111111#blockchainAccountId",
+    "sig": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+  }
+}

@@ -11,6 +11,10 @@
 - **EdDSA (Ed25519)** and **ES256K (secp256k1)** as JWS (RFC 7515), detached payload, signing the event id string. Encoded as `{ alg, kid, jws }`.
 - **EIP-712 wallet suite:** an existing wallet signs the typed event id (domain name `VCH`, version `0.1`). Verify with ecrecover for EOAs and ERC-1271 for contract wallets and multisigs. Encoded as `{ alg: "EIP712", kid, sig }` with a `0x`-prefixed hex `sig`. Other chains' wallet-signing standards are defined by chain profiles.
 
+## Sealing
+
+After signing, an event is sealed for storage and transport: the signed inner envelope is padded and encrypted under a fresh per-event key, and the key is wrapped to each reader (`16-sealing-and-delivery.md`). Signing is unchanged: the signature covers the id of the inner envelope, and the signature and the id are inside the ciphertext.
+
 ## Merkle tree
 
 RFC 6962 tree hash over a list of leaves:
@@ -26,9 +30,17 @@ Anchoring is chain-agnostic. An anchor is a public, timestamped, immutable recor
 
 ### EVM profile (reference)
 
-See `contracts/Anchor.sol`. It emits `Anchored(root, anchorer, count, uri)` and nothing else: no owner, no upgrade, no fees, no stored state. The earliest `Anchored` log for a root gives that root's time. `uri` optionally points to the batch manifest (the list of leaves) for inclusion-proof construction. It is a locator hint (`15-hosts-and-locators.md`): inclusion proofs can be built from any copy of the leaf list.
+See `contracts/Anchor.sol`. It emits `Anchored(root, anchorer, count, uri)` and nothing else: no owner, no upgrade, no fees, no stored state. The earliest `Anchored` log for a root gives that root's time. `uri` optionally points to the batch manifest (the list of leaves) for inclusion-proof construction. It SHOULD be empty unless the batch manifest is meant to be public. It is a locator hint (`15-hosts-and-locators.md`): inclusion proofs can be built from any copy of the leaf list.
 
 Anyone may anchor any root. Anchoring proves nothing about who authored the events. Authorship comes from event signatures.
+
+## Anchoring and privacy
+
+Anchors are public. What they show is the anchorer's address, the time, the batch size and the roots. Event ids are hashes of salted commitments, so roots reveal nothing about events, parties or links.
+
+- Individuals SHOULD anchor through shared batches. A self-anchored batch publishes the anchorer's address, the time and the count.
+- `uri` SHOULD be empty for private batches.
+- A public batch manifest lists opaque ids only. It is safe because ids reveal nothing, but it lets anyone who later sees an id learn which batch it was in, and so its anchor time (`06-privacy.md`, Limits).
 
 ## Document provenance
 
@@ -80,6 +92,7 @@ A verifier records the result of its own check as a local observation in its rep
 
 A verifier returns a report, not a boolean (`14-reducers.md`). Steps 1 to 7 are per event. Steps 8 and 9 produce derived state.
 
+0. If the input is a sealed event, open it: unwrap the event key with a key-agreement key the reader holds, decrypt, strip the padding, recompute the id and compare it with the sealed event's `id` (`16-sealing-and-delivery.md`). Events that cannot be opened are listed as unreadable.
 1. Schema validity and version support.
 2. Recompute the id from canonical bytes.
 3. Resolve the signer's key as it stood at `t(e)` (consult `KeyRotated`, its grace, and DID document snapshots) and verify the signature.
@@ -89,3 +102,15 @@ A verifier returns a report, not a boolean (`14-reducers.md`). Steps 1 to 7 are 
 7. References and lifecycle validity: ref targets exist and have the allowed types, and preconditions in `01-events.md` hold.
 8. Run the reducers under the verifier's policy to produce claim status, obligation state, agreement state, authorisation state and binding evaluations.
 9. Report the events and their checks, the derived state, the policy used, any role overlaps between host, attester, observer and verifier, and an explicit list of what was not verified: that goods were delivered or services performed (unless evidence is recorded and observed), legal validity, and the real-world identity of a signer unless a binding is presented.
+
+## What verification establishes
+
+Verification is independent when the verifier trusts no host and uses only the events it can read, their anchors, and DID and credential material it can check. Sealing changes who can verify what.
+
+| Verifier | Can establish | Cannot establish |
+|---|---|---|
+| Anyone, holding only an id and a chain log | That the id is a leaf in an anchored batch, so something with that id existed before the anchor time | What it is, who signed it, what it says, or whether bytes stored under that id match it |
+| A reader holding a wrap | Steps 0 to 9 for the events it can read: authenticity, stream integrity among those events, anchor, references, claim status | That it has seen every event, or that no fork exists among events it cannot read |
+| A verifier holding a presentation | The same, for the events presented | That the holder presented everything, that no other events exist, or any state of unpresented events |
+
+Nobody can establish through the protocol alone that a history is complete, that a hosted sealed blob is the event it claims to be (only a reader can check that), or that two readers hold the same set of events. Those are the gaps completeness credentials, counterparties' copies and policy exist to narrow.

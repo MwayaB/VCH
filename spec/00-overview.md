@@ -21,6 +21,7 @@ MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 9. **Small core, profiles on top.** Chains, payment rails, sectors and jurisdictions are profiles. The core refers to a chain only by its CAIP-2 id. EVM is the reference profile.
 10. **Small-team implementable.** One signer library, one verifier library, one ten-line contract.
 11. **Host independence.** Everything the protocol needs can be done without a host. Hosts are optional services (see `15-hosts-and-locators.md`).
+12. **Relationship confidentiality.** Events are stored and moved only in sealed form. A host or other third party that holds them sees ciphertext, not event types, parties, links or streams (`16-sealing-and-delivery.md`).
 
 ## Terminology
 
@@ -39,7 +40,13 @@ MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 | Anchor time | Block time of the earliest anchor of an event's batch. It is the event's time for validity checks |
 | Policy | A verifier's trust lists and acceptance settings. Reducers take it as input (`14-reducers.md`) |
 | Locator | A mutable hint for where content can be fetched. Never part of signed content |
-| Host | A party that stores, serves, backs up or anchors content for someone else. Optional |
+| Host | A party that stores, serves, backs up or anchors content for someone else. Optional. It holds ciphertext |
+| Sealed event | A signed inner envelope, padded and encrypted. The only form in which a host holds an event |
+| Wrap | An event key encrypted to one recipient's key-agreement key |
+| Reader | A party that holds a wrap for an event and can decrypt it |
+| Delivery message | One recipient's wraps plus the sealed event, sent to the recipient's inbox |
+| Inbox | An endpoint a recipient advertises for delivery messages |
+| Key-agreement statement | A signed object listing a DID's key-agreement keys and inbox |
 
 ## Layers
 
@@ -47,7 +54,7 @@ MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 |---|---|---|
 | L0 Keys and identifiers | Who can sign as whom | DIDs (did:pkh, did:web, did:key), CAIP-2/10 |
 | L1 Event envelope | Canonical, signed, linked assertion | JSON, JCS (RFC 8785), JWS (RFC 7515), EIP-712 |
-| L2 Payload store | Encrypted documents and fields | CIDs, HPKE (RFC 9180), SD-JWT-style disclosures |
+| L2 Sealing and payload store | Sealed events, encrypted payload parts, key wraps | HPKE (RFC 9180), ChaCha20-Poly1305, HKDF, CIDs, SD-JWT-style disclosures |
 | L3 Anchoring | Existence-before-T, tamper evidence | Merkle roots on any public chain; EVM is the reference profile |
 | L4 Credentials | Identity, binding, authority, resolver, summaries | W3C VC 2.0 / SD-JWT VC, Bitstring Status List |
 | L5 Interpretation | Reducers, claim status | This spec, deterministic |
@@ -55,15 +62,15 @@ MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119 and RFC 8174.
 
 ## Streams, not a global ledger
 
-Each signer (an individual, a business, a lender, a resolver) keeps its own stream: events numbered 0, 1, 2... each carrying the id of its predecessor. This gives gap and fork detection per signer without a shared database, and anyone can do the anchoring. Subject-centric views ("everything about this person") are built by **indexers** that follow streams naming a subject. Indexers are a convenience, never a source of truth.
+Each signer (an individual, a business, a lender, a resolver) keeps its own stream: events numbered 0, 1, 2... each carrying the id of its predecessor. This gives gap and fork detection per signer without a shared database, and anyone can do the anchoring. Subject-centric views ("everything about this person") are built by the holder's own software, or by an indexer the holder has given read access to (`06-privacy.md`). They are a convenience, never a source of truth, and no public index exists.
 
 ## Data flow
 
 1. Signer builds the payload, encrypts documents, stores ciphertext anywhere, computes commitments.
-2. Signer builds the envelope, canonicalises it, derives the id, signs.
-3. Envelope goes to the named counterparties and subjects, with a wrapped decryption key.
+2. Signer builds the inner envelope, canonicalises it, derives the id, signs.
+3. Signer seals the event under a fresh key and delivers the sealed event and each subject's wrap to that subject's inbox.
 4. Anyone batches event ids into a Merkle tree and publishes the root via the anchor contract.
-5. A verifier takes events plus inclusion proofs and checks signatures, stream continuity, anchor and references, then reports claim status under its own policy.
+5. A reader, or a verifier given a presentation, opens the events and checks signatures, stream continuity, anchor and references, then reports claim status under its own policy.
 
 ## Scope
 
@@ -88,7 +95,8 @@ Roles come from what a party does, not from what kind of entity it is. Individua
 - **Attester:** signs credentials or statements about identities or events (identity providers, KYC providers, statement importers, auditors).
 - **Resolver:** rules on disputes under a verifiable authority credential.
 - **Representative:** signs for an entity under a delegation.
-- **Host:** stores, serves or anchors events on a party's behalf.
+- **Host:** stores, serves or anchors sealed events and relays delivery messages on a party's behalf. It holds ciphertext.
+- **Reader:** holds a wrap for an event. A host, indexer or resolver becomes one only if the holder gives it a wrap.
 - **Custodian:** a host or other party that holds a key and signs under a delegation with role `custodian`.
 
 An obligee and an obligor are the two parties to an obligation. A financial institution is a party when it originates a loan, and a verifier when it assesses one. Trade credit between businesses is expressed through invoice terms, not loan events.

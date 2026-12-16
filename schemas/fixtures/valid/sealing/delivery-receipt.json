@@ -1,0 +1,12 @@
+{
+  "vchReceipt": "0.1",
+  "id": "urn:vch:evt:sha256:c9d0036bed6744bcdf692fc980d8717d7e5f5a4f4e8266b4a84982602fb1cd09",
+  "recipient": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+  "inbox": "did:web:inbox.host-b.example",
+  "receivedAt": "2026-12-09T10:05:00Z",
+  "proof": {
+    "alg": "EdDSA",
+    "kid": "did:web:inbox.host-b.example#key-1",
+    "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+  }
+}

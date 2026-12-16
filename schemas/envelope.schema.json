@@ -51,11 +51,7 @@
       "type": "object",
       "properties": {
         "digests": {
-          "type": "array",
-          "items": {
-            "$ref": "common.schema.json#/$defs/sha256Digest"
-          },
-          "minItems": 1
+          "$ref": "common.schema.json#/$defs/digestList"
         }
       },
       "required": [

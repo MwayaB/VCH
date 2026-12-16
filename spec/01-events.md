@@ -23,13 +23,17 @@ One signer per envelope. A counterparty's acknowledgement is a separate event in
 
 Locators (URLs, gateway paths) never appear in signed content as something a verifier needs. See `15-hosts-and-locators.md`.
 
+The envelope defined here is the **inner envelope**. Outside the endpoints allowed to read an event, it exists only as a **sealed event**: the inner envelope, padded and encrypted, addressed by its id (`16-sealing-and-delivery.md`). Signing, ids, anchoring and reducers work on the inner envelope and do not change.
+
 ## Delivery and custody
 
-- When it creates an event, the signer MUST make the envelope and a wrapped content key available to every DID in `subjects`.
+- When it creates an event, the signer MUST seal it and deliver a delivery message (the sealed event, or a hint to it, plus that recipient's wraps) to the inbox of every DID in `subjects`. The subject can always read its own records.
 - Delivery must reach storage the subject controls or can export from. A host that serves both signer and subject satisfies this only if the subject can export a complete copy (see `09-export-bundle.md`).
-- Where envelopes are stored and how they are fetched is outside the core. Profiles may define it.
-- Failure to deliver does not invalidate an event. It means the subject may be unable to read or present it, and verifiers may flag it.
-- After a verified key rotation, a signer SHOULD re-wrap content keys for the subject's new key on request.
+- Hosts hold sealed events. They do not hold wraps. Each reader keeps its own, and the signer keeps its own.
+- Where sealed events are stored and how they are fetched is outside the core. Profiles may define it.
+- Failure to deliver does not invalidate an event. It means the subject may be unable to read or present it, and verifiers may flag it. A sender SHOULD retry (`16-sealing-and-delivery.md`).
+- After a verified key rotation, a signer SHOULD re-wrap event keys for the subject's new key on request.
+- A public `payload` is for events meant to be public. Every other event uses `payloadCommitment`.
 
 ## Event types
 
@@ -53,6 +57,7 @@ Design notes:
 - `AuthorisationGranted` and `AuthorisationRevoked` are standing permissions for a verifier. They are different from key wrapping (a subject's technical access to content) and from per-request consent (the response to one request). See `06-privacy.md`. They are not the ConsentGranted and ConsentRevoked events removed earlier.
 - There is no non-commercial event family. See `00-overview.md`.
 - Domain profiles add namespaced event types, for example `org.vch.employment/PayStatementIssued`.
+- Sealed events, wraps, delivery messages and receipts, and key-agreement statements are not events (`10-artifacts.md`).
 
 ## Obligation events
 

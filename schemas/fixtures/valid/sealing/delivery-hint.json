@@ -1,0 +1,19 @@
+{
+  "vchDelivery": "0.1",
+  "id": "urn:vch:evt:sha256:c9d0036bed6744bcdf692fc980d8717d7e5f5a4f4e8266b4a84982602fb1cd09",
+  "wraps": [
+    {
+      "suite": "vch-seal-1",
+      "enc": "X7Krdu2b2gNLGSxIxwaTWSUvzNoWjZJazArn0xbAtT4",
+      "ct": "-NyzQwjlxp9GozyvpivZIkdrGMeKEU6xRONKXjdPfWDEA0EOQYisJ4U2SjhxYwjN"
+    },
+    {
+      "suite": "vch-seal-1",
+      "enc": "DrjVskC6gFDe_umgseF4wUfhypE8YBwqVMEVtUz32ew",
+      "ct": "-NyzQwjlxp9GozyvpivZIkdrGMeKEU6xRONKXjdPfWDEA0EOQYisJ4U2SjhxYwjN"
+    }
+  ],
+  "hint": {
+    "uri": "https://host-b.example/sealed/abc"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "vchKeyAgreement": "0.1",
+  "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+  "seq": 1,
+  "keys": [
+    {
+      "keyId": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#ka-1",
+      "kem": "X25519",
+      "key": "gXQJloeiZiH04s3XzAOz2s7bP7liJVsar9Azyr6DFTA",
+      "role": "device"
+    }
+  ],
+  "validFrom": "2026-12-09T00:00:00Z",
+  "validUntil": "2027-03-09T00:00:00Z",
+  "proof": {
+    "alg": "EdDSA",
+    "kid": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+    "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6InZjaC1rYStqc29uIn0..c2lnbmF0dXJl"
+  }
+}

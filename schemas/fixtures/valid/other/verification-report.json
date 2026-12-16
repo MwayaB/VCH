@@ -49,6 +49,12 @@
     "grant": "urn:vch:evt:sha256:3492ad65d05a973fef8c825521eeb41ae64625a672a8aeeeabc696e16d62a020",
     "activeAt": "2026-12-09T10:00:00Z"
   },
+  "unreadable": [
+    "urn:vch:evt:sha256:bb82030dbc2bcaba32a90bf2e207a84a856fc5f033b77c480836ab6f77f40f19"
+  ],
+  "limits": [
+    "fork detection covers readable events only"
+  ],
   "roleOverlaps": [
     {
       "party": "did:web:host.example",

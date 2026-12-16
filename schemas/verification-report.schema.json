@@ -211,6 +211,19 @@
       ],
       "additionalProperties": true
     },
+    "unreadable": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/eventId"
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "roleOverlaps": {
       "type": "array",
       "items": {

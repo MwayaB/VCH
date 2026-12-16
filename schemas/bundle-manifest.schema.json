@@ -27,7 +27,7 @@
           "id": {
             "$ref": "common.schema.json#/$defs/eventId"
           },
-          "envelope": {
+          "sealed": {
             "type": "string",
             "minLength": 1
           },
@@ -65,7 +65,7 @@
         },
         "required": [
           "id",
-          "envelope"
+          "sealed"
         ],
         "additionalProperties": false
       }
@@ -181,6 +181,31 @@
         }
       },
       "additionalProperties": false
+    },
+    "keyAgreement": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "did": {
+            "$ref": "common.schema.json#/$defs/did"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "did",
+          "seq",
+          "file"
+        ],
+        "additionalProperties": false
+      }
     },
     "locators": {
       "type": "array",

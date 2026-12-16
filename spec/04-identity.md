@@ -84,7 +84,17 @@ Employers and other entities change staff. A departing representative's delegati
 - the issuer reissues it to the new DID after checking the succession, which is the issuer's decision; or
 - a verifier's policy accepts the old credential together with the succession link, provided the old DID has no `compromised` revocation and the succession was anchored before any compromise was reported.
 
-Historic events stay attributed to the old DID.
+Historic events stay attributed to the old DID. A succession also needs a new key-agreement statement from the new DID. The old DID's last statement SHOULD put all its keys in `revoked`.
+
+## Key-agreement keys
+
+Key-agreement keys are separate from signing keys. They let others wrap event keys to a DID (`16-sealing-and-delivery.md`).
+
+- `did:key`: the X25519 key is derived from the Ed25519 key. No statement is needed.
+- `did:web`: the DID document's `keyAgreement` entry.
+- Any DID, and always `did:pkh`: a signed key-agreement statement, verified as `16-sealing-and-delivery.md` sets out, with `seq`, expiry, revocation and a handshake `challenge`.
+- Rotating a signing key (`KeyRotated`) does not rotate key-agreement keys, and the other way round. A statement signed by a key that was rotated out before the statement's `validFrom` is invalid.
+- Historical limits: revoking or rotating a key stops future use and does not protect what was already wrapped to it. After a compromise, assume exposure of everything wrapped to that key.
 
 ## Ownership of history
 

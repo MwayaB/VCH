@@ -1,0 +1,18 @@
+{
+  "vchDelivery": "0.1",
+  "id": "urn:vch:evt:sha256:c9d0036bed6744bcdf692fc980d8717d7e5f5a4f4e8266b4a84982602fb1cd09",
+  "wraps": [
+    {
+      "suite": "vch-seal-1",
+      "enc": "X7Krdu2b2gNLGSxIxwaTWSUvzNoWjZJazArn0xbAtT4",
+      "ct": "-NyzQwjlxp9GozyvpivZIkdrGMeKEU6xRONKXjdPfWDEA0EOQYisJ4U2SjhxYwjN"
+    }
+  ],
+  "sealed": {
+    "vchSealed": "0.1",
+    "suite": "vch-seal-1",
+    "id": "urn:vch:evt:sha256:c9d0036bed6744bcdf692fc980d8717d7e5f5a4f4e8266b4a84982602fb1cd09",
+    "nonce": "eDd7UldXtJRCf4kB",
+    "ciphertext": "yAbNnHFs-_20djxx3ROUs-YC_OgSkaAzi_jjIlQWrDIPXGtSZ2V0PxfmSIzhx_gF9aHwr07QUlDAIROflYV-MVBRCABcoGzjemQa6EA5vTw9GlMwY8Dh0qZwk1J-KKdk2wmO1BIE-niuNj-Boiv7B6qIBEkA07n10u05cA4QFaogoaxIC6TO4yoVcZzDJ8yQADmGFrRYOFa4R_p9494EcV0aUB9X44deR2UMzzVyRTeFgz_Uvpy52IRsxcVBj-WSWXukXxpT7NwAgWehnwIs7GDID2J32MFEi9c7PIBbD7mlOfkmx9YAzfjrtnVI5hgo0FLl812N0yFq73OeaGloJNWaTR57qRdzJXAFJdWoooRkUh0pkqPN_VOMaSpeJWS_89cAcsY9va2kRZ8o2p7WhLZ5mAst7amvPaIPE5eRLTw"
+  }
+}

@@ -98,7 +98,7 @@ A receipt identifies a taxpayer by tax ID. The event's issuer is a DID. A bindin
 
 ## Authorisations
 
-A holder grants a verifier standing access with `AuthorisationGranted` and withdraws it with `AuthorisationRevoked`, both in the holder's stream. They are different from the other two ways a verifier may come to read something: key wrapping (a subject's own technical access to content) and a per-request response (`06-privacy.md`). There is no central consent registry.
+A holder grants a verifier standing access with `AuthorisationGranted` and withdraws it with `AuthorisationRevoked`, both in the holder's stream. They are different from the other two ways a verifier may come to read something: key wrapping (a subject's own technical access to content) and a per-request response (`06-privacy.md`). There is no central consent registry. A party that enforces an authorisation, or records observations on a holder's behalf, must be able to read the events involved. The holder grants that by wrapping event keys to it (`06-privacy.md`).
 
 ## Claim status
 

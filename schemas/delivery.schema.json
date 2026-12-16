@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MwayaB/VCH/main/schemas/delivery.schema.json",
+  "title": "VCH delivery message",
+  "description": "One recipient's wraps plus the sealed event inline or a hint (spec/16-sealing-and-delivery.md). Not an event. It names no recipient and no other recipient's wraps. sealed.id MUST equal id: checked by the semantic tests.",
+  "type": "object",
+  "properties": {
+    "vchDelivery": {
+      "const": "0.1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/eventId"
+    },
+    "wraps": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/wrap"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "sealed": {
+      "$ref": "sealed-event.schema.json"
+    },
+    "hint": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "uri"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "vchDelivery",
+    "id",
+    "wraps"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "sealed"
+      ]
+    },
+    {
+      "required": [
+        "hint"
+      ]
+    }
+  ]
+}
