@@ -99,7 +99,13 @@ These are stated plainly so nobody relies on more than the design gives.
 
 **Public fork detection is lost.** With cleartext envelopes, anyone holding them could notice two valid events at one stream and sequence number, or a gap. With sealed events, only readers can. A verifier that needs fork-freedom can still ask the signer for salted `StreamCheckpoint` commitments, ask counterparties who hold the events, and ask for a completeness credential from an attester with read access. It cannot learn of a fork between events it cannot read. Blinded stream tags, which would restore public detection without revealing streams, are a possible later addition.
 
-**No forward secrecy at rest, and revocation is not recall.** Key-agreement keys are long-lived. A later compromise of a private key exposes every wrap and sealed event captured earlier. Rotating a key, removing a device, ending a read grant or revoking a credential stops future use and cannot take back what was read or captured. After a compromise, assume exposure of everything wrapped to that key, rotate, and re-wrap what still matters.
+**No forward secrecy at rest, and revocation is not recall.** Key-agreement keys are long-lived. A later compromise of a private key exposes every wrap and sealed event captured earlier. Rotating a key, removing a device, ending a read grant or revoking a credential stops future use and cannot take back what was read or captured. After a compromise, assume exposure of everything wrapped to that key and captured by anyone. Rotating protects only later events. Re-wrapping what you still need to read restores your access and protects nothing already captured. Institutions should use relationship-scoped keys to limit the blast radius (`16-sealing-and-delivery.md`, Key scope and compromise).
+
+**First-contact trust.** A key-agreement statement is only as trustworthy as the channel that delivered the DID it claims to belong to. See `16-sealing-and-delivery.md`.
+
+**Host-enforced access control is trust.** A host that releases data under an authorisation reads what it filters, and nothing in the protocol makes it honour a scope or a revocation or forget what it read. See Access, authorisation and consent above.
+
+**Quantum.** Key agreement under the current suite is exposed to harvest now, decrypt later. The intended migration is in `16-sealing-and-delivery.md`.
 
 **Traffic and timing.** Hosts and inbox operators see when, how often, from where and how much, even though they cannot see what or between whom. Padding hides size, not timing or volume.
 

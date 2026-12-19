@@ -59,8 +59,10 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 | D53 | Host access | accepted | Read access only by explicit key wrap. Opening a dispute wraps to the resolver. No new object (U10) |
 | D54 | Anchoring and identifiers | accepted | Anchor `uri` SHOULD be empty. Individuals SHOULD use shared batches, and pairwise DIDs and streams (U11, U12) |
 | D55 | Header-level selective disclosure | accepted | Deferred to v0.2. It would change how event ids are derived (U4) |
-| D56 | Stated limits | accepted | Stable id linkability, loss of public fork detection (U8), no forward secrecy at rest, revocation is not recall, traffic metadata, and what independent verification can and cannot establish are documented (`03`, `06`, `16`) |
-| D57 | Review gate | accepted | An independent cryptographic review, test vectors, adversarial tests and an observability demonstration are required before production (`PHASE-B-SCOPE.md`) |
+| D56 | Stated limits | accepted | Documented, not redesigned: first-contact trust, no forward secrecy at rest, the limits of host-enforced access control (trust, not cryptography), stable id linkability, loss of public fork detection (U8), revocation is not recall, traffic metadata, quantum exposure of key agreement, and what independent verification can and cannot establish (`03`, `06`, `16`) |
+| D57 | Review gates | accepted | Three gates before production: an independent cryptographic review, adversarial test vectors, and an opacity demonstration (`PHASE-B-SCOPE.md`). Schema tests show structural conformance only. They are not evidence of cryptographic correctness |
+| D58 | Key scope and compromise | accepted | Relationship-scoped keys are recommended for institutions. Identity-wide keys are permitted and enlarge the blast radius. A compromise exposes every event and payload part wrapped to the key and captured earlier. Rotation protects only later events (`16`) |
+| D59 | Post-quantum migration | accepted | Approach documented, nothing implemented. A new suite identifier carries any hybrid or post-quantum key establishment, using a standardised hybrid KEM for HPKE and never a VCH-defined combiner. Existing sealed data, event ids and anchors stay valid. Statements list keys per suite, and senders wrap under every shared suite during the transition. Signatures become additional proofs. `vch-seal-1` is unchanged (`16`) |
 
 ## Deferred to profiles or later phases
 
@@ -93,5 +95,6 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 - Reducers, claim status and the verification report are normative (`14-reducers.md`).
 - Identity credential semantics, host independence and the bundle and presentation split are specified (`04`, `15`, `09`, `10`).
 - JSON Schemas implemented in `schemas/` with fixtures and tests (D43).
+- Phase A finalisation: key scope and compromise (D58), post-quantum migration approach (D59), explicit remaining limitations (D56), and the three review gates (D57). Further concerns are recorded separately in `OPEN-CONCERNS.md`, not decided here.
 - Privacy review (`PRIVACY-REVIEW.md`): events are sealed, keys are delivered privately, key-agreement statements, delivery messages and encrypted bundles are specified, and the limits are stated (D44 to D57, `16-sealing-and-delivery.md`).
 - `examples/live-demo.md` is the Phase C plan. `PHASE-A-CLOSURE.md` records closure and `PHASE-B-SCOPE.md` defines implementation scope.

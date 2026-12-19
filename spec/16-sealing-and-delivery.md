@@ -133,6 +133,15 @@ A recipient's X25519 key is found in one of three ways.
 
 **First contact.** A statement proves that the DID's key vouches for the agreement key. It does not prove that the DID is the one the sender meant. That depends on how the sender obtained the DID: from an HTTPS link from a known merchant, from a credential, or from an earlier relationship. Where the DID arrived over an untrusted channel, the first statement is as trustworthy as that channel. Later statements are chained by the same DID's key and by `seq`. A replayed older statement is caught by `seq` only for a sender that has seen a newer one, which is why `validUntil` is short and a handshake carries a `challenge`.
 
+## Key scope and compromise
+
+How widely a key-agreement key is used decides how much its compromise exposes.
+
+- **Relationship-scoped keys are recommended for institutions.** A business, lender, bureau or host that deals with many counterparties SHOULD use a separate key-agreement key, and where practical a separate DID, for each relationship or small group of relationships.
+- **Identity-wide keys remain permitted.** One key for every relationship is simpler. It enlarges the blast radius of a compromise.
+- **What a compromise exposes.** Whoever holds the private key and has captured a sealed event and the wrap addressed to that key can read that event. That is every event and payload part wrapped to that key and captured earlier, by a host, an inbox operator, a network observer or a backup. Captured material is not limited to the period of the compromise.
+- **What rotation protects.** Rotating the key, by publishing a statement that revokes it, protects only events wrapped after the rotation. It does not protect events already wrapped to the old key. Re-wrapping an event to a new key restores the owner's access under that key. It protects nothing an attacker has already captured.
+
 ## Multi-device keys and recovery
 
 - A statement lists one key per device and optionally one `recovery` key held offline.
@@ -188,13 +197,39 @@ A delivery message carries the wraps for one recipient's keys, never another rec
 
 An inbox operator MAY sign a receipt. It is a compact JWS, detached payload, protected header `typ: "vch-receipt+json"`, over the JCS of the receipt without `proof`. It shows that the inbox accepted the message for that recipient. It does not show that the recipient read or accepted the event. Where the spec asks for delivery proof (`DefaultDeclared` precondition 4, `01-events.md`), a receipt, or the recipient's own acknowledgement, serves.
 
+## Algorithm agility and post-quantum migration
+
+Status: intended approach. Nothing here changes `vch-seal-1`, and no new algorithm is specified or implemented in v0.1.
+
+**Exposure.** The content ciphertext (ChaCha20-Poly1305 under a 256-bit key) and the SHA-256 ids are not the weak point against a large quantum computer. The exposed parts are the X25519 key agreement that protects each event key, and the classical signatures (Ed25519, secp256k1) that authenticate events, statements and credentials. A party that records sealed events and wraps today could open them later if X25519 is broken ("harvest now, decrypt later"). Data that must stay confidential for many years should be treated as exposed to that risk from the start.
+
+**One knob: the suite.** Every sealed event, wrap and delivery message names its `suite`. The suite is bound into every HPKE `info` and AEAD `aad`, and readers reject suites they do not know. A change to key establishment or content encryption is a new suite identifier, never an edit to an existing one.
+
+**Key establishment.** The planned path is a new suite whose HPKE KEM is a standardised hybrid of X25519 and a NIST-standardised post-quantum KEM (ML-KEM), so that an attacker has to break both. VCH will adopt an IETF-specified hybrid KEM ciphersuite for HPKE once one is final and has independent implementations. It will not define its own combiner. The rest of the construction (HKDF subkeys, ChaCha20-Poly1305, padding) stays.
+
+**How it is introduced without breaking anything.**
+- *Sealed data.* Existing sealed events stay readable under `vch-seal-1` for as long as holders keep their keys. A reader keeps support for every suite it has ever issued or accepted. There is no flag day.
+- *Identifiers.* An event id is the hash of the inner envelope, which does not depend on the suite. Re-sealing an event under a new suite gives a different sealed blob with the same id. Anchors, `refs`, inclusion proofs, delivery bookkeeping and presentations keep working because they use the id.
+- *Statements.* A key-agreement statement can list keys for more than one suite. A sender wraps the event key under every suite that the recipient lists and the sender supports, and a recipient opens whichever it can. During the transition a sender SHOULD send both a classical and a hybrid wrap. A sender's policy can set a minimum suite. Statements are signed, so an attacker cannot remove the hybrid keys from a current statement, and `seq` and `validUntil` limit the replay of an old one.
+- *Interoperability.* A party that does not yet support the new suite keeps reading and writing `vch-seal-1`. A recipient that lists only classical keys keeps receiving classical wraps.
+- *Old data.* Re-wrapping an old event key under the new suite protects the copy a holder still keeps, against future capture. It does not protect anything an attacker has already captured. That limit cannot be removed.
+
+**Signatures.** An envelope already carries a list of proofs, so an event can hold a classical and a post-quantum signature at once. A post-quantum algorithm is a new proof `alg` and a new DID verification method type. Anchoring helps: an event anchored before a cut-over date is bound to its id by a public timestamp, so a verifier's policy can keep accepting classical signatures on events anchored before that date and require a post-quantum or hybrid signature after it. Credentials and statements follow the same rule.
+
+**Bundles.** Encrypted bundles use age v1 with X25519 recipients, so full exports stored with third parties share the harvest-now exposure. They would move to a successor recipient type once one is stable.
+
+**What triggers it.** A final standard for the hybrid KEM, mature independent implementations, and the cryptographic review gate applying to the new suite. No date is committed.
+
 ## Limits
 
 Sealing hides relationships from parties that hold only ciphertext. It does not do the following.
 
-- **No forward secrecy at rest.** Wraps use the recipient's static key-agreement key. If that private key is later compromised, anyone who kept the wraps and sealed events can open them. Rotating or revoking a key stops future use. It does not protect what was already captured. Mitigations: rotate keys periodically, use per-relationship keys, delete retired wraps and blobs where you control them, and assume exposure after a compromise.
+- **No forward secrecy at rest.** Wraps use the recipient's static key-agreement key. If that private key is later compromised, anyone who kept the wraps and sealed events can open them, however long ago they were captured. Rotating or revoking a key protects only later events. It does not protect what was already captured. Mitigations: relationship-scoped keys, which limit what one compromise exposes (see Key scope and compromise), periodic rotation, deleting retired wraps and blobs where you control them, and assuming exposure after a compromise.
 - **Revocation is not recall.** Removing a key, ending a read grant or revoking a credential cannot take back anything already read.
 - **Event ids are stable and linkable.** The same id appears in anchor logs and inclusion proofs, in `refs` between events, in presentations, bundles, delivery messages and receipts. Anyone who sees an id in two places can connect the two sightings. A verifier who receives the same event from two holders learns the two are connected. An id reveals nothing about content, because it hashes salted commitments. Mitigations: present only what is needed, use pairwise DIDs, anchor in shared batches.
 - **Public fork detection is lost.** With cleartext headers, anyone holding envelopes could notice two events at one stream and sequence number. Sealed, only readers can. See `06-privacy.md`.
 - **Traffic metadata remains.** Hosts and inbox operators see arrival times, sizes (bucketed) and network addresses. Anchoring shows the anchorer's activity. Public settlement transactions show counterparties and amounts.
 - **Readers keep what they read.** A counterparty, an authorised verifier, a host given a read grant, or an attester can retain and pass on what it decrypted.
+- **First-contact trust is not removed.** A statement proves that a DID's key vouches for an agreement key. It does not prove that the DID is the one the sender meant. That depends on how the sender obtained the DID (see Key-agreement statements, First contact).
+- **Host-enforced access control is trust, not cryptography.** A host that releases data under an authorisation can read everything it filters. The protocol cannot make it honour a scope or a revocation, or stop it keeping what it read. The verifier's audit trail is the only after-the-fact evidence.
+- **Quantum exposure of today's key agreement.** Wraps made under `vch-seal-1` can be opened later if X25519 is broken. The planned migration is in Algorithm agility and post-quantum migration above.

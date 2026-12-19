@@ -1,6 +1,6 @@
 # Phase A closure
 
-Status: **closed.** Phase A was reopened once for the privacy review (`PRIVACY-REVIEW.md`) and is closed again once the owner confirms the section below. All items in this file are done in the specification. Items that depend on outside facts are listed at the end and do not block implementation. No library code has been written.
+Status: **closed.** Phase A was reopened once for the privacy review (`PRIVACY-REVIEW.md`) and finalised by the owner's finalisation brief (key scope, remaining limitations, post-quantum approach, review gates). Nothing in the specification is left open. Items that depend on outside facts, and concerns recorded separately in `OPEN-CONCERNS.md`, do not block implementation. No library code has been written.
 
 ## Checklist
 
@@ -77,8 +77,23 @@ The review found that envelope metadata was readable by anyone holding an envelo
 | 28 | P1 | Loss of public fork detection documented | `06`, `14`, `16` | Closed |
 | 29 | P1 | Bundles: hosting export, full export, encryption | `09`, `10` | Closed |
 | 30 | P1 | Discovery without public indexes, host read access, dispute access | `15`, `06`, `08`, `05` | Closed |
-| 31 | P2 | Independent cryptographic review | `PHASE-B-SCOPE.md` gate | Before production |
-| 32 | P2 | Test vectors and adversarial tests | `PHASE-B-SCOPE.md` | Before production |
-| 33 | P2 | Show what storage providers, inbox operators and verifiers can observe | `15`, `examples/live-demo.md`, `PHASE-B-SCOPE.md` | Before production |
+| 31 | P2 | Gate 1: independent cryptographic review | `PHASE-B-SCOPE.md` | Before production |
+| 32 | P2 | Gate 2: adversarial test vectors. Schema tests are not evidence of cryptographic correctness | `PHASE-B-SCOPE.md` | Before production |
+| 33 | P2 | Gate 3: opacity demonstration | `15`, `examples/live-demo.md`, `PHASE-B-SCOPE.md` | Before production |
 
 Consistency checks for this change: no spec text says an envelope is readable by a host, every cross-reference resolves, every JSON example in the new files validates, and the examples elsewhere were updated to the padded digest lists.
+
+## Finalisation
+
+The owner's finalisation brief asked for the minimum changes needed to close Phase A. All four are applied, with no cryptographic redesign, no new protocol feature, and no resolved decision reopened.
+
+| # | Item | Where | Status |
+|---|---|---|---|
+| 34 | Key compromise: relationship-scoped keys recommended for institutions, identity-wide keys permitted with a larger blast radius, what compromise exposes, what rotation protects | `16`, `06`, D58 | Closed |
+| 35 | Remaining limitations kept explicit, not redesigned: first-contact trust, no forward secrecy at rest, host-enforced access control is trust | `16`, `06`, D56 | Closed |
+| 36 | Post-quantum migration approach documented, with suite-based agility preserved and nothing implemented | `16`, D59 | Closed |
+| 37 | The three review gates preserved, and schema tests stated not to be evidence of cryptographic correctness | `PHASE-B-SCOPE.md`, `schemas/README.md`, D57 | Closed |
+
+Further concerns found while doing this are in `OPEN-CONCERNS.md`. They are recorded, not decided.
+
+**Phase A is closed.** Product development can start. The gates in `PHASE-B-SCOPE.md` govern production use, not building.

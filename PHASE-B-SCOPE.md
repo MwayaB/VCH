@@ -49,11 +49,13 @@ TypeScript, ES modules. `@noble/curves` and `@noble/hashes`, `jose`, Ajv, Vitest
 
 ## Gates before production
 
-1. **Independent cryptographic review** of `16-sealing-and-delivery.md`: the suite, the key schedule, context binding, padding, key-agreement statements and the bundle construction.
-2. **Test vectors** for every sealing and delivery step, from at least two independent implementations.
-3. **Adversarial tests**: tampered ciphertext, swapped ids, wraps replayed across events, cross-suite confusion, stale and replayed statements, forged receipts, flooded and reordered inboxes, truncated padding, duplicate and unsorted digests, wrong-key and retired-key wraps.
-4. **Opacity test**: a recording of everything a storage provider and an inbox operator receive during a full lifecycle contains no event type, DID, stream, sequence number, ref or timestamp from inside an event.
-5. **Observability demonstration**: the demo prints what each of storage, inbox operators and an authorised verifier can actually see (`15-hosts-and-locators.md`, `examples/live-demo.md`).
+Three gates apply before anything is relied on in production. All three stay.
+
+1. **Independent cryptographic review** of `16-sealing-and-delivery.md`: the suite, the key schedule, context binding, padding, key-agreement statements and the bundle construction. Any later suite, including a post-quantum one, passes the same gate.
+2. **Adversarial test vectors**, language-neutral, from at least two independent implementations: tampered ciphertext, swapped ids, wraps replayed across events, cross-suite confusion, stale and replayed statements, forged receipts, flooded and reordered inboxes, truncated padding, duplicate and unsorted digests, wrong-key and retired-key wraps, plus positive vectors for every sealing and delivery step.
+3. **Opacity demonstration**: a recording of everything a storage provider and an inbox operator receive during a full lifecycle contains no event type, DID, stream, sequence number, ref or timestamp from inside an event, and the demo prints what storage, inbox operators and an authorised verifier each actually saw (`15-hosts-and-locators.md`, `examples/live-demo.md`).
+
+**Schema tests are not evidence of cryptographic correctness.** They check structure. Passing them says nothing about whether the sealing construction is secure or correctly implemented. Only the three gates above do.
 
 ## Not in the initial implementation
 

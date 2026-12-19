@@ -37,6 +37,8 @@ A few rules cannot be written in JSON Schema. They are checked by the **semantic
 
 They do **not** check anything that needs computation or other events: that an id is the hash of its envelope, signatures, decryption, anchors, that a ref points at an event of the right type, that an amount is greater than zero, or any reducer rule. Those are verification steps 0 to 7 and `spec/14-reducers.md`, implemented in later Phase B deliverables.
 
+**Passing these tests shows structural conformance only. It is not evidence that the sealing construction is correct or secure.** That needs the independent cryptographic review and the adversarial test vectors in `PHASE-B-SCOPE.md`.
+
 Payloads accept unknown fields, as the spec requires. Envelopes, messages and sealing objects do not.
 
 ## Tests
