@@ -1,0 +1,206 @@
+diff --git a/DECISIONS.md b/DECISIONS.md
+index 62c025c..79fee24 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -59,8 +59,10 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
+ | D53 | Host access | accepted | Read access only by explicit key wrap. Opening a dispute wraps to the resolver. No new object (U10) |
+ | D54 | Anchoring and identifiers | accepted | Anchor `uri` SHOULD be empty. Individuals SHOULD use shared batches, and pairwise DIDs and streams (U11, U12) |
+ | D55 | Header-level selective disclosure | accepted | Deferred to v0.2. It would change how event ids are derived (U4) |
+-| D56 | Stated limits | accepted | Stable id linkability, loss of public fork detection (U8), no forward secrecy at rest, revocation is not recall, traffic metadata, and what independent verification can and cannot establish are documented (`03`, `06`, `16`) |
+-| D57 | Review gate | accepted | An independent cryptographic review, test vectors, adversarial tests and an observability demonstration are required before production (`PHASE-B-SCOPE.md`) |
++| D56 | Stated limits | accepted | Documented, not redesigned: first-contact trust, no forward secrecy at rest, the limits of host-enforced access control (trust, not cryptography), stable id linkability, loss of public fork detection (U8), revocation is not recall, traffic metadata, quantum exposure of key agreement, and what independent verification can and cannot establish (`03`, `06`, `16`) |
++| D57 | Review gates | accepted | Three gates before production: an independent cryptographic review, adversarial test vectors, and an opacity demonstration (`PHASE-B-SCOPE.md`). Schema tests show structural conformance only. They are not evidence of cryptographic correctness |
++| D58 | Key scope and compromise | accepted | Relationship-scoped keys are recommended for institutions. Identity-wide keys are permitted and enlarge the blast radius. A compromise exposes every event and payload part wrapped to the key and captured earlier. Rotation protects only later events (`16`) |
++| D59 | Post-quantum migration | accepted | Approach documented, nothing implemented. A new suite identifier carries any hybrid or post-quantum key establishment, using a standardised hybrid KEM for HPKE and never a VCH-defined combiner. Existing sealed data, event ids and anchors stay valid. Statements list keys per suite, and senders wrap under every shared suite during the transition. Signatures become additional proofs. `vch-seal-1` is unchanged (`16`) |
+ 
+ ## Deferred to profiles or later phases
+ 
+@@ -93,5 +95,6 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
+ - Reducers, claim status and the verification report are normative (`14-reducers.md`).
+ - Identity credential semantics, host independence and the bundle and presentation split are specified (`04`, `15`, `09`, `10`).
+ - JSON Schemas implemented in `schemas/` with fixtures and tests (D43).
++- Phase A finalisation: key scope and compromise (D58), post-quantum migration approach (D59), explicit remaining limitations (D56), and the three review gates (D57). Further concerns are recorded separately in `OPEN-CONCERNS.md`, not decided here.
+ - Privacy review (`PRIVACY-REVIEW.md`): events are sealed, keys are delivered privately, key-agreement statements, delivery messages and encrypted bundles are specified, and the limits are stated (D44 to D57, `16-sealing-and-delivery.md`).
+ - `examples/live-demo.md` is the Phase C plan. `PHASE-A-CLOSURE.md` records closure and `PHASE-B-SCOPE.md` defines implementation scope.
+diff --git a/OPEN-CONCERNS.md b/OPEN-CONCERNS.md
+new file mode 100644
+index 0000000..e185193
+--- /dev/null
++++ b/OPEN-CONCERNS.md
+@@ -0,0 +1,21 @@
++# Open concerns
++
++Recorded while finalising Phase A. These are not decisions and they change nothing in the specification. Each should be settled in the place named, before the thing it affects ships. None blocks starting product development, but the first four affect the POS directly.
++
++| # | Concern | Why it matters | Where to settle it |
++|---|---|---|---|
++| 1 | **Offline POS.** Sealing, delivery and key-agreement lookups assume connectivity. A POS that is offline needs to queue deliveries, hold the latest statement for returning customers, and anchor later | Shops lose connectivity. Without a defined offline behaviour, implementations will diverge | A POS profile, and the core library's delivery queue |
++| 2 | **Customer without a wallet or app at the counter.** First contact needs a DID, a statement and an inbox. A QR code or link flow is implied, not specified | The common case for a small merchant | The consumer product and the hosting profile |
++| 3 | **Who runs the customer's inbox at first.** The demo uses the merchant's host. That host sees arrival times and volume for the customer | A privacy and neutrality question for the product, not the protocol | Hosting profile and product design |
++| 4 | **Inbox flooding and abuse.** Inbox policy is outside the protocol (I6) | Public endpoints attract spam | Hosting profile |
++| 5 | **EIP-712 typed-data definition.** `16` describes the statement signature informally: `KeyAgreement { string statementDigest }` in a named domain | Implementations need the exact type string and domain fields, or signatures will not interoperate | Test vectors, before gate 2 |
++| 6 | **Padding edge cases.** Padmé with a 256-byte floor is specified, but the boundary behaviour at small and very large lengths is only checked by vectors | Off-by-one errors here break interoperability and can leak size | Test vectors |
++| 7 | **`age` dependency.** Bundles rely on age v1 and its streaming construction | A third-party format, and its post-quantum story is not settled | Cryptographic review |
++| 8 | **Wrap fan-out.** A statement can list 16 keys, and one wrap is sent per key. Large recipients cost more bandwidth | Cost at institutional scale | Core library measurements |
++| 9 | **Statement `inbox` reveals a host.** Every counterparty that receives a statement learns which host the holder uses | A minor linkability point | Product design |
++| 10 | **Institutions' public DIDs.** A business using `did:web` as its relationship identifier is identifiable to every counterparty and to anyone who sees an anchor-linked id | Relationship scoping helps keys, not the DID | Product design |
++| 11 | **Anchor timing correlation.** A host that sees a sealed event and later its id in a public batch learns the anchor time | Already documented as id linkability. The mitigation is operational | Anchoring service design |
++| 12 | **Data protection law.** A host that holds ciphertext may still be a processor of personal data. Retention, deletion and cross-border rules are untested | Legal exposure for hosting products | Local counsel |
++| 13 | **Cap on committed fields.** The digest list stops at 256, so 255 real fields. Documents with many line items sit in `documents` and `lines`, which are single fields | Probably fine. Worth a test with a large invoice | Test vectors |
++| 14 | **Key recovery usability.** The recovery key is a safeguard people tend to lose or never create | Total key loss means lost history | Consumer product |
++| 15 | **Statement schema is classical-only today.** `kem` is fixed to `X25519`. The post-quantum approach needs new `kem` identifiers and a statement that lists keys per suite | The change must be additive, so existing statements keep validating | Schema versioning, when the post-quantum suite is specified |
+diff --git a/PHASE-A-CLOSURE.md b/PHASE-A-CLOSURE.md
+index a6c6eec..d3fc60e 100644
+--- a/PHASE-A-CLOSURE.md
++++ b/PHASE-A-CLOSURE.md
+@@ -1,6 +1,6 @@
+ # Phase A closure
+ 
+-Status: **closed.** Phase A was reopened once for the privacy review (`PRIVACY-REVIEW.md`) and is closed again once the owner confirms the section below. All items in this file are done in the specification. Items that depend on outside facts are listed at the end and do not block implementation. No library code has been written.
++Status: **closed.** Phase A was reopened once for the privacy review (`PRIVACY-REVIEW.md`) and finalised by the owner's finalisation brief (key scope, remaining limitations, post-quantum approach, review gates). Nothing in the specification is left open. Items that depend on outside facts, and concerns recorded separately in `OPEN-CONCERNS.md`, do not block implementation. No library code has been written.
+ 
+ ## Checklist
+ 
+@@ -77,8 +77,23 @@ The review found that envelope metadata was readable by anyone holding an envelo
+ | 28 | P1 | Loss of public fork detection documented | `06`, `14`, `16` | Closed |
+ | 29 | P1 | Bundles: hosting export, full export, encryption | `09`, `10` | Closed |
+ | 30 | P1 | Discovery without public indexes, host read access, dispute access | `15`, `06`, `08`, `05` | Closed |
+-| 31 | P2 | Independent cryptographic review | `PHASE-B-SCOPE.md` gate | Before production |
+-| 32 | P2 | Test vectors and adversarial tests | `PHASE-B-SCOPE.md` | Before production |
+-| 33 | P2 | Show what storage providers, inbox operators and verifiers can observe | `15`, `examples/live-demo.md`, `PHASE-B-SCOPE.md` | Before production |
++| 31 | P2 | Gate 1: independent cryptographic review | `PHASE-B-SCOPE.md` | Before production |
++| 32 | P2 | Gate 2: adversarial test vectors. Schema tests are not evidence of cryptographic correctness | `PHASE-B-SCOPE.md` | Before production |
++| 33 | P2 | Gate 3: opacity demonstration | `15`, `examples/live-demo.md`, `PHASE-B-SCOPE.md` | Before production |
+ 
+ Consistency checks for this change: no spec text says an envelope is readable by a host, every cross-reference resolves, every JSON example in the new files validates, and the examples elsewhere were updated to the padded digest lists.
++
++## Finalisation
++
++The owner's finalisation brief asked for the minimum changes needed to close Phase A. All four are applied, with no cryptographic redesign, no new protocol feature, and no resolved decision reopened.
++
++| # | Item | Where | Status |
++|---|---|---|---|
++| 34 | Key compromise: relationship-scoped keys recommended for institutions, identity-wide keys permitted with a larger blast radius, what compromise exposes, what rotation protects | `16`, `06`, D58 | Closed |
++| 35 | Remaining limitations kept explicit, not redesigned: first-contact trust, no forward secrecy at rest, host-enforced access control is trust | `16`, `06`, D56 | Closed |
++| 36 | Post-quantum migration approach documented, with suite-based agility preserved and nothing implemented | `16`, D59 | Closed |
++| 37 | The three review gates preserved, and schema tests stated not to be evidence of cryptographic correctness | `PHASE-B-SCOPE.md`, `schemas/README.md`, D57 | Closed |
++
++Further concerns found while doing this are in `OPEN-CONCERNS.md`. They are recorded, not decided.
++
++**Phase A is closed.** Product development can start. The gates in `PHASE-B-SCOPE.md` govern production use, not building.
+diff --git a/PHASE-B-SCOPE.md b/PHASE-B-SCOPE.md
+index 6f3800a..1de2d71 100644
+--- a/PHASE-B-SCOPE.md
++++ b/PHASE-B-SCOPE.md
+@@ -49,11 +49,13 @@ TypeScript, ES modules. `@noble/curves` and `@noble/hashes`, `jose`, Ajv, Vitest
+ 
+ ## Gates before production
+ 
+-1. **Independent cryptographic review** of `16-sealing-and-delivery.md`: the suite, the key schedule, context binding, padding, key-agreement statements and the bundle construction.
+-2. **Test vectors** for every sealing and delivery step, from at least two independent implementations.
+-3. **Adversarial tests**: tampered ciphertext, swapped ids, wraps replayed across events, cross-suite confusion, stale and replayed statements, forged receipts, flooded and reordered inboxes, truncated padding, duplicate and unsorted digests, wrong-key and retired-key wraps.
+-4. **Opacity test**: a recording of everything a storage provider and an inbox operator receive during a full lifecycle contains no event type, DID, stream, sequence number, ref or timestamp from inside an event.
+-5. **Observability demonstration**: the demo prints what each of storage, inbox operators and an authorised verifier can actually see (`15-hosts-and-locators.md`, `examples/live-demo.md`).
++Three gates apply before anything is relied on in production. All three stay.
++
++1. **Independent cryptographic review** of `16-sealing-and-delivery.md`: the suite, the key schedule, context binding, padding, key-agreement statements and the bundle construction. Any later suite, including a post-quantum one, passes the same gate.
++2. **Adversarial test vectors**, language-neutral, from at least two independent implementations: tampered ciphertext, swapped ids, wraps replayed across events, cross-suite confusion, stale and replayed statements, forged receipts, flooded and reordered inboxes, truncated padding, duplicate and unsorted digests, wrong-key and retired-key wraps, plus positive vectors for every sealing and delivery step.
++3. **Opacity demonstration**: a recording of everything a storage provider and an inbox operator receive during a full lifecycle contains no event type, DID, stream, sequence number, ref or timestamp from inside an event, and the demo prints what storage, inbox operators and an authorised verifier each actually saw (`15-hosts-and-locators.md`, `examples/live-demo.md`).
++
++**Schema tests are not evidence of cryptographic correctness.** They check structure. Passing them says nothing about whether the sealing construction is secure or correctly implemented. Only the three gates above do.
+ 
+ ## Not in the initial implementation
+ 
+diff --git a/schemas/README.md b/schemas/README.md
+index 0e93f3e..94fcd36 100644
+--- a/schemas/README.md
++++ b/schemas/README.md
+@@ -37,6 +37,8 @@ A few rules cannot be written in JSON Schema. They are checked by the **semantic
+ 
+ They do **not** check anything that needs computation or other events: that an id is the hash of its envelope, signatures, decryption, anchors, that a ref points at an event of the right type, that an amount is greater than zero, or any reducer rule. Those are verification steps 0 to 7 and `spec/14-reducers.md`, implemented in later Phase B deliverables.
+ 
++**Passing these tests shows structural conformance only. It is not evidence that the sealing construction is correct or secure.** That needs the independent cryptographic review and the adversarial test vectors in `PHASE-B-SCOPE.md`.
++
+ Payloads accept unknown fields, as the spec requires. Envelopes, messages and sealing objects do not.
+ 
+ ## Tests
+diff --git a/spec/06-privacy.md b/spec/06-privacy.md
+index c4f08f2..43243fa 100644
+--- a/spec/06-privacy.md
++++ b/spec/06-privacy.md
+@@ -99,7 +99,13 @@ These are stated plainly so nobody relies on more than the design gives.
+ 
+ **Public fork detection is lost.** With cleartext envelopes, anyone holding them could notice two valid events at one stream and sequence number, or a gap. With sealed events, only readers can. A verifier that needs fork-freedom can still ask the signer for salted `StreamCheckpoint` commitments, ask counterparties who hold the events, and ask for a completeness credential from an attester with read access. It cannot learn of a fork between events it cannot read. Blinded stream tags, which would restore public detection without revealing streams, are a possible later addition.
+ 
+-**No forward secrecy at rest, and revocation is not recall.** Key-agreement keys are long-lived. A later compromise of a private key exposes every wrap and sealed event captured earlier. Rotating a key, removing a device, ending a read grant or revoking a credential stops future use and cannot take back what was read or captured. After a compromise, assume exposure of everything wrapped to that key, rotate, and re-wrap what still matters.
++**No forward secrecy at rest, and revocation is not recall.** Key-agreement keys are long-lived. A later compromise of a private key exposes every wrap and sealed event captured earlier. Rotating a key, removing a device, ending a read grant or revoking a credential stops future use and cannot take back what was read or captured. After a compromise, assume exposure of everything wrapped to that key and captured by anyone. Rotating protects only later events. Re-wrapping what you still need to read restores your access and protects nothing already captured. Institutions should use relationship-scoped keys to limit the blast radius (`16-sealing-and-delivery.md`, Key scope and compromise).
++
++**First-contact trust.** A key-agreement statement is only as trustworthy as the channel that delivered the DID it claims to belong to. See `16-sealing-and-delivery.md`.
++
++**Host-enforced access control is trust.** A host that releases data under an authorisation reads what it filters, and nothing in the protocol makes it honour a scope or a revocation or forget what it read. See Access, authorisation and consent above.
++
++**Quantum.** Key agreement under the current suite is exposed to harvest now, decrypt later. The intended migration is in `16-sealing-and-delivery.md`.
+ 
+ **Traffic and timing.** Hosts and inbox operators see when, how often, from where and how much, even though they cannot see what or between whom. Padding hides size, not timing or volume.
+ 
+diff --git a/spec/16-sealing-and-delivery.md b/spec/16-sealing-and-delivery.md
+index 8ae3980..78bd04b 100644
+--- a/spec/16-sealing-and-delivery.md
++++ b/spec/16-sealing-and-delivery.md
+@@ -133,6 +133,15 @@ A recipient's X25519 key is found in one of three ways.
+ 
+ **First contact.** A statement proves that the DID's key vouches for the agreement key. It does not prove that the DID is the one the sender meant. That depends on how the sender obtained the DID: from an HTTPS link from a known merchant, from a credential, or from an earlier relationship. Where the DID arrived over an untrusted channel, the first statement is as trustworthy as that channel. Later statements are chained by the same DID's key and by `seq`. A replayed older statement is caught by `seq` only for a sender that has seen a newer one, which is why `validUntil` is short and a handshake carries a `challenge`.
+ 
++## Key scope and compromise
++
++How widely a key-agreement key is used decides how much its compromise exposes.
++
++- **Relationship-scoped keys are recommended for institutions.** A business, lender, bureau or host that deals with many counterparties SHOULD use a separate key-agreement key, and where practical a separate DID, for each relationship or small group of relationships.
++- **Identity-wide keys remain permitted.** One key for every relationship is simpler. It enlarges the blast radius of a compromise.
++- **What a compromise exposes.** Whoever holds the private key and has captured a sealed event and the wrap addressed to that key can read that event. That is every event and payload part wrapped to that key and captured earlier, by a host, an inbox operator, a network observer or a backup. Captured material is not limited to the period of the compromise.
++- **What rotation protects.** Rotating the key, by publishing a statement that revokes it, protects only events wrapped after the rotation. It does not protect events already wrapped to the old key. Re-wrapping an event to a new key restores the owner's access under that key. It protects nothing an attacker has already captured.
++
+ ## Multi-device keys and recovery
+ 
+ - A statement lists one key per device and optionally one `recovery` key held offline.
+@@ -188,13 +197,39 @@ A delivery message carries the wraps for one recipient's keys, never another rec
+ 
+ An inbox operator MAY sign a receipt. It is a compact JWS, detached payload, protected header `typ: "vch-receipt+json"`, over the JCS of the receipt without `proof`. It shows that the inbox accepted the message for that recipient. It does not show that the recipient read or accepted the event. Where the spec asks for delivery proof (`DefaultDeclared` precondition 4, `01-events.md`), a receipt, or the recipient's own acknowledgement, serves.
+ 
++## Algorithm agility and post-quantum migration
++
++Status: intended approach. Nothing here changes `vch-seal-1`, and no new algorithm is specified or implemented in v0.1.
++
++**Exposure.** The content ciphertext (ChaCha20-Poly1305 under a 256-bit key) and the SHA-256 ids are not the weak point against a large quantum computer. The exposed parts are the X25519 key agreement that protects each event key, and the classical signatures (Ed25519, secp256k1) that authenticate events, statements and credentials. A party that records sealed events and wraps today could open them later if X25519 is broken ("harvest now, decrypt later"). Data that must stay confidential for many years should be treated as exposed to that risk from the start.
++
++**One knob: the suite.** Every sealed event, wrap and delivery message names its `suite`. The suite is bound into every HPKE `info` and AEAD `aad`, and readers reject suites they do not know. A change to key establishment or content encryption is a new suite identifier, never an edit to an existing one.
++
++**Key establishment.** The planned path is a new suite whose HPKE KEM is a standardised hybrid of X25519 and a NIST-standardised post-quantum KEM (ML-KEM), so that an attacker has to break both. VCH will adopt an IETF-specified hybrid KEM ciphersuite for HPKE once one is final and has independent implementations. It will not define its own combiner. The rest of the construction (HKDF subkeys, ChaCha20-Poly1305, padding) stays.
++
++**How it is introduced without breaking anything.**
++- *Sealed data.* Existing sealed events stay readable under `vch-seal-1` for as long as holders keep their keys. A reader keeps support for every suite it has ever issued or accepted. There is no flag day.
++- *Identifiers.* An event id is the hash of the inner envelope, which does not depend on the suite. Re-sealing an event under a new suite gives a different sealed blob with the same id. Anchors, `refs`, inclusion proofs, delivery bookkeeping and presentations keep working because they use the id.
++- *Statements.* A key-agreement statement can list keys for more than one suite. A sender wraps the event key under every suite that the recipient lists and the sender supports, and a recipient opens whichever it can. During the transition a sender SHOULD send both a classical and a hybrid wrap. A sender's policy can set a minimum suite. Statements are signed, so an attacker cannot remove the hybrid keys from a current statement, and `seq` and `validUntil` limit the replay of an old one.
++- *Interoperability.* A party that does not yet support the new suite keeps reading and writing `vch-seal-1`. A recipient that lists only classical keys keeps receiving classical wraps.
++- *Old data.* Re-wrapping an old event key under the new suite protects the copy a holder still keeps, against future capture. It does not protect anything an attacker has already captured. That limit cannot be removed.
++
++**Signatures.** An envelope already carries a list of proofs, so an event can hold a classical and a post-quantum signature at once. A post-quantum algorithm is a new proof `alg` and a new DID verification method type. Anchoring helps: an event anchored before a cut-over date is bound to its id by a public timestamp, so a verifier's policy can keep accepting classical signatures on events anchored before that date and require a post-quantum or hybrid signature after it. Credentials and statements follow the same rule.
++
++**Bundles.** Encrypted bundles use age v1 with X25519 recipients, so full exports stored with third parties share the harvest-now exposure. They would move to a successor recipient type once one is stable.
++
++**What triggers it.** A final standard for the hybrid KEM, mature independent implementations, and the cryptographic review gate applying to the new suite. No date is committed.
++
+ ## Limits
+ 
+ Sealing hides relationships from parties that hold only ciphertext. It does not do the following.
+ 
+-- **No forward secrecy at rest.** Wraps use the recipient's static key-agreement key. If that private key is later compromised, anyone who kept the wraps and sealed events can open them. Rotating or revoking a key stops future use. It does not protect what was already captured. Mitigations: rotate keys periodically, use per-relationship keys, delete retired wraps and blobs where you control them, and assume exposure after a compromise.
++- **No forward secrecy at rest.** Wraps use the recipient's static key-agreement key. If that private key is later compromised, anyone who kept the wraps and sealed events can open them, however long ago they were captured. Rotating or revoking a key protects only later events. It does not protect what was already captured. Mitigations: relationship-scoped keys, which limit what one compromise exposes (see Key scope and compromise), periodic rotation, deleting retired wraps and blobs where you control them, and assuming exposure after a compromise.
+ - **Revocation is not recall.** Removing a key, ending a read grant or revoking a credential cannot take back anything already read.
+ - **Event ids are stable and linkable.** The same id appears in anchor logs and inclusion proofs, in `refs` between events, in presentations, bundles, delivery messages and receipts. Anyone who sees an id in two places can connect the two sightings. A verifier who receives the same event from two holders learns the two are connected. An id reveals nothing about content, because it hashes salted commitments. Mitigations: present only what is needed, use pairwise DIDs, anchor in shared batches.
+ - **Public fork detection is lost.** With cleartext headers, anyone holding envelopes could notice two events at one stream and sequence number. Sealed, only readers can. See `06-privacy.md`.
+ - **Traffic metadata remains.** Hosts and inbox operators see arrival times, sizes (bucketed) and network addresses. Anchoring shows the anchorer's activity. Public settlement transactions show counterparties and amounts.
+ - **Readers keep what they read.** A counterparty, an authorised verifier, a host given a read grant, or an attester can retain and pass on what it decrypted.
++- **First-contact trust is not removed.** A statement proves that a DID's key vouches for an agreement key. It does not prove that the DID is the one the sender meant. That depends on how the sender obtained the DID (see Key-agreement statements, First contact).
++- **Host-enforced access control is trust, not cryptography.** A host that releases data under an authorisation can read everything it filters. The protocol cannot make it honour a scope or a revocation, or stop it keeping what it read. The verifier's audit trail is the only after-the-fact evidence.
++- **Quantum exposure of today's key agreement.** Wraps made under `vch-seal-1` can be opened later if X25519 is broken. The planned migration is in Algorithm agility and post-quantum migration above.
