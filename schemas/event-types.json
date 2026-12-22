@@ -149,7 +149,8 @@
           "rel": "settles",
           "required": false,
           "max": 1
-        }
+        },
+        { "rel": "acknowledges", "required": false, "max": 1 }
       ],
       "asserts": [
         "payment.settled"
@@ -164,6 +165,22 @@
         {
           "rel": "acknowledges",
           "required": true,
+          "max": 1
+        }
+      ],
+      "asserts": [
+        "payment.settled"
+      ]
+    },
+    {
+      "type": "ReceiptAsserted",
+      "family": "payment",
+      "signer": "Payee",
+      "payload": "payloads.schema.json#/$defs/ReceiptAsserted",
+      "refs": [
+        {
+          "rel": "settles",
+          "required": false,
           "max": 1
         }
       ],

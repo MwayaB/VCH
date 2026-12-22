@@ -327,6 +327,49 @@
       ],
       "additionalProperties": true
     },
+    "ReceiptAsserted": {
+      "type": "object",
+      "properties": {
+        "payer": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "payee": {
+          "$ref": "common.schema.json#/$defs/partyRef"
+        },
+        "amount": {
+          "$ref": "common.schema.json#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "settlement": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/$defs/settlement"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "const": "cash"
+                }
+              }
+            }
+          ]
+        },
+        "receivedAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "payee",
+        "amount",
+        "currency",
+        "settlement",
+        "receivedAt"
+      ],
+      "additionalProperties": true
+    },
     "PaymentConfirmed": {
       "type": "object",
       "properties": {

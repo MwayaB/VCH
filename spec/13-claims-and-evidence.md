@@ -66,6 +66,7 @@ A closed core vocabulary. Extensions use namespaced names.
 | `PaymentRecorded` with a `settles` ref | `obligation.accepted` (implicit) and `payment.settled` | Payer |
 | `PaymentRecorded` without a `settles` ref | `payment.settled` | Payer |
 | `PaymentConfirmed` | `payment.settled` | Payee |
+| `ReceiptAsserted` | `payment.settled` | Payee |
 | `RepaymentRecorded` | `payment.settled` | Whoever signs, payer or payee |
 | `RefundIssued` | `payment.settled` (reverse direction) | Payee of the original |
 | `PerformanceRecorded` | `performance.completed` | The signer's role: the obligee asserts, the obligor corroborates |

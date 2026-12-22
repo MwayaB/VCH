@@ -15,6 +15,7 @@
 | Issuer never records an unfavourable event | Counterparty-held corroborating events, checkpoints, sequence gaps | Single-party events can still be omitted; completeness is scoped |
 | Silent edit or deletion | Hash chain, anchoring, supersession model | None after anchoring |
 | Stream forking | Equivocation proofs, earlier anchor wins | Parties who never see both versions |
+| Padded cash history | Cash reported apart, split by who signed, with anchor times; no score | Invented sales, and a second identity confirming them |
 | Fraudulent invoices | Claim status shows who asserted and who corroborated; policies do not count unaccepted, unsettled invoices | Fabricated invoices between colluding counterparties |
 | Relabelling own inflows as sales via retroactive invoices | An obligee-only link is a single party's assertion; payer acknowledgement, a payer-side `settles`, or an observed settlement is needed to count it | Colluding payer |
 | Circular trade and wash volume | Interpreters do graph analysis, counterparty diversity and funding-source checks | Not solvable in protocol; sophisticated rings may pass |

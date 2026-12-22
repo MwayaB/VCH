@@ -1,0 +1,10 @@
+{
+  "payee": "did:web:shop.example",
+  "amount": "125500.00",
+  "currency": "eip155:100/erc20:0x2222222222222222222222222222222222222222",
+  "settlement": {
+    "method": "cash",
+    "ref": {}
+  },
+  "receivedAt": "2026-12-07T09:00:00Z"
+}

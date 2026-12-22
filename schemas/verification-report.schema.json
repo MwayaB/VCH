@@ -183,6 +183,26 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "cashPaid": {
+            "type": "object",
+            "properties": {
+              "payeeOnly": {
+                "$ref": "common.schema.json#/$defs/amount"
+              },
+              "payerOnly": {
+                "$ref": "common.schema.json#/$defs/amount"
+              },
+              "both": {
+                "$ref": "common.schema.json#/$defs/amount"
+              }
+            },
+            "required": [
+              "payeeOnly",
+              "payerOnly",
+              "both"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

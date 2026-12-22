@@ -80,6 +80,22 @@ Evidence for a settlement is recorded with `EvidenceRecorded` against the claim 
 
 `{ "method": "cash", "ref": {} }`. Nobody can check a cash payment itself, so there is no observation procedure. The claim `payment.settled` is asserted by the payer, and corroborated if the payee adds `PaymentConfirmed`. Evidence is optional. A tax receipt does not change how a cash payment is checked. It evidences the sale, whatever the method (`12-receipts.md`). The value of cash in a history is mutual assertion, not proof.
 
+### Cash claims, either side first
+
+| Recorded first by | First claim | Corroboration |
+|---|---|---|
+| Payer | `PaymentRecorded` | `PaymentConfirmed` |
+| Payee | `ReceiptAsserted` | `PaymentRecorded` with an `acknowledges` ref to it |
+
+- An acknowledgement is valid only if the signer is the payer, matches `payer` when the receipt names one, and `payee`, `amount` and `currency` are equal. If both events carry `settles`, they name the same obligation.
+- A linked pair is one payment, attached and counted once.
+- A mismatch, or two acknowledgements of one receipt, flags every event involved `conflict`. None of them counts, and no version is preferred.
+- A `PaymentRecorded` with `settles` still implies `ObligationAccepted`. Applications MUST say so before the payer signs.
+- A payee answering an existing `PaymentRecorded` MUST use `PaymentConfirmed`, not `ReceiptAsserted`.
+- Unsigned statements, such as a guest pressing "I paid", are not events and MUST NOT be reported as claims.
+- A receipt SHOULD NOT carry a guest's name or contact details without their agreement.
+- Reports keep cash amounts apart as payee only, payer only or both (`cashPaid`), show each claim's anchor time beside `receivedAt`, and give no score. Two signatures are mutual assertion, not proof that cash moved.
+
 ## Adding a method
 
 A new profile defines the eight items above and ships test vectors for its procedures. Until it has a published profile, a verifier reports a payment on that method as asserted only (`03-signing-anchoring.md`).

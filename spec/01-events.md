@@ -41,7 +41,7 @@ The envelope defined here is the **inner envelope**. Outside the endpoints allow
 |---|---|
 | Agreement | `AgreementRecorded`, `AgreementAccepted`, `AgreementTerminated` |
 | Obligation | `InvoiceIssued`, `ObligationAccepted`, `ObligationRejected`, `InvoiceCancelled`, `CreditNoteIssued`, `PerformanceRecorded` |
-| Payment | `PaymentRecorded`, `PaymentConfirmed`, `RefundIssued` |
+| Payment | `PaymentRecorded`, `PaymentConfirmed`, `ReceiptAsserted`, `RefundIssued` |
 | Loan | `LoanOriginated`, `RepaymentRecorded`, `DelinquencyNoticed`, `DefaultDeclared`, `LoanRestructured`, `LoanClosed` |
 | Evidence | `EvidenceRecorded`, `ObservationRecorded` |
 | Identity and authority | `IdentityAttested`, `AttestationRevoked`, `WalletOwnershipProven`, `IdentityLinked`, `KeyRotated`, `AuthorityDelegated`, `AuthorisationGranted`, `AuthorisationRevoked` |

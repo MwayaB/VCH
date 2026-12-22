@@ -582,7 +582,8 @@
               "properties": {
                 "rel": {
                   "enum": [
-                    "settles"
+                    "settles",
+                    "acknowledges"
                   ]
                 }
               }
@@ -594,6 +595,21 @@
                   "properties": {
                     "rel": {
                       "const": "settles"
+                    }
+                  },
+                  "required": [
+                    "rel"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "rel": {
+                      "const": "acknowledges"
                     }
                   },
                   "required": [
@@ -655,6 +671,52 @@
         "required": [
           "refs"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ReceiptAsserted"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rel": {
+                  "enum": [
+                    "settles"
+                  ]
+                }
+              }
+            },
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "rel": {
+                      "const": "settles"
+                    }
+                  },
+                  "required": [
+                    "rel"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -1719,6 +1781,7 @@
             "PerformanceRecorded",
             "PaymentRecorded",
             "PaymentConfirmed",
+            "ReceiptAsserted",
             "RefundIssued",
             "LoanOriginated",
             "RepaymentRecorded",

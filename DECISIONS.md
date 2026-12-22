@@ -63,6 +63,7 @@ Status: **accepted** (settled for v0.1), **superseded** (replaced by a later dec
 | D57 | Review gates | accepted | Three gates before production: an independent cryptographic review, adversarial test vectors, and an opacity demonstration (`PHASE-B-SCOPE.md`). Schema tests show structural conformance only. They are not evidence of cryptographic correctness |
 | D58 | Key scope and compromise | accepted | Relationship-scoped keys are recommended for institutions. Identity-wide keys are permitted and enlarge the blast radius. A compromise exposes every event and payload part wrapped to the key and captured earlier. Rotation protects only later events (`16`) |
 | D59 | Post-quantum migration | accepted | Approach documented, nothing implemented. A new suite identifier carries any hybrid or post-quantum key establishment, using a standardised hybrid KEM for HPKE and never a VCH-defined combiner. Existing sealed data, event ids and anchors stay valid. Statements list keys per suite, and senders wrap under every shared suite during the transition. Signatures become additional proofs. `vch-seal-1` is unchanged (`16`) |
+| D60 | Cash claims | proposed | Payee-signed `ReceiptAsserted` (cash only). `PaymentRecorded` may `acknowledges` it. Linked claims count once, conflicts count in no total, unsigned statements are not claims, cash is reported apart by who signed, no score (`11-settlement-methods.md`) |
 
 ## Deferred to profiles or later phases
 

@@ -1,0 +1,43 @@
+{
+  "vch": "0.1",
+  "id": "urn:vch:evt:sha256:64a37929fb113e18daa6263a1fb1f90c51d262552efa5a50596f5f653ba955f8",
+  "type": "PaymentRecorded",
+  "stream": "did:web:shop.example",
+  "seq": 1,
+  "prev": "urn:vch:evt:sha256:4d573d2b4f3d76a1060f69767737701c2066feedc4d123979db55d2307d4001e",
+  "signer": "did:web:shop.example#key-1",
+  "subjects": [
+    "did:web:shop.example",
+    "did:pkh:eip155:100:0x1111111111111111111111111111111111111111"
+  ],
+  "refs": [
+    {
+      "rel": "settles",
+      "id": "urn:vch:evt:sha256:52d6e3de4fa0dcc29946695f93940c3e7f26f30e1e39f4b1a49ad98839112786"
+    },
+    {
+      "rel": "acknowledges",
+      "id": "urn:vch:evt:sha256:6f32860910ca0fb2a20c7fda143666b09dbf8db5238195c90a586fb542ff0cad"
+    }
+  ],
+  "claimedAt": "2026-12-07T09:00:00Z",
+  "payloadCommitment": {
+    "digests": [
+      "sha256:066075f788770b1ec237fcbf4f518bd16d5bd76f81e995a2d364559c1cfc3519",
+      "sha256:0b5fb20ba47df961bd48999b88eea08d9701011a2195b0053ac988e97b3ce39c",
+      "sha256:87fdf28db4b23d32a04feaa647cddb0644499d7851770fb27b4d7aa8020515b6",
+      "sha256:89aba9f07d184d692e9c2b0347ff0c80f7bc2710a664d8be248d0d5b220fe9cb",
+      "sha256:a768d1c4dc93e174b9d2ad9636ef38efa6328ba59b0ed9d64e9edb627b6360ee",
+      "sha256:b5b589e6f6d4898bb54d73f2892c2db4302585c4b81e6d6abfd3a2b29af41a67",
+      "sha256:f0c28753b0623eb50a4bb37c4f091dfb75fbd4804fd000a566f404b82e381d83",
+      "sha256:ff071c896bb5deeb9a0190b757825f274ce5e840f762f0f993eb94c2eea33e11"
+    ]
+  },
+  "proofs": [
+    {
+      "alg": "EdDSA",
+      "kid": "did:web:shop.example#key-1",
+      "jws": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+    }
+  ]
+}

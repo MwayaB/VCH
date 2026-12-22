@@ -1,0 +1,9 @@
+{
+  "$comment": "Expected reducer behaviour for cash claims on a 5000 MWK invoice. Draft inputs in shorthand. No reducer exists yet, so nothing executes these.",
+  "cases": [
+    { "name": "payer first", "events": ["PaymentRecorded 5000 settles", "PaymentConfirmed"], "expect": { "claimedPaid": "5000", "cashPaid": { "payeeOnly": "0", "payerOnly": "0", "both": "5000" } } },
+    { "name": "payee first", "events": ["ReceiptAsserted 5000 settles", "PaymentRecorded 5000 acknowledges"], "expect": { "claimedPaid": "5000", "cashPaid": { "payeeOnly": "0", "payerOnly": "0", "both": "5000" } } },
+    { "name": "payee only", "events": ["ReceiptAsserted 5000 settles"], "expect": { "claimedPaid": "5000", "cashPaid": { "payeeOnly": "5000", "payerOnly": "0", "both": "0" } } },
+    { "name": "amounts differ", "events": ["ReceiptAsserted 5000 settles", "PaymentRecorded 3000 settles acknowledges"], "expect": { "claimedPaid": "0", "flags": ["conflict"], "cashPaid": { "payeeOnly": "0", "payerOnly": "0", "both": "0" } } }
+  ]
+}

@@ -49,6 +49,7 @@ Sealed events, wraps, delivery messages and receipts, and key-agreement statemen
 | `CreditNoteIssued` | Issuer | `amount`, `currency` | `reason`, `documents` | `about` the invoice |
 | `PerformanceRecorded` | Either party | none | `description`, `completedOn`, `documents` | `about` an obligation event |
 | `PaymentRecorded` | Payer | `payer`, `payee`, `amount`, `currency`, `settlement` | `purpose`, `documents` | `settles` an obligation event (optional) |
+| `ReceiptAsserted` | Payee | `payee`, `amount`, `currency`, `settlement` (`cash` only), `receivedAt` | `payer` | `settles` the obligation. A `PaymentRecorded` may `acknowledges` it |
 | `PaymentConfirmed` | Payee | none | `receivedAt`, `note` | `acknowledges` the payment |
 | `RefundIssued` | Payee of the original payment | `amount`, `currency`, `settlement` | `reason` | `about` the original payment |
 | `LoanOriginated` | Lender (obligee) | `lender`, `borrower`, `principal`, `currency`, `schedule`, `cureDays` | `interest`, `disputeTerms`, `documents` | `under` (optional) |

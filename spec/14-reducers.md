@@ -57,7 +57,8 @@ For an obligation event `O` with obligee and obligor roles fixed by its type:
 **Totals.**
 - `credits(O)`: sum of valid `CreditNoteIssued` about `O`.
 - `claimedPaid(O)`: sum over attached payments that are not superseded or annulled.
-- `countedPaid(O)`: sum over attached payments whose `payment.settled` claim meets `paymentAcceptance`: `asserted` accepts any valid payment; `corroborated` needs a second party's assertion (the payee's `PaymentConfirmed`) or an observation; `observed` needs an effective, fresh, confirming observation and no effective negative one. Pending payments count only if `countPending`.
+- Cash claims linked by `acknowledges` count once; conflicting ones count in no total (`11-settlement-methods.md`). `cashPaid` splits the rest of `claimedPaid` cash into `payeeOnly` (a `ReceiptAsserted`, or a payee link alone), `payerOnly` and `both`.
+- `countedPaid(O)`: sum over attached payments whose `payment.settled` claim meets `paymentAcceptance`: `asserted` accepts any valid payment; `corroborated` needs a second party's assertion (the payee's `PaymentConfirmed`, or the payer's acknowledgement of a `ReceiptAsserted`) or an observation; `observed` needs an effective, fresh, confirming observation and no effective negative one. Pending payments count only if `countPending`.
 - Refunds (`RefundIssued` about an attached payment) reduce `claimedPaid`, and reduce `countedPaid` under the same acceptance rule as their own settlement.
 - Only payments in a currency or asset the obligee listed (at par) count. Others are shown as `unmatchedCurrency`.
 - `outstanding(O) = max(0, amount(O) - credits(O) - countedPaid(O))`. A negative result is reported as `overpaid`.
