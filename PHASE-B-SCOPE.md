@@ -64,6 +64,7 @@ Three gates apply before anything is relied on in production. All three stay.
 - Invoice assignment (BNPL, factoring), zero-knowledge or BBS proofs, non-EVM chain profiles.
 - Header-level selective disclosure, blinded stream tags, metadata-hiding transport, private on-chain settlement.
 - Hosting services, a second production host, user interfaces, and wallets. Phase C builds a minimal second host and a demo front end.
+- Products. A POS, consumer apps and similar are built separately on the libraries. They are not specified here, and the live demo is not one.
 - Any scoring, bureau function, KYC procedure or payment initiation.
 
 ## Order of work

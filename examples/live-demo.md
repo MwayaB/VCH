@@ -9,6 +9,7 @@ The public demo follows a complete commercial lifecycle: a merchant issues an in
 - **Synthetic only.** Testnet, demo token, invented people and businesses. No real money, no real personal data, and no real invoices.
 - **A demonstration, not a service.** The demo operator holds no buyer keys and takes custody of nothing.
 - **Mocks are labelled.** The resolver, the authority, the KYC provider and the bureau are mocks. No real authority or licensed bureau takes part.
+- **Not a product.** A POS or a consumer app is a separate product built on the protocol. Nothing in the demo is a requirement on one, and the demo's choices (for example the buyer's first inbox at Host A) are not recommendations for one.
 - **Two independent hosts.** Host A serves the merchant. Host B is a separate implementation that the buyer moves to.
 
 ## Setup

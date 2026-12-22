@@ -82,7 +82,7 @@ Each signer (an individual, a business, a lender, a resolver) keeps its own stre
 
 ## Neutrality
 
-VCH defines formats and verification procedures. It operates no registry, verification service, score, identity service or storage. It is not a credit bureau, a payment provider, a custodian, an identity provider or a financial services provider. Hosts, attesters, observers and verifiers, including a licensed credit reference bureau, are separate parties, and one organisation may fill several roles. Verification reports disclose such overlaps where they are known (`14-reducers.md`). A bureau interprets claim status under its own regulator's rules. VCH does not decide what is eligible for credit assessment.
+VCH defines formats and verification procedures. It operates no registry, verification service, score, identity service or storage. It is not a credit bureau, a payment provider, a custodian, an identity provider or a financial services provider. Hosts, attesters, observers and verifiers, including a licensed credit reference bureau, are separate parties, and one organisation may fill several roles. Verification reports disclose such overlaps where they are known (`14-reducers.md`). A bureau interprets claim status under its own regulator's rules. VCH does not decide what is eligible for credit assessment. Products built on VCH, such as a point-of-sale system or a consumer app, are separate from this specification. The specification stays neutral between them, including any built by its author.
 
 ## Roles
 

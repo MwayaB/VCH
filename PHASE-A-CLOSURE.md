@@ -96,4 +96,4 @@ The owner's finalisation brief asked for the minimum changes needed to close Pha
 
 Further concerns found while doing this are in `OPEN-CONCERNS.md`. They are recorded, not decided.
 
-**Phase A is closed.** Product development can start. The gates in `PHASE-B-SCOPE.md` govern production use, not building.
+**Phase A is closed.** The specification is complete for v0.1. Products such as a POS or a consumer app are built separately, on the protocol and its libraries. They are not part of the specification, and they are not the live demo. The gates in `PHASE-B-SCOPE.md` govern production use, not building.
